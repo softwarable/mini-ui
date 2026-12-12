@@ -1,15 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { Editor } from './editor'
-import { type Note, inlineText, oneLine } from './note'
-import { command, newline, textEngine } from './note-engine'
-import './note'
+import type { RichEditor } from './rich-editor'
+import { type MdEditor, inlineText, oneLine } from './md-editor'
+import { command, newline, textEngine } from './md-engine'
+import './md-editor'
 
 const tick = () => new Promise((r) => setTimeout(r, 0))
 const settle = async () => {
   for (let i = 0; i < 5; i++) await tick() // the editor loads on first edit
 }
-async function note(props: Partial<Note> = {}) {
-  const el = document.createElement('mini-note') as Note
+async function note(props: Partial<MdEditor> = {}) {
+  const el = document.createElement('mini-md-editor') as MdEditor
   Object.assign(el, { editor: 'text', ...props }) // these tests are the text engine's; the rich one's are below
   document.body.appendChild(el)
   await settle()
@@ -35,7 +35,7 @@ afterEach(() => {
   document.body.textContent = ''
 })
 
-describe('<mini-note> preview', () => {
+describe('<mini-md-editor> preview', () => {
   it('renders markdown, or plain lines', async () => {
     const n = await note({ value: '**Agenda**\n- owners' })
     expect(n.view().querySelector('strong')?.textContent).toBe('Agenda')
@@ -68,8 +68,8 @@ describe('<mini-note> preview', () => {
     boxes[0].click()
     boxes[1].click()
     expect(n.events).toEqual([
-      ['change', { part: 'note', value: 'Plan\n- [x] zoom\n- [x] drag' }],
-      ['change', { part: 'note', value: 'Plan\n- [ ] zoom\n- [ ] drag' }],
+      ['change', { value: 'Plan\n- [x] zoom\n- [x] drag' }],
+      ['change', { value: 'Plan\n- [ ] zoom\n- [ ] drag' }],
     ])
   })
 
@@ -81,11 +81,11 @@ describe('<mini-note> preview', () => {
     await tick()
     expect(n.view().textContent?.trim()).toBe('Add a note…')
     n.view().dispatchEvent(new MouseEvent('dblclick', { bubbles: true }))
-    expect(n.events).toEqual([['edit', { part: 'note' }]])
+    expect(n.events).toEqual([['edit', {}]])
   })
 })
 
-describe('<mini-note> editing', () => {
+describe('<mini-md-editor> editing', () => {
   it('loads the editor only when editing starts, focused, with the note', async () => {
     const n = await note({ value: 'Agenda', editable: true })
     expect(n.ta()).toBeNull()
@@ -106,7 +106,7 @@ describe('<mini-note> editing', () => {
     expect(n.ta().value).toBe('- owners\n- ')
     n.key('Enter')
     expect(n.events.map(([t]) => t)).toEqual(['input', 'input', 'commit'])
-    expect(n.events.at(-1)).toEqual(['commit', { part: 'note', value: '- owners\n- ', how: 'enter' }])
+    expect(n.events.at(-1)).toEqual(['commit', { value: '- owners\n- ', how: 'enter' }])
   })
 
   it('enter="newline": Enter is a new line, ⌘Enter commits', async () => {
@@ -125,9 +125,9 @@ describe('<mini-note> editing', () => {
     n.key('ArrowUp')
     n.key('Escape')
     expect(n.events.filter(([t]) => t !== 'input')).toEqual([
-      ['leave', { part: 'note', dir: 'up' }],
-      ['leave', { part: 'note', dir: 'up' }],
-      ['cancel', { part: 'note', value: 'abc', original: 'x' }],
+      ['leave', { dir: 'up' }],
+      ['leave', { dir: 'up' }],
+      ['cancel', { value: 'abc', original: 'x' }],
     ])
   })
 
@@ -137,7 +137,7 @@ describe('<mini-note> editing', () => {
     n.ta().dispatchEvent(new FocusEvent('blur', { relatedTarget: tool }))
     expect(n.events).toEqual([])
     n.ta().dispatchEvent(new FocusEvent('blur'))
-    expect(n.events).toEqual([['commit', { part: 'note', value: 'x', how: 'blur' }]])
+    expect(n.events).toEqual([['commit', { value: 'x', how: 'blur' }]])
   })
 
   it('the toolbar runs its commands on the selection', async () => {
@@ -200,11 +200,11 @@ describe('the text engine', () => {
     document.body.addEventListener('input', (e) => seen.push((e as unknown as CustomEvent).detail))
     n.ta().value = 'ab'
     n.ta().dispatchEvent(new Event('input', { bubbles: true, composed: true }))
-    expect(seen).toEqual([{ part: 'note', value: 'ab' }])
+    expect(seen).toEqual([{ value: 'ab' }])
   })
 })
 
-describe('<mini-note> loading its editor', () => {
+describe('<mini-md-editor> loading its editor', () => {
   it('once an editor is loaded, editing starts at once: keys typed straight after land in it', async () => {
     const first = await note({ value: 'a', format: 'plain', editable: true, state: 'edit' })
     await vi.waitFor(() => expect(first.ta()).not.toBeNull()) // loads the text editor
@@ -216,15 +216,15 @@ describe('<mini-note> loading its editor', () => {
   })
 })
 
-describe('<mini-note> rich (the default for markdown)', () => {
-  async function rich(props: Partial<Note> = {}) {
-    const el = document.createElement('mini-note') as Note
+describe('<mini-md-editor> rich (the default for markdown)', () => {
+  async function rich(props: Partial<MdEditor> = {}) {
+    const el = document.createElement('mini-md-editor') as MdEditor
     Object.assign(el, { value: 'Plan\n- [ ] zoom', editable: true, ...props })
     document.body.appendChild(el)
-    const ed = () => el.shadowRoot?.querySelector('mini-editor') as Editor
+    const ed = () => el.shadowRoot?.querySelector('mini-md-rich') as RichEditor
     // the first edit imports the editor, which can take more than a few ticks under load
     const mounted = () =>
-      vi.waitFor(() => expect(el.shadowRoot?.querySelector('.host :is(mini-editor, textarea)')).not.toBeNull())
+      vi.waitFor(() => expect(el.shadowRoot?.querySelector('.host :is(mini-md-rich, textarea)')).not.toBeNull())
     await settle()
     if (props.state === 'edit') await mounted()
     const events: [string, Record<string, unknown>][] = []
@@ -239,7 +239,7 @@ describe('<mini-note> rich (the default for markdown)', () => {
     return { el, events, ed, visual, key, mounted }
   }
 
-  it('edits with a flush markdown <mini-editor>, its toolbar floating above the node', async () => {
+  it('edits with the flush markdown rich editor, its toolbar floating above the anchor', async () => {
     const n = await rich()
     expect(n.ed()).toBeNull()
     n.el.state = 'edit'
@@ -269,7 +269,7 @@ describe('<mini-note> rich (the default for markdown)', () => {
     const n = await rich({ state: 'edit' })
     ;(n.visual().querySelector('p') as HTMLElement).textContent = 'Plan B'
     n.visual().dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }))
-    expect(n.events).toEqual([['input', { part: 'note', value: 'Plan B\n- [ ] zoom' }]])
+    expect(n.events).toEqual([['input', { value: 'Plan B\n- [ ] zoom' }]])
   })
 
   it('Enter commits, Esc cancels, Backspace in an empty note leaves; the note’s keys come first', async () => {

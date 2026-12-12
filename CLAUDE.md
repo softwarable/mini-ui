@@ -8,7 +8,7 @@ stays generic and its public names stay stable.
 - `css/`: the tokens (`tokens.css`, the palette written in by `pnpm palette`), the page base and the kit (`kit.css`
   imports `select.css`, `control-groups.css` and `check.css`). The full list of kit classes is at the top of
   `kit.css`.
-- `src/`: one file per component (`toast.ts`, `menu.ts`, `node.ts`…), the kit and checkbox as text (`kit.ts`,
+- `src/`: one file per component (`toast.ts`, `menu.ts`, `md-editor.ts`…), the kit and checkbox as text (`kit.ts`,
   `check.ts`), `theme.ts`, `palette.ts`, `icons.ts` and its catalogue. `index.ts` is the main import: it defines the
   main elements. Tests sit beside what they test (`*.test.ts`).
 - `src/lib/`: helpers the components need (dates, focus, markdown, date labels and the TitleParser shape).

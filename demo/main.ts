@@ -35,7 +35,7 @@ import { clearDateField, placeMenu } from '../src/kit'
 import { colorCss, HUES, paletteSwatches, snapTone, TONES, textOn, toneValue } from '../src/palette'
 import { applyTheme, type Theme } from '../src/theme'
 import { effect, html, render, signal, unsafeHTML } from 'mini'
-import { editorSection } from './editors'
+import { htmlEditorSection } from './editors'
 import { editingSections } from './editing'
 
 // ---- helpers ----------------------------------------------------------------------------------------------------
@@ -957,9 +957,9 @@ const NAV: [string, [string, string][]][] = [
       ['mini-swatches', 'Swatches'],
       ['mini-menu', 'Menu'],
       ['mini-drawer', 'Drawer'],
-      ['mini-title', 'Title'],
-      ['mini-note', 'Note'],
-      ['mini-editor', 'Editor'],
+      ['mini-textedit', 'Text edit'],
+      ['mini-md-editor', 'Markdown editor'],
+      ['mini-html-editor', 'HTML editor'],
     ],
   ],
 ]
@@ -989,7 +989,7 @@ const view = () => html`<header class="ks-top">
     <main>
       ${tokens()} ${layout()} ${surfaces()} ${buttons()} ${fields()} ${figures()} ${kitMenus()} ${messages()} ${prose()}
       ${text()} ${palette()} ${icons()} ${uiToast()} ${uiDialog()} ${uiIconPicker()} ${uiDatePicker()} ${uiSwatches()}
-      ${uiMenu()} ${uiDrawer()} ${editingSections(section, demo)} ${editorSection(section, demo)}
+      ${uiMenu()} ${uiDrawer()} ${editingSections(section, demo)} ${htmlEditorSection(section, demo)}
     </main>
   </div>
   <mini-drawer

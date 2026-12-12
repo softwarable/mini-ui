@@ -12,20 +12,22 @@ Every class and component, live: `pnpm dev` (the demo page, `demo/`).
 
 ## What's in it
 
-| Part                                | What                                                                                                    |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `mini-ui/tokens.css`                | The tokens (`--mini-*`): colours, the palette, fonts, spacing, type, radii, shadows, sizes              |
-| `mini-ui/base.css`                  | The page itself: reset, background, text                                                                |
-| `mini-ui/kit.css`, `mini-ui/kit`    | Layout, spacing utilities and controls (`.mini-btn`, `.mini-card`…), as a stylesheet or as text         |
-| `mini-ui` (the main import)         | `<mini-toast>`, `<mini-dialog>`, `<mini-menu>`, `<mini-drawer>`; `isTyping()`; the title parser's types |
-| `mini-ui/date-picker`, `/swatches`  | `<mini-date-picker>`, `<mini-swatches>`                                                                 |
-| `mini-ui/icons`, `/icon-picker`     | `icon()` by Lucide icon or by item icon name, and the catalogue; `<mini-icon-picker>`                   |
-| `mini-ui/title`, `mini-ui/note`     | Text edited in place: a title (a name, a row's text) and a note (markdown)                              |
-| `mini-ui/add-row`, `mini-ui/editor` | A row to add things by typing; rich text                                                                |
-| `mini-ui/check`                     | `check3()`: a three-state checkbox (to do, doing, done)                                                 |
-| `mini-ui/theme`                     | `applyTheme()` (system, light or dark), custom colours, `followPageTheme()`                             |
-| `mini-ui/palette`                   | The palette: 18 hues × 5 tones (`--mini-blue-3`…), keys, custom colours                                 |
-| `mini-ui/markdown`                  | The markdown that notes are stored in: `renderMarkdown()`, `parseMarkdown()`, `toggleTask()`            |
+| Part                               | What                                                                                                    |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `mini-ui/tokens.css`               | The tokens (`--mini-*`): colours, the palette, fonts, spacing, type, radii, shadows, sizes              |
+| `mini-ui/base.css`                 | The page itself: reset, background, text                                                                |
+| `mini-ui/kit.css`, `mini-ui/kit`   | Layout, spacing utilities and controls (`.mini-btn`, `.mini-card`…), as a stylesheet or as text         |
+| `mini-ui` (the main import)        | `<mini-toast>`, `<mini-dialog>`, `<mini-menu>`, `<mini-drawer>`; `isTyping()`; the title parser's types |
+| `mini-ui/date-picker`, `/swatches` | `<mini-date-picker>`, `<mini-swatches>`                                                                 |
+| `mini-ui/icons`, `/icon-picker`    | `icon()` by Lucide icon or by item icon name, and the catalogue; `<mini-icon-picker>`                   |
+| `mini-ui/textedit`                 | Plain text edited in place: a name, a title, a row's text                                               |
+| `mini-ui/md-editor`                | Markdown in two modes: preview and edit                                                                 |
+| `mini-ui/html-editor`              | An HTML document, edited as formatted text                                                              |
+| `mini-ui/add-row`                  | A row to add things by typing                                                                           |
+| `mini-ui/check`                    | `check3()`: a three-state checkbox (to do, doing, done)                                                 |
+| `mini-ui/theme`                    | `applyTheme()` (system, light or dark), custom colours, `followPageTheme()`                             |
+| `mini-ui/palette`                  | The palette: 18 hues × 5 tones (`--mini-blue-3`…), keys, custom colours                                 |
+| `mini-ui/markdown`                 | The markdown that notes are stored in: `renderMarkdown()`, `parseMarkdown()`, `toggleTask()`            |
 
 ## Installing
 
@@ -51,7 +53,7 @@ import 'mini-ui/base.css'
 ```
 
 Each import defines its elements, so a page carries only what it uses: the main import is the toast, dialog, menu
-and drawer; the pickers, icons, title, note, add row and editor have their own (see What's in it). Put the toast and the
+and drawer; the pickers, icons, text edit, add row and the md and HTML editors have their own (see What's in it). Put the toast and the
 dialog in the page once:
 
 ```html
@@ -354,37 +356,56 @@ Sizes: `--mini-swatch-size` (24 px) and `--mini-swatch-gap` (6 px). `--mini-swat
 `--mini-swatch-none-color` the line across "none" (red by default). The separators are part `sep`: in a toolbar,
 `mini-swatches::part(sep) { width: 100%; height: 1px }` turns them into lines across.
 
-### `<mini-title>` and `<mini-note>`
+### `<mini-textedit>`
 
-Text edited in place: a title (a name, a row's text) and a note (markdown). `import 'mini-ui/title'`,
-`import 'mini-ui/note'`. The app keeps the text and the editing state; they draw what they're given and report what
-the person did. The note's rich editor loads the first time a note is edited.
+Plain text edited in place: a name, a title, a row's text (`import 'mini-ui/textedit'`). It shows a line of wrapping
+text, or edits it with the same size and wrapping, so nothing moves when editing starts. The app keeps the text and
+the editing state; it draws what it's given and reports what the person did.
 
-**A title parser** is the app's: what it reads out of a typed title (#tags, @dates, anything else) and how it writes
-it back. It's a `TitleParser` (`read`, `write`, `marks`; the type is exported from `mini-ui`), given to `<mini-title>` and
-`<mini-add-row>` as `.parser`. `test/title-parser.ts` is an example: #tags and @dates.
+```ts
+html`<mini-textedit .value=${list.name} editable select="all" .state=${editing ? 'edit' : 'preview'}
+  @edit=${() => (editing = true)} @commit=${(e) => rename(e.detail.value)} @cancel=${() => (editing = false)}
+></mini-textedit>`
+```
 
-**`<mini-title>`** shows a line of wrapping text, or edits it in place with the same size and wrapping. `value`,
-`edit-text` (what editing starts with), `placeholder`, `editable`, `state`, `select` (`end`, `all`, `start`, `point`),
-`.parser`, `line` (preview on one line, cut with …). Events, each with `part: 'title'`: `edit` (double-click), `input`,
-`commit` (`how`: `enter`, `tab`, `shift-tab`, `blur`; `parsed` with a parser), `cancel` (`original`), `note-open`
-(Shift+Enter), `leave` (Up on the first line, Down on the last). The keys it handles stop there; Enter with Ctrl, ⌘ or
-Alt, and every other key, reach the app. Enter while composing (IME) is typing. Paste is plain text on one line.
+`value`, `edit-text` (what editing starts with), `placeholder`, `editable`, `state` (`preview` or `edit`), `select`
+(`end`, `all`, `start`, `point`), `.parser`, `line` (preview on one line, cut with …). Events: `edit` (double-click),
+`input`, `commit` (`how`: `enter`, `tab`, `shift-tab`, `blur`; `parsed` with a parser), `cancel` (`original`),
+`note-open` (Shift+Enter: the app may open a second field, such as a note), `leave` (Up on the first line, Down on the
+last). The keys it handles stop there; Enter with Ctrl, ⌘ or Alt, and every other key, reach the app. Enter while
+composing (IME) is typing. Paste is plain text on one line.
 
-**`<mini-note>`** shows a note (markdown through `renderMarkdown`, tasks tick in preview: `change` with the new note;
-or `plain`), or edits it. A markdown note is edited with a flush `<mini-editor>` (`editor="rich"`, the default:
-formatted as you type, its toolbar floating above the `anchor`, the note itself by default; an editable note loads it in
-idle time, and `preloadEditor(true, true)` loads it at once (a page that starts editing straight away), so Shift+Enter into the note loses no keys; the preview
-stays until it's ready, so nothing blinks); a plain note, or `editor="text"`, with the text box (markdown as typed,
-lists carried on, ⌘B ⌘I ⌘K). `value`, `format`, `placeholder`, `editable`, `state`, `select`, `enter` (`commit`: Enter
+**A title parser** is the app's: what it reads out of typed text (#tags, @dates, anything else) and how it writes it
+back. It's a `TitleParser` (`read`, `write`, `marks`; the type is exported from `mini-ui`), given to `<mini-textedit>`
+and `<mini-add-row>` as `.parser`: it tints what it understood while typing, and `commit` carries what it read.
+`test/title-parser.ts` is an example: #tags and @dates.
+
+### `<mini-md-editor>`
+
+Markdown in two modes (`import 'mini-ui/md-editor'`): `preview` (formatted through `renderMarkdown`; task boxes tick
+without editing, sending `change` with the new text) and `edit`. The app switches them with `state`.
+
+```ts
+html`<mini-md-editor .value=${item.note} editable .state=${editing ? 'edit' : 'preview'}
+  @edit=${() => (editing = true)} @change=${(e) => save(e.detail.value)} @commit=${(e) => save(e.detail.value)}
+></mini-md-editor>`
+```
+
+It edits with the rich editor (`editor="rich"`, the default: formatted as you type, the same editor as
+`<mini-html-editor>`, kept as markdown, its toolbar floating above the `anchor`, the md editor itself by default), or
+with a text box (`editor="text"`, or `format="plain"`: the markdown as typed, lists carried on, ⌘B ⌘I ⌘K). The rich
+editor loads the first time it's needed: an editable md editor loads it in idle time, and `preloadEditor(true, true)`
+loads it at once (a page that starts editing straight away); the preview stays until it's ready, so nothing blinks.
+
+`value`, `format` (`markdown` or `plain`), `placeholder`, `editable`, `state`, `select`, `enter` (`commit`: Enter
 finishes, Shift+Enter is a new paragraph or list item; `newline`: Enter is a new line, ⌘Enter finishes), `toolbar`
 (`top`, `bottom`, `docked`, `none`), `omit` (rich: commands left out of its toolbar, `check`), `anchor`, `line` (one
 line, cut; markdown's marks left out: `oneLine`, and `inlineText` for a line of it), `clamp` (as formatted, cut after
-`--mini-note-lines`, default 3); `--mini-note-edit-color`, the rich editor's text colour (default `--mini-text`; the
-text box takes the note's own). Events with `part: 'note'`: `edit`, `input`, `commit` (`enter` or `blur`), `cancel`,
-`leave` (Backspace in an empty note, Up at its very start), `change`. Either editor sits behind `NoteEngine`
-(`note-engine.ts`: mount, value, focus, run, atStart, destroy; `note-rich.ts` is the rich one), and `.engine` takes
-another. While editing, the note keeps its preview's size: the same line height and checkboxes.
+`--mini-md-lines`, default 3); `--mini-md-edit-color`, the rich editor's text colour (default `--mini-text`; the text
+box takes the md editor's own). Events: `edit`, `input`, `commit` (`enter` or `blur`), `cancel`, `leave` (Backspace
+when empty, Up at the very start), `change`. Either editor sits behind `MdEngine` (`md-engine.ts`: mount, value,
+focus, run, atStart, destroy; `md-rich.ts` is the rich one), and `.engine` takes another. While editing, it keeps
+the preview's size: the same line height and checkboxes.
 
 ### `<mini-add-row>`
 
@@ -406,32 +427,31 @@ plain text on one line. A click on the row (not its slots) and `.focus()` put th
 `--mini-add-h` (its least height, `--mini-control-h`), `--mini-add-hover`, `--mini-edit-bg`, `--mini-edit-ring`,
 `--mini-mark-tag`, `--mini-mark-date`, and `::part()` (`row`, `plus`, `edit`).
 
-### `<mini-editor>`
+### `<mini-html-editor>`
 
-Rich text, formatted as you type (`import 'mini-ui/editor'`): a note (flush, a small toolbar, kept as markdown) or a
-document (framed, a fuller toolbar, kept as HTML).
+An HTML document, edited as formatted text (`import 'mini-ui/html-editor'`): framed, with a toolbar, and kept as
+HTML. The editing itself (`rich-editor.ts`) is shared with `<mini-md-editor>`.
 
 ```ts
-html`<mini-editor flush format="markdown" toolbar="top" anchor=".mini-card" .value=${note}
-  @input=${(e) => (draft = e.detail.value)} @commit=${(e) => save(e.detail.value)}></mini-editor>`
-html`<mini-editor tools="full" source count .value=${html}></mini-editor>`
+html`<mini-html-editor tools="full" source count .value=${page.html}
+  @input=${(e) => (draft = e.detail.value)} @commit=${(e) => save(e.detail.value)}></mini-html-editor>`
 ```
 
 | Attribute / property       | What                                                                                                                                                                                                                                                                      |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `value`, `format`          | The content: `html` (default) or `markdown` (`mini-ui/markdown`'s subset, as notes are stored). Set it to load new content; what the editor sent back isn't reloaded, and nothing typed is lost to a re-render                                                            |
+| `value`                    | The HTML. Set it to load new content; what the editor sent back isn't reloaded, and nothing typed is lost to a re-render                                                                                                                                                  |
 | `toolbar`                  | `docked` (in the frame; in a flush note, on one line), `top` or `bottom` (floating while it has focus, in the top layer, flipped when there's no room), `none`                                                                                                            |
 | `omit`                     | Commands left out of the toolbar, space-separated (`check`: no checklist button)                                                                                                                                                                                          |
 | `anchor`                   | What a floating toolbar sits above or below: a selector for an element around it (`.mini-card`, `li`) or the element itself; default the editor                                                                                                                           |
 | `tools`                    | `notes` (in this order: bold, italic, struck, code, link, picture; lists, checklist, quote) or `full` (text, headings, quote, code block; bold, italic, underline, struck, code; alignment; lists, checklist; link, picture). Markdown leaves out underline and alignment |
-| `flush`, `source`, `count` | No frame, padding or footer, one line a block; a button to edit the HTML or markdown itself; a footer with words and characters                                                                                                                                           |
+| `flush`, `source`, `count` | No frame, padding or footer, one line a block; a button to edit the HTML itself; a footer with words and characters                                                                                                                                                       |
 | `placeholder`, `label`     | Shown while empty; what a screen reader calls it                                                                                                                                                                                                                          |
 
 Events: `input` (`{ value }`, each change), `commit` (`{ value, how: 'blur' }`, leaving it after a change). Methods:
 `focusText(at?)`, `run(command)`. ⌘K adds a link; Enter in an empty checklist item ends the list; paste keeps only what
 it supports. HTML in (a value, a paste, the source view) goes through `cleanHTML` (`editor-format.ts`): links and
-pictures only with http(s) addresses (links also mailto), no scripts, styles or event attributes. Markdown out
-(`toMarkdown`) writes each block as a line, as notes are stored; `fromMarkdown` reads them back the same. Looks:
+pictures only with http(s) addresses (links also mailto), no scripts, styles or event attributes. Looks (shared
+with the md editor's rich mode):
 `--mini-editor-min-height`, `--mini-editor-pad`, `--mini-editor-font`, the toolbar's `--mini-editor-tool` (a button),
 `--mini-editor-tool-icon` (its icon), `--mini-editor-tool-radius` and `--mini-editor-bar-radius` (a floating bar),
 `--mini-glass`; parts `frame`, `content`, `toolbar`. Selection inside its shadow root is read each browser's way
@@ -515,8 +535,8 @@ already) and fails when one is over its budget:
 | `mini-ui/add-row`                                                      |                  5 |
 | `mini-ui/icons` (the catalogue: about 10 of it)                        |                 12 |
 | `mini-ui/icon-picker`                                                  |                 14 |
-| `mini-ui/title`, `mini-ui/note`                                        |               4, 8 |
-| `mini-ui/editor`, or the note's editor when it loads                   |                 20 |
+| `mini-ui/textedit`, `mini-ui/md-editor`                                |               4, 8 |
+| `mini-ui/html-editor`, or the md editor's rich editor when it loads    |                 20 |
 | `mini-ui/kit`, `/check`, `/theme`, `/palette`, `/markdown`             |    5, 2, 1.5, 3, 2 |
 
 ## Licence

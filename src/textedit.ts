@@ -1,4 +1,4 @@
-// <mini-title>: a line of wrapping text that shows as text (`preview`) or is typed into (`edit`), the same size and
+// <mini-textedit>: a line of wrapping text that shows as text (`preview`) or is typed into (`edit`), the same size and
 // wrapping in both, so nothing moves when editing starts. an app uses it for a name, a title, a row
 // for any name edited in place (a list's, a lane's).
 //
@@ -105,7 +105,7 @@ export function paintMarks(mirror: Element, text: string, parser: TitleParser | 
   mirror.replaceChildren(...parts)
 }
 
-export class Title extends Component {
+export class TextEdit extends Component {
   static override props = {
     value: { type: String, default: '' },
     editText: { type: String, default: '' },
@@ -271,7 +271,7 @@ export class Title extends Component {
   #dbl = (e: MouseEvent) => {
     if (!this.editable) return
     this.#point = this.#pointAt(e)
-    this.emit('edit', { part: 'title' })
+    this.emit('edit', {})
   }
 
   /** The offset in the preview's text under the pointer, where the browser can tell. */
@@ -290,7 +290,7 @@ export class Title extends Component {
   #commit(how: CommitHow) {
     this.#done = true
     const value = this.text
-    this.emit('commit', { part: 'title', value, how, ...this.#parsed(value) })
+    this.emit('commit', { value, how, ...this.#parsed(value) })
   }
 
   #key = (e: KeyboardEvent) => {
@@ -303,12 +303,12 @@ export class Title extends Component {
     if (e.key === 'Enter') {
       if (mod) return
       stop()
-      if (e.shiftKey) this.emit('note-open', { part: 'title', value: this.text, ...this.#parsed(this.text) })
+      if (e.shiftKey) this.emit('note-open', { value: this.text, ...this.#parsed(this.text) })
       else this.#commit('enter')
     } else if (e.key === 'Escape') {
       stop()
       this.#done = true
-      this.emit('cancel', { part: 'title', value: this.text, original: this.#original })
+      this.emit('cancel', { value: this.text, original: this.#original })
     } else if (e.key === 'Tab' && !mod) {
       stop()
       this.#commit(e.shiftKey ? 'shift-tab' : 'tab')
@@ -316,7 +316,7 @@ export class Title extends Component {
       const up = e.key === 'ArrowUp'
       if (!this.#atEdge(up)) return
       stop()
-      this.emit('leave', { part: 'title', dir: up ? 'up' : 'down' })
+      this.emit('leave', { dir: up ? 'up' : 'down' })
     }
   }
 
@@ -347,7 +347,7 @@ export class Title extends Component {
     }
     this.#done = false
     this.#paint()
-    this.emit('input', { part: 'title', value: this.text })
+    this.emit('input', { value: this.text })
   }
 
   #paste = (e: ClipboardEvent) => {
@@ -378,4 +378,4 @@ export class Title extends Component {
   }
 }
 
-define('mini-title', Title)
+define('mini-textedit', TextEdit)

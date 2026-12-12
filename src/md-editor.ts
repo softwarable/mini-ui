@@ -1,4 +1,4 @@
-// <mini-note>: a note shown (`preview`) or edited (`edit`). It always reads and writes a markdown string (or plain text),
+// <mini-md-editor>: a note shown (`preview`) or edited (`edit`). It always reads and writes a markdown string (or plain text),
 // so the editor inside can be replaced later without changing any stored data.
 //
 //   value        the note
@@ -12,7 +12,7 @@
 //   select       where the caret goes when editing starts: end (default), all, start
 //   enter        commit (default): Enter finishes, Shift+Enter is a new line; newline: Enter is a new line,
 //                ⌘/Ctrl+Enter finishes
-//   editor       rich (default for markdown: a flush <mini-editor>, formatted as you type, with the notes toolbar;
+//   editor       rich (default for markdown: a flush rich editor (md-rich.ts), formatted as you type, with the notes toolbar;
 //                loaded in idle time while the note is editable; the preview stays until it's mounted) or text (markdown as typed, in a growing box); plain notes always use text
 //   toolbar      where the toolbar goes: top (default for rich: floating above the anchor), bottom, docked, none;
 //                for text, any but none shows its small bar (bold, italic, list, task, link)
@@ -20,8 +20,8 @@
 //   anchor       what a floating toolbar sits against: a selector for an element around the note (a card, say),
 //                across shadow roots; default the note itself
 //   line         preview on one line, cut with an ellipsis: its lines joined with " · " (markdown: its marks left out)
-//   clamp        preview as it's formatted, wrapping, cut after a few lines (--mini-note-lines, default 3)
-//   --mini-note-edit-color  the rich editor's text colour (default --mini-text); the text box's is the note's own
+//   clamp        preview as it's formatted, wrapping, cut after a few lines (--mini-md-lines, default 3)
+//   --mini-md-edit-color  the rich editor's text colour (default --mini-text); the text box's is the note's own
 //   .engine      makes the editor (default: the rich or text engine, preloaded)
 //
 // Events (they bubble and leave a shadow root; `part` is always "note"):
@@ -35,13 +35,13 @@ import { renderMarkdown, toggleTask } from './lib/markdown'
 import { Bold, Italic, Link, List, SquareCheck } from './generated/lucide'
 import { Component, css, define, html, signal, unsafeHTML } from 'mini'
 import { nodeIcon as icon } from './lib/svg'
-import type { NoteCommand, NoteEngine, NoteFormat, NoteSelect } from './note-engine'
+import type { MdCommand, MdEngine, MdFormat, MdSelect } from './md-engine'
 import { base } from './styles'
-import type { EditState } from './title'
+import type { EditState } from './textedit'
 
-export type { NoteCommand, NoteEngine, NoteFormat } from './note-engine'
+export type { MdCommand, MdEngine, MdFormat } from './md-engine'
 
-const TOOLS: [NoteCommand, string, Parameters<typeof icon>[0]][] = [
+const TOOLS: [MdCommand, string, Parameters<typeof icon>[0]][] = [
   ['bold', 'Bold (⌘B)', Bold],
   ['italic', 'Italic (⌘I)', Italic],
   ['list', 'List', List],
@@ -51,14 +51,14 @@ const TOOLS: [NoteCommand, string, Parameters<typeof icon>[0]][] = [
 
 /** The note editors, once loaded: kept, so editing starts without waiting (an import() resolves a moment later even
  *  when its module is loaded, and keys typed in that moment would be lost). */
-const editors: { rich?: typeof import('./note-rich'); text?: typeof import('./note-engine') } = {}
+const editors: { rich?: typeof import('./md-rich'); text?: typeof import('./md-engine') } = {}
 const loading: Partial<Record<'rich' | 'text', Promise<unknown>>> = {}
 const idle = new Set<'rich' | 'text'>()
 function loadEditor(rich: boolean): Promise<unknown> {
   const name = rich ? 'rich' : 'text'
   loading[name] ??= rich
-    ? import('./note-rich').then((m) => (editors.rich = m))
-    : import('./note-engine').then((m) => (editors.text = m))
+    ? import('./md-rich').then((m) => (editors.rich = m))
+    : import('./md-engine').then((m) => (editors.text = m))
   return loading[name]
 }
 /** Loads a note editor ahead of its first use: in idle time (an editable note), or now (`now`: its title started editing,
@@ -88,7 +88,7 @@ export const inlineText = (line: string) =>
 
 /** A note on one line: its lines joined with " · ". A markdown note's list, task, quote and heading marks are left
  *  out, and its inline marks (inlineText); a plain note's lines are kept as typed. */
-export const oneLine = (note: string, format: NoteFormat = 'markdown') =>
+export const oneLine = (note: string, format: MdFormat = 'markdown') =>
   note
     .split('\n')
     .map((l) =>
@@ -99,7 +99,7 @@ export const oneLine = (note: string, format: NoteFormat = 'markdown') =>
     .filter(Boolean)
     .join(' · ')
 
-export class Note extends Component {
+export class MdEditor extends Component {
   static override props = {
     value: { type: String, default: '' },
     format: { type: String, default: 'markdown' },
@@ -118,11 +118,11 @@ export class Note extends Component {
     engine: { type: Object, attribute: false },
   }
   declare value: string
-  declare format: NoteFormat
+  declare format: MdFormat
   declare placeholder: string
   declare editable: boolean
   declare state: EditState
-  declare select: NoteSelect
+  declare select: MdSelect
   declare enter: 'commit' | 'newline'
   declare editor: 'rich' | 'text'
   declare toolbar: '' | 'top' | 'bottom' | 'docked' | 'none' | boolean
@@ -131,7 +131,7 @@ export class Note extends Component {
   declare line: boolean
   declare clamp: boolean
   declare clickEdit: boolean
-  declare engine: (() => NoteEngine) | null
+  declare engine: (() => MdEngine) | null
 
   static override styles =
     base +
@@ -145,8 +145,8 @@ export class Note extends Component {
       }
       /* the rich editor's text: as an editor's (--mini-text), unless the note's place sets it (a muted note typed in
          in its own grey) */
-      mini-editor {
-        color: var(--mini-note-edit-color, var(--mini-text));
+      mini-md-rich {
+        color: var(--mini-md-edit-color, var(--mini-text));
       }
       .view {
         overflow-wrap: anywhere;
@@ -159,8 +159,8 @@ export class Note extends Component {
       .view.clamp {
         display: -webkit-box;
         -webkit-box-orient: vertical;
-        -webkit-line-clamp: var(--mini-note-lines, 3);
-        line-clamp: var(--mini-note-lines, 3);
+        -webkit-line-clamp: var(--mini-md-lines, 3);
+        line-clamp: var(--mini-md-lines, 3);
         overflow: hidden;
       }
       .view > :first-child {
@@ -203,7 +203,7 @@ export class Note extends Component {
         overflow-x: auto;
       }
       .view a {
-        color: var(--mini-note-link, var(--mini-accent));
+        color: var(--mini-md-link, var(--mini-accent));
       }
       .view .md-quote {
         border-left: 2px solid var(--mini-border);
@@ -307,7 +307,7 @@ export class Note extends Component {
       }
     `
 
-  #engine: NoteEngine | null = null
+  #engine: MdEngine | null = null
   #editing = false
   #done = false
   #original = ''
@@ -404,7 +404,7 @@ export class Note extends Component {
       placeholder: this.placeholder,
       onInput: (value) => {
         this.#done = false
-        this.emit('input', { part: 'note', value })
+        this.emit('input', { value })
       },
       onKey: this.#key,
       onBlur: this.#blur,
@@ -421,7 +421,7 @@ export class Note extends Component {
 
   #commit(how: 'enter' | 'blur') {
     this.#done = true
-    this.emit('commit', { part: 'note', value: this.text, how })
+    this.emit('commit', { value: this.text, how })
   }
 
   /** The note's own keys, before the editor's: true when handled. */
@@ -441,12 +441,12 @@ export class Note extends Component {
     if (e.key === 'Escape') {
       return handled(() => {
         this.#done = true
-        this.emit('cancel', { part: 'note', value: this.text, original: this.#original })
+        this.emit('cancel', { value: this.text, original: this.#original })
       })
     }
-    if (e.key === 'Backspace' && !this.text) return handled(() => this.emit('leave', { part: 'note', dir: 'up' }))
+    if (e.key === 'Backspace' && !this.text) return handled(() => this.emit('leave', { dir: 'up' }))
     if (e.key === 'ArrowUp' && !e.shiftKey && !mod && this.#engine?.atStart())
-      return handled(() => this.emit('leave', { part: 'note', dir: 'up' }))
+      return handled(() => this.emit('leave', { dir: 'up' }))
     return false
   }
 
@@ -464,13 +464,13 @@ export class Note extends Component {
     e.preventDefault()
     e.stopPropagation()
     const next = toggleTask(this.value, Number(box.dataset.line))
-    if (next !== null) this.emit('change', { part: 'note', value: next })
+    if (next !== null) this.emit('change', { value: next })
   }
 
   #dbl = (e: MouseEvent) => {
     if (!this.editable || (e.target as Element).closest?.('.mdchk, a')) return
-    this.emit('edit', { part: 'note' })
+    this.emit('edit', {})
   }
 }
 
-define('mini-note', Note)
+define('mini-md-editor', MdEditor)

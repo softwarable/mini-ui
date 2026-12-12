@@ -1,4 +1,5 @@
-// <mini-editor>: rich text, formatted as you type. Notes (flush, a small toolbar, kept as markdown) and documents
+// The rich editor: text formatted as you type, shared by <mini-html-editor> (html-editor.ts) and <mini-md-editor>'s
+// rich mode (md-rich.ts). Notes (flush, a small toolbar, kept as markdown) and documents
 // (framed, a fuller toolbar, kept as HTML) are the same element. Started from the draftkit prototype: its sanitizer,
 // commands, checklists, link and picture dialog and source view, on mini and the tokens.
 //
@@ -42,7 +43,7 @@ import {
   SquareCode,
   TextQuote,
 } from './generated/lucide'
-import { Component, css, define, html, signal } from 'mini'
+import { Component, css, html, signal } from 'mini'
 import { CHECKLIST, cleanHTML, fromMarkdown, safeURL, serialize, toHTML } from './editor-format'
 import { type IconNode, nodeIcon as icon } from './lib/svg'
 import { base } from './styles'
@@ -212,7 +213,7 @@ interface Dlg {
   text: string
 }
 
-export class Editor extends Component {
+export class RichEditor extends Component {
   static override props = {
     value: { type: String, default: '' },
     format: { type: String, default: 'html' },
@@ -953,7 +954,7 @@ export class Editor extends Component {
       else if (cmd === 'code') this.#inlineCode(r)
       else exec(NATIVE[cmd] as string)
     } catch (e) {
-      console.warn('mini-editor:', cmd, e)
+      console.warn('mini-ui editor:', cmd, e)
     }
     this.#syncChecks()
     this.#changed()
@@ -1295,5 +1296,3 @@ export class Editor extends Component {
     </form>`
   }
 }
-
-define('mini-editor', Editor)

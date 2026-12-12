@@ -1,4 +1,4 @@
-// What <mini-editor> keeps: limited, safe HTML (the editing surface), read from and written to HTML or markdown.
+// What the rich editor (rich-editor.ts) keeps: limited, safe HTML (the editing surface), read from and written to HTML or markdown.
 //
 // HTML in (a value, a paste, the source view) goes through cleanHTML: only the tags and attributes below survive;
 // links and pictures only with http(s) (links also mailto) addresses; everything else is unwrapped or dropped.
@@ -306,7 +306,7 @@ function blockMd(el: Element, out: string[], depth = 0) {
   }
 }
 
-/** Editor content as a note's markdown: each block a line (or a few), as notes are stored. */
+/** RichEditor content as a note's markdown: each block a line (or a few), as notes are stored. */
 export function toMarkdown(root: ParentNode): string {
   const out: string[] = []
   for (const c of root.children) blockMd(c, out)
@@ -314,6 +314,6 @@ export function toMarkdown(root: ParentNode): string {
   return out.join('\n')
 }
 
-/** Editor content in the format it's kept in. */
+/** RichEditor content in the format it's kept in. */
 export const serialize = (root: HTMLElement, format: 'html' | 'markdown'): string =>
   format === 'markdown' ? toMarkdown(root) : toHTML(root.innerHTML)

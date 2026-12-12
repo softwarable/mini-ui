@@ -1,4 +1,4 @@
-// The shape of a title parser: what <mini-title> and <mini-add-row> take to read #tags, @dates or anything else an app
+// The shape of a title parser: what <mini-textedit> and <mini-add-row> take to read #tags, @dates or anything else an app
 // types into a title. The parser itself is the app's (test/title-parser.ts is an example).
 
 /** A day ("2026-11-20") or month ("2026-12"); `end` only when it's a range. */
@@ -25,7 +25,7 @@ export interface TitleMark {
   kind: 'tag' | 'date'
 }
 
-/** Reads typed title text and writes it back: what <mini-title> runs while editing. */
+/** Reads typed title text and writes it back: what <mini-textedit> runs while editing. */
 export interface TitleParser {
   /** On commit: the typed text, read. */
   read(text: string): TitleParts

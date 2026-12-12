@@ -1,7 +1,7 @@
 // The main import: <mini-toast>, <mini-dialog>, <mini-menu> and <mini-drawer>, defined on import, and the helpers
 // around them. The rest have their own imports, so a page carries only what it uses: mini-ui/date-picker,
 // mini-ui/swatches, mini-ui/icon-picker, mini-ui/icons, mini-ui/node (with title and note), mini-ui/add-row,
-// mini-ui/editor.
+// mini-ui/html-editor.
 export type { DatePicker, DateShortcut } from './date-picker'
 export type { Drawer, DrawerCloseReason } from './drawer'
 export { type ConfirmOptions, closeDialog, confirmDialog, isDialogOpen } from './dialog'

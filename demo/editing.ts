@@ -1,9 +1,9 @@
-// The demo's <mini-title>, <mini-add-row> and <mini-note> sections, each used the way an app would: state in
+// The demo's <mini-textedit>, <mini-add-row> and <mini-md-editor> sections, each used the way an app would: state in
 // signals, the events applied to its own data.
 import { titleParser } from '../test/title-parser'
 import '../src/add-row'
-import '../src/note'
-import '../src/title'
+import '../src/md-editor'
+import '../src/textedit'
 import { html, signal } from 'mini'
 
 type Section = (id: string, title: string, intro: unknown, body: unknown) => unknown
@@ -17,17 +17,20 @@ const added = signal<string[]>([])
 const addParser = titleParser()
 const noteText = signal('**Agenda**\n- [x] owners\n- [ ] first dates\n\nSee [the brief](https://example.com).')
 const noteEditing = signal(false)
+const card = signal('**Levels** first, then _waves_.\n- [x] gameplay\n- [ ] level design')
+const cardEditing = signal(false)
+const place = signal<'top' | 'bottom' | 'docked' | 'none'>('top')
 
 export function editingSections(section: Section, demo: Demo) {
   return html`${section(
-    'mini-title',
-    '<mini-title>',
+    'mini-textedit',
+    '<mini-textedit>',
     'A name edited in place, wrapping the same way in both: here, as a list’s name.',
     demo(
       'A list name',
       'value · editable · state · select="all"',
       html`<div style="font-size: 20px; font-weight: 700; max-width: 360px">
-        <mini-title
+        <mini-textedit
           .value=${listName.value}
           editable
           select="all"
@@ -38,7 +41,7 @@ export function editingSections(section: Section, demo: Demo) {
             listEditing.value = false
           }}
           @cancel=${() => (listEditing.value = false)}
-        ></mini-title>
+        ></mini-textedit>
       </div>`,
       'Double-click to rename. Enter or Tab saves, Esc cancels.',
     ),
@@ -65,14 +68,14 @@ export function editingSections(section: Section, demo: Demo) {
     ),
   )}
   ${section(
-    'mini-note',
-    '<mini-note>',
-    'A note: markdown in preview (tasks tick without editing), and a light editor with list help, ⌘B ⌘I ⌘K and a toolbar.',
-    demo(
+    'mini-md-editor',
+    '<mini-md-editor>',
+    'Markdown in two modes: preview (formatted; tasks tick without editing) and edit (formatted as you type, or a plain text box). The app switches them with state.',
+    html`${demo(
       'Markdown',
       'value · editable · state · toolbar · @change',
       html`<div style="max-width: 420px; font-size: 14px">
-        <mini-note
+        <mini-md-editor
           .value=${noteText.value}
           editable
           toolbar
@@ -84,9 +87,41 @@ export function editingSections(section: Section, demo: Demo) {
             noteEditing.value = false
           }}
           @cancel=${() => (noteEditing.value = false)}
-        ></mini-note>
+        ></mini-md-editor>
       </div>`,
       'Double-click to edit. Enter saves; Shift+Enter is a new line (lists carry on); Esc cancels.',
-    ),
+    )}
+    ${demo(
+      'In a card',
+      'toolbar="top|bottom|docked|none" · anchor · placeholder',
+      html`<div class="mini-vstack mini-gap-3">
+        <div class="mini-seg" role="group" aria-label="Toolbar">
+          ${(['top', 'bottom', 'docked', 'none'] as const).map(
+            (p) =>
+              html`<button aria-pressed=${String(place.value === p)} @click=${() => (place.value = p)}>${p}</button>`,
+          )}
+        </div>
+        <div class="ks-note-card">
+          <div class="ks-note-title">A puzzle game</div>
+          <mini-md-editor
+            editable
+            toolbar=${place.value}
+            anchor=".ks-note-card"
+            placeholder="Add a note…"
+            .value=${card.value}
+            .state=${cardEditing.value ? 'edit' : 'preview'}
+            @edit=${() => (cardEditing.value = true)}
+            @input=${(e: Event) => (card.value = detail<{ value: string }>(e).value)}
+            @commit=${(e: Event) => {
+              card.value = detail<{ value: string }>(e).value
+              cardEditing.value = false
+            }}
+            @cancel=${() => (cardEditing.value = false)}
+          ></mini-md-editor>
+        </div>
+        <pre class="ks-note-md">${card.value}</pre>
+      </div>`,
+      'Double-click the note: the toolbar floats above its card (anchor), or below, or sits in the note. What it stores is under it, live: markdown, one line a block.',
+    )}`,
   )}`
 }

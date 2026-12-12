@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { type Editor, rangeIn } from './editor'
-import './editor'
+import { type RichEditor, rangeIn } from './rich-editor'
+import './html-editor'
 
 const tick = () => new Promise((r) => setTimeout(r, 0))
-async function editor(props: Partial<Editor> = {}) {
-  const el = document.createElement('mini-editor') as Editor
+async function editor(props: Partial<RichEditor> = {}) {
+  const el = document.createElement('mini-html-editor') as RichEditor
   Object.assign(el, props)
   document.body.appendChild(el)
   await tick()
@@ -21,7 +21,7 @@ afterEach(() => {
   document.body.textContent = ''
 })
 
-describe('<mini-editor>', () => {
+describe('<mini-html-editor> (rich-editor.ts)', () => {
   it("loads HTML, cleaned, and sends what's typed as HTML", async () => {
     const e = await editor({ value: '<p>Hi <b>there</b><script>x()</script></p>' })
     expect(e.visual().innerHTML).toBe('<p>Hi <strong>there</strong></p>')

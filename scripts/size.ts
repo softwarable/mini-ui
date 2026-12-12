@@ -20,17 +20,17 @@ const JS: [name: string, entry: string, budget: number][] = [
   ['mini-ui/add-row', src('add-row.ts'), 5],
   ['mini-ui/icon-picker (with the catalogue)', src('icon-picker.ts'), 14],
   ['mini-ui/icons (with the catalogue)', src('icons.ts'), 12],
-  ['mini-ui/title', src('title.ts'), 4],
-  // the note carries the markdown renderer and its plain-text editor; the rich editor loads later
-  ['mini-ui/note', src('note.ts'), 8],
-  ['mini-ui/editor', src('editor.ts'), 20],
+  ['mini-ui/textedit', src('textedit.ts'), 4],
+  // the md editor carries the markdown renderer and its plain-text editor; the rich editor loads later
+  ['mini-ui/md-editor', src('md-editor.ts'), 8],
+  ['mini-ui/html-editor', src('html-editor.ts'), 20],
   ['mini-ui/kit (the kit as text)', src('kit.ts'), 5],
   ['mini-ui/check', src('check.ts'), 2],
   ['mini-ui/theme', src('theme.ts'), 1.5],
   ['mini-ui/palette', src('palette.ts'), 3],
   ['mini-ui/markdown', src('lib/markdown.ts'), 2],
 ]
-const LATER_BUDGET = 20 // what an entry loads on demand (the note's editor, the first time it's edited)
+const LATER_BUDGET = 20 // what an entry loads on demand (the md editor's rich editor, the first time it's edited)
 const CSS_BUDGET = 8 // tokens.css + base.css + kit.css
 const TYPICAL_BUDGET = 20 // the page CSS + the main import + the date picker + swatches
 

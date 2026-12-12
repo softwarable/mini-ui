@@ -11,10 +11,10 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./title": "./src/title.ts",
-    "./note": "./src/note.ts",
+    "./textedit": "./src/textedit.ts",
+    "./md-editor": "./src/md-editor.ts",
     "./add-row": "./src/add-row.ts",
-    "./editor": "./src/editor.ts",
+    "./html-editor": "./src/html-editor.ts",
     "./menu": "./src/menu.ts",
     "./drawer": "./src/drawer.ts",
     "./date-picker": "./src/date-picker.ts",

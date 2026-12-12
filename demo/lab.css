@@ -378,7 +378,7 @@ mini-drawer.ks-drawer {
   font-size: var(--mini-text-xs);
 }
 
-/* <mini-editor> demos */
+/* the md editor in a card */
 .ks-note-card {
   max-width: 340px;
   padding: 12px 16px;

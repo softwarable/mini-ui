@@ -1,18 +1,18 @@
-// The editor inside <mini-note>, behind a small interface so a richer one (formatted as you type) can replace it
+// The editor inside <mini-md-editor>, behind a small interface so a richer one (formatted as you type) can replace it
 // without touching the note, the node or the apps: it reads and writes the same markdown (or plain text).
 //
 // The first engine is markdown text in a box that grows with it: lists continue on a new line (an empty item ends
 // the list), ⌘B / ⌘I / ⌘K wrap the selection in bold, italic or a link, and the toolbar's commands do the same.
-// Loaded the first time a note is edited (note.ts imports it on demand).
+// Loaded the first time a note is edited (md-editor.ts imports it on demand).
 
-export type NoteFormat = 'markdown' | 'plain'
-export type NoteCommand = 'bold' | 'italic' | 'list' | 'task' | 'link'
-export type NoteSelect = 'end' | 'all' | 'start'
+export type MdFormat = 'markdown' | 'plain'
+export type MdCommand = 'bold' | 'italic' | 'list' | 'task' | 'link'
+export type MdSelect = 'end' | 'all' | 'start'
 
-export interface NoteEngineOptions {
+export interface MdEngineOptions {
   value: string
-  format: NoteFormat
-  select: NoteSelect
+  format: MdFormat
+  select: MdSelect
   placeholder: string
   onInput(value: string): void
   /** The note's own keys (commit, cancel, leave) first: true when it handled one. */
@@ -20,12 +20,12 @@ export interface NoteEngineOptions {
   onBlur(e: FocusEvent): void
 }
 
-export interface NoteEngine {
-  mount(host: HTMLElement, o: NoteEngineOptions): void
+export interface MdEngine {
+  mount(host: HTMLElement, o: MdEngineOptions): void
   /** Always markdown (or plain text). */
   value(): string
-  focus(at?: NoteSelect): void
-  run?(cmd: NoteCommand): void
+  focus(at?: MdSelect): void
+  run?(cmd: MdCommand): void
   /** The caret is at the very start (Up there leaves the note). */
   atStart(): boolean
   destroy(): void
@@ -66,7 +66,7 @@ export function newline(text: string, from: number, to: number): { text: string;
 }
 
 /** The text and selection after a toolbar command on from..to. */
-export function command(cmd: NoteCommand, text: string, from: number, to: number) {
+export function command(cmd: MdCommand, text: string, from: number, to: number) {
   const sel = text.slice(from, to)
   const wrap = (l: string, r: string, inner = sel) => {
     const t = text.slice(0, from) + l + inner + r + text.slice(to)
@@ -94,9 +94,9 @@ export function command(cmd: NoteCommand, text: string, from: number, to: number
 }
 
 /** The first engine: markdown text in a growing box. */
-export function textEngine(): NoteEngine {
+export function textEngine(): MdEngine {
   let ta: HTMLTextAreaElement | null = null
-  let o: NoteEngineOptions | null = null
+  let o: MdEngineOptions | null = null
   const grow = () => {
     if (!ta) return
     ta.style.height = 'auto'
@@ -133,7 +133,7 @@ export function textEngine(): NoteEngine {
       e.preventDefault()
       apply(newline(ta.value, ta.selectionStart, ta.selectionEnd))
     } else if (mod && !e.altKey && o.format === 'markdown') {
-      const cmd = ({ b: 'bold', i: 'italic', k: 'link' } as Record<string, NoteCommand>)[e.key.toLowerCase()]
+      const cmd = ({ b: 'bold', i: 'italic', k: 'link' } as Record<string, MdCommand>)[e.key.toLowerCase()]
       if (!cmd) return
       e.preventDefault()
       apply(command(cmd, ta.value, ta.selectionStart, ta.selectionEnd))

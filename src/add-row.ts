@@ -15,14 +15,14 @@
 // one line. A click anywhere on the row but its slots puts the caret in the text; so does .focus().
 //
 // Looks: --mini-add-h (its least height, default --mini-control-h), --mini-add-hover (the shade under the pointer),
-// --mini-edit-bg and --mini-edit-ring (the field while typing, as <mini-title>'s), --mini-mark-tag and --mini-mark-date. Parts:
+// --mini-edit-bg and --mini-edit-ring (the field while typing, as <mini-textedit>'s), --mini-mark-tag and --mini-mark-date. Parts:
 // row, plus, edit.
 import type { TitleParser } from './lib/when'
 import { Plus } from './generated/lucide'
 import { Component, css, define, html } from 'mini'
 import { nodeIcon as icon } from './lib/svg'
 import { base } from './styles'
-import { oneLine, paintMarks, plainEditable, selectText, selectionIn, offsetIn } from './title'
+import { oneLine, paintMarks, plainEditable, selectText, selectionIn, offsetIn } from './textedit'
 
 export class AddRow extends Component {
   static override props = {
@@ -113,7 +113,7 @@ export class AddRow extends Component {
       .mirror mark.date {
         background: var(--mini-mark-date, color-mix(in srgb, var(--mini-warn, #d97706) 24%, transparent));
       }
-      /* a block, selectable even where the app's page isn't (as <mini-title>'s field: Safari needs both for a caret) */
+      /* a block, selectable even where the app's page isn't (as <mini-textedit>'s field: Safari needs both for a caret) */
       .edit {
         position: relative;
         outline: none;

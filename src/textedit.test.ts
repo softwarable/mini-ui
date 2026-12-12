@@ -1,11 +1,11 @@
 import { titleParser } from '../test/title-parser'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { Title } from './title'
-import './title'
+import type { TextEdit } from './textedit'
+import './textedit'
 
 const tick = () => new Promise((r) => setTimeout(r, 0))
-async function title(props: Partial<Title> = {}) {
-  const el = document.createElement('mini-title') as Title
+async function title(props: Partial<TextEdit> = {}) {
+  const el = document.createElement('mini-textedit') as TextEdit
   Object.assign(el, props)
   document.body.appendChild(el)
   await tick()
@@ -30,7 +30,7 @@ afterEach(() => {
   document.body.textContent = ''
 })
 
-describe('<mini-title>', () => {
+describe('<mini-textedit>', () => {
   it('shows the value, or the placeholder when empty', async () => {
     const t = await title({ value: 'Kickoff' })
     expect(t.view().textContent).toBe('Kickoff')
@@ -52,7 +52,7 @@ describe('<mini-title>', () => {
     t.el.editable = true
     await tick()
     t.view().dispatchEvent(new MouseEvent('dblclick', { bubbles: true }))
-    expect(t.events).toEqual([['edit', { part: 'title' }]])
+    expect(t.events).toEqual([['edit', {}]])
   })
 
   it('ignores state="edit" unless editable', async () => {
@@ -71,8 +71,8 @@ describe('<mini-title>', () => {
     const e = t.key('Enter')
     expect(e.defaultPrevented).toBe(true)
     expect(t.events).toEqual([
-      ['input', { part: 'title', value: 'Kickoff meeting' }],
-      ['commit', { part: 'title', value: 'Kickoff meeting', how: 'enter' }],
+      ['input', { value: 'Kickoff meeting' }],
+      ['commit', { value: 'Kickoff meeting', how: 'enter' }],
     ])
   })
 
@@ -127,7 +127,7 @@ describe('<mini-title>', () => {
     expect(t.events).toHaveLength(2) // already committed
     t.type('AB')
     t.edit().dispatchEvent(new FocusEvent('blur'))
-    expect(t.events.at(-1)).toEqual(['commit', { part: 'title', value: 'AB', how: 'blur' }])
+    expect(t.events.at(-1)).toEqual(['commit', { value: 'AB', how: 'blur' }])
   })
 
   it('Esc cancels with the text it started from; Shift+Enter asks for the note', async () => {
@@ -136,8 +136,8 @@ describe('<mini-title>', () => {
     t.key('Enter', { shiftKey: true })
     t.key('Escape')
     expect(t.events.slice(1)).toEqual([
-      ['note-open', { part: 'title', value: 'New' }],
-      ['cancel', { part: 'title', value: 'New', original: 'Old' }],
+      ['note-open', { value: 'New' }],
+      ['cancel', { value: 'New', original: 'Old' }],
     ])
   })
 
@@ -158,7 +158,7 @@ describe('<mini-title>', () => {
     const t = await title({ value: 'Plan', editable: true, state: 'edit', select: 'start' })
     t.key('ArrowDown')
     t.key('ArrowUp')
-    expect(t.events).toEqual([['leave', { part: 'title', dir: 'up' }]])
+    expect(t.events).toEqual([['leave', { dir: 'up' }]])
   })
 
   it('with a parser: tints what it understood and commits the parts', async () => {
@@ -174,7 +174,6 @@ describe('<mini-title>', () => {
     expect(t.events.at(-1)).toEqual([
       'commit',
       {
-        part: 'title',
         value: 'Trip #travel @dec 2',
         how: 'enter',
         parsed: { title: 'Trip', tags: ['travel'], when: { start: '2026-12-02' } },
@@ -201,6 +200,6 @@ describe('<mini-title>', () => {
     document.body.addEventListener('input', (e) => seen.push((e as unknown as CustomEvent).detail))
     t.edit().textContent = 'AB'
     t.edit().dispatchEvent(new Event('input', { bubbles: true, composed: true }))
-    expect(seen).toEqual([{ part: 'title', value: 'AB' }])
+    expect(seen).toEqual([{ value: 'AB' }])
   })
 })
