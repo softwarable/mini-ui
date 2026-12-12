@@ -38,7 +38,7 @@ import { nodeSections } from './nodes'
 
 type IconRef = Parameters<typeof iconSvg>[0]
 /** A line icon drawn with the kit's .mini-icon class (16px; .mini-icon-lg 20px). */
-const ki = (ref: IconRef, cls = 'icon') => unsafeHTML(iconSvg(ref, null).replace('<svg ', `<svg class="${cls}" `))
+const ki = (ref: IconRef, cls = 'mini-icon') => unsafeHTML(iconSvg(ref, null).replace('<svg ', `<svg class="${cls}" `))
 
 /** One example: a title, the names it shows, the live example and an optional note. */
 const demo = (title: string, names: string, body: unknown, note?: unknown) =>
@@ -216,7 +216,7 @@ const layout = () =>
     'Stacks',
     '.mini-vstack · .mini-hstack · .mini-spacer',
     html`<div class="mini-vstack">
-      <div class="mini-hstack">${box('hstack')} ${box('8px apart')} ${box('wraps')}<span class="mini-spacer"></span>${box('after .mini-spacer')}</div>
+      <div class="mini-hstack">${box('mini-hstack')} ${box('8px apart')} ${box('wraps')}<span class="mini-spacer"></span>${box('after .mini-spacer')}</div>
       ${box('vstack: one under another')} ${box('16px apart')}
     </div>`,
   )}
@@ -271,7 +271,7 @@ const surfaces = () =>
     )}
   ${demo(
     'List',
-    '.mini-list · .mini-card.flush.list',
+    '.mini-list · .mini-card.flush.mini-list',
     html`<div class="mini-card flush mini-list">
       ${['Design review', 'Ship the update', 'Plan the quarter'].map(
         (t, i) =>
@@ -680,7 +680,7 @@ const icons = () =>
       'Sizes',
       '.mini-icon (16px) · .mini-icon-lg (20px) · icon(ref, size) from mini-ui',
       html`<div class="mini-hstack mini-gap-3">
-      ${[Star, Bell, Folder, Settings].map((i) => ki(i))} ${[Star, Bell, Folder, Settings].map((i) => ki(i, 'icon icon-lg'))}
+      ${[Star, Bell, Folder, Settings].map((i) => ki(i))} ${[Star, Bell, Folder, Settings].map((i) => ki(i, 'mini-icon mini-icon-lg'))}
     </div>`,
     )}
   ${demo(
