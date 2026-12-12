@@ -101,3 +101,22 @@ export function tabKeys(e: KeyboardEvent): void {
   tabs[to].focus()
   tabs[to].click()
 }
+
+/** The pages a pagination shows (the kit's .mini-pagination): the first and the last, the page on show with `around`
+ *  pages either side, and null for each gap. pageRange(5, 20) → [1, null, 4, 5, 6, null, 20]. A gap of one page shows
+ *  the page instead (1 2 3, not 1 … 3), so the list is as long whichever page is on show. Pages count from 1. */
+export function pageRange(page: number, total: number, around = 1): (number | null)[] {
+  if (total < 1) return []
+  const at = Math.min(Math.max(1, Math.round(page)), total)
+  const slots = 2 * around + 5 // first, gap, around · page · around, gap, last
+  if (total <= slots) return Array.from({ length: total }, (_, i) => i + 1)
+  // the window around the page, kept the same width near either end
+  const from = Math.max(2, Math.min(at - around, total - around * 2 - 2))
+  const to = Math.min(total - 1, Math.max(at + around, around * 2 + 3))
+  const out: (number | null)[] = [1]
+  out.push(from > 3 ? null : 2) // a gap of only page 2 shows it
+  for (let n = Math.max(from, 3); n <= Math.min(to, total - 2); n++) out.push(n)
+  out.push(to < total - 2 ? null : total - 1)
+  out.push(total)
+  return out
+}

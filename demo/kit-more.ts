@@ -1,9 +1,9 @@
 // The demo's sections for the kit's overlays, navigation, data and feedback parts (css/overlays.css, navigation.css,
 // data.css, feedback.css): each used the way an app would, the browser doing the behaviour.
-import { Bell, CircleAlert, CircleCheck, Info, Settings, TriangleAlert, X } from 'lucide'
+import { Bell, ChevronLeft, ChevronRight, CircleAlert, CircleCheck, Info, Settings, TriangleAlert, X } from 'lucide'
 import { html, signal, unsafeHTML } from 'mini'
 import { iconSvg } from '../src/icons'
-import { placeMenu, tabKeys } from '../src/kit'
+import { pageRange, placeMenu, tabKeys } from '../src/kit'
 
 type Section = (id: string, title: string, intro: unknown, body: unknown) => unknown
 type Demo = (title: string, names: string, body: unknown, note?: unknown) => unknown
@@ -76,6 +76,8 @@ export function overlaySection(section: Section, demo: Demo) {
   )
 }
 
+const page = signal(5)
+const PAGES = 20
 const tab = signal<'overview' | 'activity' | 'settings'>('overview')
 const TABS = [
   ['overview', 'Overview'],
@@ -130,6 +132,32 @@ export function navigationSection(section: Section, demo: Demo) {
         </details>
       </div>`,
       'The browser opens and closes them; the same name lets only one be open.',
+    )}
+    ${demo(
+      'Pagination',
+      'ol.mini-pagination · [aria-current="page"] · [aria-disabled] · pageRange(page, total, around?)',
+      html`<nav aria-label="Pages">
+          <ol class="mini-pagination">
+            <li>
+              <button aria-label="Previous page" aria-disabled=${String(page.value === 1)} @click=${() => (page.value = Math.max(1, page.value - 1))}>
+                ${ki(ChevronLeft)}
+              </button>
+            </li>
+            ${pageRange(page.value, PAGES).map((n) =>
+              n === null
+                ? html`<li><span>…</span></li>`
+                : html`<li>
+                    <button aria-current=${n === page.value ? 'page' : null} @click=${() => (page.value = n)}>${n}</button>
+                  </li>`,
+            )}
+            <li>
+              <button aria-label="Next page" aria-disabled=${String(page.value === PAGES)} @click=${() => (page.value = Math.min(PAGES, page.value + 1))}>
+                ${ki(ChevronRight)}
+              </button>
+            </li>
+          </ol>
+        </nav>`,
+      html`Page <span class="ks-out">${page.value}</span> of ${PAGES}. As links (href per page) or buttons (the app shows the page); pageRange() picks the numbers, as many whichever page is on show.`,
     )}
     ${demo(
       'Breadcrumb',

@@ -90,6 +90,61 @@
     padding-bottom: var(--mini-space-3);
   }
 
+  /* <nav aria-label="Pages"><ol class="mini-pagination"><li><a href>…</a></li>…</ol></nav>: pages to go to, as links
+     (a page of its own each) or buttons (the app shows the page). The page on show: aria-current="page"; one that
+     can't be reached (‹ on the first page): aria-disabled="true"; a gap: <li><span>…</span></li>. Which numbers to
+     show: pageRange() in kit.ts. Its token: --mini-pagination-size (an icon button's, so a finger gets 40px). */
+  .mini-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mini-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mini-pagination :is(a, button, span) {
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--mini-pagination-size, var(--mini-tool-size));
+    height: var(--mini-pagination-size, var(--mini-tool-size));
+    padding: 0 var(--mini-space-2);
+    border: 1px solid transparent;
+    border-radius: var(--mini-radius-sm);
+    background: none;
+    color: var(--mini-text);
+    font-size: var(--mini-text-base);
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+  }
+
+  .mini-pagination :is(a, button) {
+    cursor: pointer;
+  }
+
+  .mini-pagination :is(a, button):hover {
+    background: var(--mini-surface-muted);
+  }
+
+  .mini-pagination [aria-current="page"],
+  .mini-pagination [aria-current="page"]:hover {
+    background: var(--mini-accent);
+    color: var(--mini-accent-text);
+    font-weight: var(--mini-weight-semibold);
+  }
+
+  .mini-pagination [aria-disabled="true"],
+  .mini-pagination :disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* a gap in the numbers */
+  .mini-pagination span {
+    color: var(--mini-text-muted);
+  }
+
   /* <nav aria-label="Breadcrumb"><ol class="mini-breadcrumb"><li><a href>…</a></li>…<li aria-current="page">…</li>
      </ol></nav>: where a page is, its parents first. */
   .mini-breadcrumb {

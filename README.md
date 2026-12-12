@@ -145,7 +145,9 @@ The full list, with what each is for, is at the top of `css/kit.css`. In short:
   ancestor's `overflow: hidden` cuts it, and it doesn't replace an icon button's `aria-label`).
 - **Navigation** (`css/navigation.css`): `.mini-tabs[role=tablist] > [role=tab][aria-selected]` (the app shows the
   panel and keeps `tabindex="-1"` on the other tabs; `tabKeys()` does the arrow keys), `details.mini-details` (a
-  section that opens and closes; the same `name` on several: an accordion), `ol.mini-breadcrumb` (in a
+  section that opens and closes; the same `name` on several: an accordion), `ol.mini-pagination` (links or buttons;
+  the page on show `aria-current="page"`, ‹ on the first `aria-disabled="true"`, a gap `<span>…</span>`;
+  `pageRange()` picks the numbers; `--mini-pagination-size`), `ol.mini-breadcrumb` (in a
   `<nav aria-label="Breadcrumb">`; the last item `aria-current="page"`).
 - **Data** (`css/data.css`): `table.mini-table` (`.striped`, `.compact`, `td.num`; wide ones in `.mini-table-wrap`;
   `--mini-table-pad`), `.mini-avatar` (a picture or initials; `.sm`, `.lg`; `--mini-avatar-size`), `kbd.mini-kbd`.
@@ -161,7 +163,9 @@ The full list, with what each is for, is at the top of `css/kit.css`. In short:
 
 Helpers in `mini-ui/kit`: `placeMenu()` and `placePopover()` (a popover at its button, inside the screen),
 `clearDateField()` (the `.clear-field` button of a date or time field), `tabKeys()` (← → Home End in a row of tabs:
-the tab it moves to takes the focus and is clicked, so the app's click handler selects it).
+the tab it moves to takes the focus and is clicked, so the app's click handler selects it), `pageRange(page, total,
+around = 1)` (the pages a pagination shows: `pageRange(5, 20)` is `[1, null, 4, 5, 6, null, 20]`, null a gap, as
+many items whichever page is on show).
 
 ## Palette
 
