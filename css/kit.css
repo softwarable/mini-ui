@@ -60,998 +60,1004 @@
 @import "./control-groups.css";
 @import "./check.css";
 
-/* ---------- base ---------- */
+/* In the mini layer: a page's own CSS (outside any layer) wins over anything here, whatever its specificity. */
+@layer mini {
+  /* ---------- base ---------- */
 
-/* A component's host in a shadow root; the page's root when the kit is a page stylesheet (light DOM). */
-:host,
-:root {
-  display: block;
-  color: var(--mini-text);
-  font: var(--mini-weight-normal) var(--mini-text-md) / 1.5 var(--mini-font-ui);
-}
-
-a {
-  text-underline-offset: var(--mini-link-underline-offset, 0.25em);
-}
-
-h1,
-h2,
-h3,
-h4 {
-  margin: 0;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-}
-
-h1 {
-  font-size: var(--mini-text-2xl);
-  font-weight: var(--mini-weight-bold);
-}
-
-h2 {
-  font-size: var(--mini-text-xl);
-  font-weight: var(--mini-weight-semibold);
-}
-
-h3 {
-  font-size: var(--mini-text-lg);
-  font-weight: var(--mini-weight-semibold);
-}
-
-h4 {
-  font-size: var(--mini-text-md);
-  font-weight: var(--mini-weight-semibold);
-}
-
-p {
-  margin: 0 0 var(--mini-space-2);
-}
-
-/* a page's opening line, under its title */
-.mini-lead {
-  margin: var(--mini-space-1) 0 0;
-  max-width: 60ch;
-  color: var(--mini-text-muted);
-  font-size: var(--mini-text-lg);
-}
-
-.mini-icon {
-  width: 16px;
-  height: 16px;
-  flex: none;
-}
-
-.mini-icon-lg {
-  width: 20px;
-  height: 20px;
-}
-
-/* ---------- layout ---------- */
-
-.mini-page {
-  width: 100%;
-  /* The app's shell owns the width cap (--mini-page-width); this is only edge spacing. */
-  padding: var(--mini-space-4) var(--mini-gutter) var(--mini-space-5);
-}
-
-.mini-page-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--mini-space-2) var(--mini-space-3);
-  margin-bottom: var(--mini-space-3);
-}
-
-.mini-page-head h1 {
-  flex: 1;
-  min-width: 0;
-}
-
-.mini-vstack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mini-space-3);
-}
-
-.mini-hstack {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--mini-space-2);
-}
-
-.mini-spacer {
-  flex: 1;
-}
-
-.mini-cols,
-.mini-cols-2,
-.mini-cols-3 {
-  display: grid;
-  gap: var(--mini-space-3);
-  align-items: start;
-}
-
-.mini-cols {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--mini-col-min, 260px)), 1fr));
-}
-
-.mini-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--mini-space-4);
-  align-items: start;
-}
-
-.mini-split > * {
-  min-width: 0;
-}
-
-@container (min-width: 760px) {
-  .mini-split {
-    grid-template-columns: var(--mini-side-width) minmax(0, 1fr);
+  /* A component's host in a shadow root; the page's root when the kit is a page stylesheet (light DOM). */
+  :host,
+  :root {
+    display: block;
+    color: var(--mini-text);
+    font: var(--mini-weight-normal) var(--mini-text-md) / 1.5 var(--mini-font-ui);
   }
 
-  .mini-split .split-back {
-    display: none;
-  }
-}
-
-@container (max-width: 759px) {
-  .mini-split[data-view="side"] > .split-main,
-  .mini-split[data-view="main"] > .split-side {
-    display: none;
-  }
-}
-
-.mini-split-end {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--mini-space-4);
-  align-items: start;
-}
-
-.mini-split-end > * {
-  min-width: 0;
-}
-
-@container (min-width: 760px) {
-  .mini-split-end {
-    grid-template-columns: minmax(0, 1fr) var(--mini-side-width);
+  a {
+    text-underline-offset: var(--mini-link-underline-offset, 0.25em);
   }
 
-  .mini-split-end > .split-side {
-    grid-column: 2;
-    grid-row: 1;
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
   }
 
-  .mini-split-end > .split-main {
-    grid-column: 1;
-    grid-row: 1;
-  }
-}
-
-@media (min-width: 640px) {
-  .mini-cols-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  h1 {
+    font-size: var(--mini-text-2xl);
+    font-weight: var(--mini-weight-bold);
   }
 
+  h2 {
+    font-size: var(--mini-text-xl);
+    font-weight: var(--mini-weight-semibold);
+  }
+
+  h3 {
+    font-size: var(--mini-text-lg);
+    font-weight: var(--mini-weight-semibold);
+  }
+
+  h4 {
+    font-size: var(--mini-text-md);
+    font-weight: var(--mini-weight-semibold);
+  }
+
+  p {
+    margin: 0 0 var(--mini-space-2);
+  }
+
+  /* a page's opening line, under its title */
+  .mini-lead {
+    margin: var(--mini-space-1) 0 0;
+    max-width: 60ch;
+    color: var(--mini-text-muted);
+    font-size: var(--mini-text-lg);
+  }
+
+  .mini-icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+
+  .mini-icon-lg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* ---------- layout ---------- */
+
+  .mini-page {
+    width: 100%;
+    /* The app's shell owns the width cap (--mini-page-width); this is only edge spacing. */
+    padding: var(--mini-space-4) var(--mini-gutter) var(--mini-space-5);
+  }
+
+  .mini-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mini-space-2) var(--mini-space-3);
+    margin-bottom: var(--mini-space-3);
+  }
+
+  .mini-page-head h1 {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mini-vstack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mini-space-3);
+  }
+
+  .mini-hstack {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mini-space-2);
+  }
+
+  .mini-spacer {
+    flex: 1;
+  }
+
+  .mini-cols,
+  .mini-cols-2,
   .mini-cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: grid;
+    gap: var(--mini-space-3);
+    align-items: start;
   }
-}
 
-/* ---------- surfaces ---------- */
+  .mini-cols {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--mini-col-min, 260px)), 1fr));
+  }
 
-.mini-card {
-  padding: var(--mini-space-3);
-  background: var(--mini-surface);
-  border: 1px solid var(--mini-border);
-  border-radius: var(--mini-radius);
-  box-shadow: var(--mini-shadow);
-}
+  .mini-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--mini-space-4);
+    align-items: start;
+  }
 
-.mini-card.flush {
-  padding: 0;
-  overflow: hidden;
-}
+  .mini-split > * {
+    min-width: 0;
+  }
 
-.mini-card-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--mini-space-2);
-  padding: 12px var(--mini-space-3);
-  border-bottom: 1px solid var(--mini-border);
-}
+  @container (min-width: 760px) {
+    .mini-split {
+      grid-template-columns: var(--mini-side-width) minmax(0, 1fr);
+    }
 
-.mini-card-head h2,
-.mini-card-head h3 {
-  flex: 1;
-  min-width: 0;
-  font-size: var(--mini-text-md);
-  font-weight: var(--mini-weight-semibold);
-}
+    .mini-split .split-back {
+      display: none;
+    }
+  }
 
-.mini-card-body {
-  padding: var(--mini-space-3);
-}
+  @container (max-width: 759px) {
+    .mini-split[data-view="side"] > .split-main,
+    .mini-split[data-view="main"] > .split-side {
+      display: none;
+    }
+  }
 
-.mini-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+  .mini-split-end {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--mini-space-4);
+    align-items: start;
+  }
 
-.mini-list > * {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--mini-border);
-}
+  .mini-split-end > * {
+    min-width: 0;
+  }
 
-.mini-list > :last-child {
-  border-bottom: 0;
-}
+  @container (min-width: 760px) {
+    .mini-split-end {
+      grid-template-columns: minmax(0, 1fr) var(--mini-side-width);
+    }
 
-/* a list in a card (or a card that is a list): its rows keep the card's inner space */
-.mini-card.flush > .mini-list > *,
-.mini-card.flush.mini-list > * {
-  padding-inline: var(--mini-space-3);
-}
+    .mini-split-end > .split-side {
+      grid-column: 2;
+      grid-row: 1;
+    }
 
-/* ---------- controls ---------- */
+    .mini-split-end > .split-main {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
 
-.mini-linkbtn {
-  /* an icon and its words side by side; the space between isn't underlined (a link's isn't either
+  @media (min-width: 640px) {
+    .mini-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mini-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ---------- surfaces ---------- */
+
+  /* a card's own tokens: --mini-card-bg, -border, -radius, -pad, -shadow */
+  .mini-card {
+    padding: var(--mini-card-pad, var(--mini-space-3));
+    background: var(--mini-card-bg, var(--mini-surface));
+    border: 1px solid var(--mini-card-border, var(--mini-border));
+    border-radius: var(--mini-card-radius, var(--mini-radius));
+    box-shadow: var(--mini-card-shadow, var(--mini-shadow));
+  }
+
+  .mini-card.flush {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .mini-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mini-space-2);
+    padding: 12px var(--mini-space-3);
+    border-bottom: 1px solid var(--mini-border);
+  }
+
+  .mini-card-head h2,
+  .mini-card-head h3 {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--mini-text-md);
+    font-weight: var(--mini-weight-semibold);
+  }
+
+  .mini-card-body {
+    padding: var(--mini-space-3);
+  }
+
+  .mini-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mini-list > * {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--mini-border);
+  }
+
+  .mini-list > :last-child {
+    border-bottom: 0;
+  }
+
+  /* a list in a card (or a card that is a list): its rows keep the card's inner space */
+  .mini-card.flush > .mini-list > *,
+  .mini-card.flush.mini-list > * {
+    padding-inline: var(--mini-space-3);
+  }
+
+  /* ---------- controls ---------- */
+
+  .mini-linkbtn {
+    /* an icon and its words side by side; the space between isn't underlined (a link's isn't either
      until hovered, like a button's) */
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--mini-accent);
-  font-weight: var(--mini-weight-semibold);
-  text-decoration: none;
-  cursor: pointer;
-}
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--mini-accent);
+    font-weight: var(--mini-weight-semibold);
+    text-decoration: none;
+    cursor: pointer;
+  }
 
-.mini-linkbtn:hover {
-  text-decoration: underline;
-  text-underline-offset: var(--mini-link-underline-offset, 0.25em);
-}
+  .mini-linkbtn:hover {
+    text-decoration: underline;
+    text-underline-offset: var(--mini-link-underline-offset, 0.25em);
+  }
 
-label.mini-label {
-  display: grid;
-  gap: 6px;
-  color: var(--mini-text-muted);
-  font-size: var(--mini-text-sm);
-  font-weight: var(--mini-weight-semibold);
-}
+  label.mini-label {
+    display: grid;
+    gap: 6px;
+    color: var(--mini-text-muted);
+    font-size: var(--mini-text-sm);
+    font-weight: var(--mini-weight-semibold);
+  }
 
-label.mini-label > .mini-field {
-  font-weight: var(--mini-weight-normal);
-}
+  label.mini-label > .mini-field {
+    font-weight: var(--mini-weight-normal);
+  }
 
-/* a group of controls under one label (checkboxes, radios): fieldset.mini-group > legend.mini-label */
-fieldset.mini-group {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
+  /* a group of controls under one label (checkboxes, radios): fieldset.mini-group > legend.mini-label */
+  fieldset.mini-group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
 
-legend.mini-label {
-  margin-bottom: 6px;
-  padding: 0;
-  color: var(--mini-text-muted);
-  font-size: var(--mini-text-sm);
-  font-weight: var(--mini-weight-semibold);
-}
+  legend.mini-label {
+    margin-bottom: 6px;
+    padding: 0;
+    color: var(--mini-text-muted);
+    font-size: var(--mini-text-sm);
+    font-weight: var(--mini-weight-semibold);
+  }
 
-/* <input type="checkbox" class="switch">: on/off, for a setting that applies at once */
-input.mini-switch {
-  position: relative;
-  flex: none;
-  width: 42px;
-  height: 25px;
-  margin: 0;
-  border-radius: var(--mini-radius-pill);
-  background: var(--mini-border);
-  cursor: pointer;
-  appearance: none;
-  transition: background 0.15s;
-  vertical-align: middle; /* beside its label's text, centred on it (not sat on its baseline) */
-}
+  /* <input type="checkbox" class="switch">: on/off, for a setting that applies at once */
+  input.mini-switch {
+    position: relative;
+    flex: none;
+    width: 42px;
+    height: 25px;
+    margin: 0;
+    border-radius: var(--mini-radius-pill);
+    background: var(--mini-border);
+    cursor: pointer;
+    appearance: none;
+    transition: background var(--mini-duration) var(--mini-ease);
+    vertical-align: middle; /* beside its label's text, centred on it (not sat on its baseline) */
+  }
 
-input.mini-switch::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
-  background: var(--mini-surface);
-  box-shadow: var(--mini-shadow);
-  transition: transform 0.15s;
-}
+  input.mini-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--mini-surface);
+    box-shadow: var(--mini-shadow);
+    transition: transform var(--mini-duration) var(--mini-ease);
+  }
 
-input.mini-switch:checked {
-  background: var(--mini-accent);
-}
+  input.mini-switch:checked {
+    background: var(--mini-accent);
+  }
 
-input.mini-switch:checked::after {
-  transform: translateX(17px);
-}
+  input.mini-switch:checked::after {
+    transform: translateX(17px);
+  }
 
-input.mini-switch:focus-visible {
-  outline: 2px solid var(--mini-accent);
-  outline-offset: 2px;
-}
+  input.mini-switch:focus-visible {
+    outline: 2px solid var(--mini-accent);
+    outline-offset: 2px;
+  }
 
-.mini-seg {
-  display: inline-flex;
-  overflow: hidden;
-  border: 1px solid var(--mini-border);
-  border-radius: var(--mini-radius-sm);
-  background: var(--mini-surface);
-}
+  .mini-seg {
+    display: inline-flex;
+    overflow: hidden;
+    border: 1px solid var(--mini-border);
+    border-radius: var(--mini-radius-sm);
+    background: var(--mini-surface);
+  }
 
-.mini-seg > button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border: 0;
-  background: none;
-  color: var(--mini-text-muted);
-  font-size: var(--mini-text-base);
-  cursor: pointer;
-}
-
-.mini-seg > button + button {
-  border-left: 1px solid var(--mini-border);
-}
-
-.mini-seg > button:hover {
-  color: var(--mini-text);
-}
-
-.mini-seg > button[aria-pressed="true"] {
-  background: var(--mini-accent-soft);
-  color: var(--mini-text);
-  font-weight: var(--mini-weight-semibold);
-}
-
-/* figures side by side, as tiles (a label over a value) */
-.mini-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(calc(var(--mini-space-5) * 2.5), 1fr));
-  gap: var(--mini-space-2);
-}
-
-.mini-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  padding: var(--mini-space-2) var(--mini-space-3);
-  border: 1px solid var(--mini-border);
-  border-radius: var(--mini-radius);
-  background: var(--mini-surface);
-}
-
-.mini-stat-label {
-  color: var(--mini-text-muted);
-  font-size: var(--mini-text-xs);
-  font-weight: var(--mini-weight-semibold);
-}
-
-.mini-stat-value {
-  font-size: var(--mini-text-lg);
-  font-weight: var(--mini-weight-semibold);
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-
-.mini-stat.ok .mini-stat-value {
-  color: var(--mini-ok);
-}
-
-.mini-stat.bad .mini-stat-value {
-  color: var(--mini-danger);
-}
-
-/* a bar of parts of a whole: each span a part, its width (inline) its share */
-.mini-meter {
-  display: flex;
-  height: var(--mini-space-2);
-  overflow: hidden;
-  border-radius: var(--mini-radius-pill);
-  background: var(--mini-surface-muted);
-}
-
-.mini-meter > span {
-  flex: none;
-  background: var(--mini-accent);
-}
-
-.mini-meter > span.soft {
-  background: var(--mini-accent-line);
-}
-
-.mini-meter > span.bad {
-  background: var(--mini-danger);
-}
-
-.mini-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 0 8px;
-  border: 1px solid var(--mini-border);
-  border-radius: var(--mini-radius-pill);
-  color: var(--mini-text-muted);
-  font-size: var(--mini-text-xs);
-  font-weight: var(--mini-weight-semibold);
-  line-height: 1.6;
-  white-space: nowrap;
-}
-
-.mini-badge .mini-icon {
-  width: 13px;
-  height: 13px;
-}
-
-.mini-badge.ok,
-.mini-badge.warn,
-.mini-badge.bad,
-.mini-badge.accent {
-  border-color: transparent;
-}
-
-.mini-badge.ok {
-  background: var(--mini-ok-soft);
-  color: var(--mini-ok);
-}
-
-.mini-badge.warn {
-  background: var(--mini-warn-soft);
-  color: var(--mini-warn);
-}
-
-.mini-badge.bad {
-  background: var(--mini-danger-soft);
-  color: var(--mini-danger);
-}
-
-.mini-badge.accent {
-  background: var(--mini-accent-soft);
-  color: var(--mini-accent);
-}
-
-/* a popover menu: <div class="menu" popover> with .item buttons or links (placed by its owner) */
-.mini-menu {
-  position: fixed;
-  inset: auto;
-  min-width: 200px;
-  margin: 0;
-  padding: 6px;
-  border: 1px solid var(--mini-border);
-  border-radius: 10px;
-  background: var(--mini-surface);
-  color: var(--mini-text);
-  box-shadow: var(--mini-shadow-pop);
-}
-
-.mini-menu .item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 7px 10px;
-  border: 0;
-  border-radius: 7px;
-  background: none;
-  color: inherit;
-  font-size: var(--mini-text-base);
-  text-align: start;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.mini-menu .item:hover,
-.mini-menu .item:focus-visible {
-  background: var(--mini-accent-faint);
-}
-
-.mini-menu .item .mini-icon {
-  color: var(--mini-text-muted);
-}
-
-.mini-menu .item[disabled] {
-  background: none;
-  color: var(--mini-text-muted);
-  cursor: default;
-}
-
-.mini-menu hr {
-  margin: 5px 4px;
-  border: 0;
-  border-top: 1px solid var(--mini-border);
-}
-
-/* Color swatches: a row of colors to pick one from. Each is a button (its color as its background; aria-pressed: the
-   one chosen; .none: no color); label.custom holds an <input type="color"> for any other (.on: the color is its). */
-.mini-swatches {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--mini-space-2);
-}
-
-.mini-swatches > button,
-.mini-swatches > .custom {
-  position: relative;
-  width: var(--mini-control-h-sm);
-  height: var(--mini-control-h-sm);
-  padding: 0;
-  border: 1px solid var(--mini-border);
-  border-radius: var(--mini-radius-pill);
-  background: var(--mini-surface);
-  cursor: pointer;
-}
-
-.mini-swatches > .none {
-  background:
-    linear-gradient(135deg, transparent 45%, var(--mini-danger) 45% 55%, transparent 55%), var(--mini-surface);
-}
-
-.mini-swatches > [aria-pressed="true"],
-.mini-swatches > .custom.on {
-  outline: 2px solid var(--mini-text);
-  outline-offset: 2px;
-}
-
-.mini-swatches > .custom {
-  overflow: hidden;
-  background: conic-gradient(#e5484d, #f5b301, #30a46c, #0090ff, #8e4ec6, #e5484d);
-}
-
-.mini-swatches > .custom input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-
-/* Touch screens: segments and menu items as tall as a button (fields: controls.css). */
-@media (pointer: coarse) {
   .mini-seg > button {
-    min-height: calc(var(--mini-control-h) - 2px);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 0;
+    background: none;
+    color: var(--mini-text-muted);
+    font-size: var(--mini-text-base);
+    cursor: pointer;
+  }
+
+  .mini-seg > button + button {
+    border-left: 1px solid var(--mini-border);
+  }
+
+  .mini-seg > button:hover {
+    color: var(--mini-text);
+  }
+
+  .mini-seg > button[aria-pressed="true"] {
+    background: var(--mini-accent-soft);
+    color: var(--mini-text);
+    font-weight: var(--mini-weight-semibold);
+  }
+
+  /* figures side by side, as tiles (a label over a value) */
+  .mini-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(calc(var(--mini-space-5) * 2.5), 1fr));
+    gap: var(--mini-space-2);
+  }
+
+  .mini-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: var(--mini-space-2) var(--mini-space-3);
+    border: 1px solid var(--mini-border);
+    border-radius: var(--mini-radius);
+    background: var(--mini-surface);
+  }
+
+  .mini-stat-label {
+    color: var(--mini-text-muted);
+    font-size: var(--mini-text-xs);
+    font-weight: var(--mini-weight-semibold);
+  }
+
+  .mini-stat-value {
+    font-size: var(--mini-text-lg);
+    font-weight: var(--mini-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .mini-stat.ok .mini-stat-value {
+    color: var(--mini-ok);
+  }
+
+  .mini-stat.bad .mini-stat-value {
+    color: var(--mini-danger);
+  }
+
+  /* a bar of parts of a whole: each span a part, its width (inline) its share */
+  .mini-meter {
+    display: flex;
+    height: var(--mini-space-2);
+    overflow: hidden;
+    border-radius: var(--mini-radius-pill);
+    background: var(--mini-surface-muted);
+  }
+
+  .mini-meter > span {
+    flex: none;
+    background: var(--mini-accent);
+  }
+
+  .mini-meter > span.soft {
+    background: var(--mini-accent-line);
+  }
+
+  .mini-meter > span.bad {
+    background: var(--mini-danger);
+  }
+
+  /* --mini-badge-radius */
+  .mini-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px;
+    border: 1px solid var(--mini-border);
+    border-radius: var(--mini-badge-radius, var(--mini-radius-pill));
+    color: var(--mini-text-muted);
+    font-size: var(--mini-text-xs);
+    font-weight: var(--mini-weight-semibold);
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+
+  .mini-badge .mini-icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .mini-badge.ok,
+  .mini-badge.warn,
+  .mini-badge.bad,
+  .mini-badge.accent {
+    border-color: transparent;
+  }
+
+  .mini-badge.ok {
+    background: var(--mini-ok-soft);
+    color: var(--mini-ok);
+  }
+
+  .mini-badge.warn {
+    background: var(--mini-warn-soft);
+    color: var(--mini-warn);
+  }
+
+  .mini-badge.bad {
+    background: var(--mini-danger-soft);
+    color: var(--mini-danger);
+  }
+
+  .mini-badge.accent {
+    background: var(--mini-accent-soft);
+    color: var(--mini-accent);
+  }
+
+  /* a popover menu: <div class="mini-menu" popover> with .item buttons or links (placed by its owner). Its tokens
+   (shared with <mini-menu>): --mini-menu-bg, -radius, -shadow */
+  .mini-menu {
+    position: fixed;
+    inset: auto;
+    min-width: 200px;
+    margin: 0;
+    padding: 6px;
+    border: 1px solid var(--mini-border);
+    border-radius: var(--mini-menu-radius, 10px);
+    background: var(--mini-menu-bg, var(--mini-surface));
+    color: var(--mini-text);
+    box-shadow: var(--mini-menu-shadow, var(--mini-shadow-pop));
   }
 
   .mini-menu .item {
-    min-height: var(--mini-control-h);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: inherit;
+    font-size: var(--mini-text-base);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
   }
-}
 
-/* ---------- messages ---------- */
+  .mini-menu .item:hover,
+  .mini-menu .item:focus-visible {
+    background: var(--mini-accent-faint);
+  }
 
-.mini-empty {
-  padding: var(--mini-space-4) 0;
-  color: var(--mini-text-muted);
-}
+  .mini-menu .item .mini-icon {
+    color: var(--mini-text-muted);
+  }
 
-.mini-hint {
-  margin: 0;
-  color: var(--mini-text-muted);
-  font-size: var(--mini-text-sm);
-}
+  .mini-menu .item[disabled] {
+    background: none;
+    color: var(--mini-text-muted);
+    cursor: default;
+  }
 
-.mini-err {
-  color: var(--mini-danger);
-}
+  .mini-menu hr {
+    margin: 5px 4px;
+    border: 0;
+    border-top: 1px solid var(--mini-border);
+  }
 
-/* ---------- prose (formatted text, as a Markdown renderer writes it) ---------- */
+  /* Color swatches: a row of colors to pick one from. Each is a button (its color as its background; aria-pressed: the
+   one chosen; .none: no color); label.custom holds an <input type="color"> for any other (.on: the color is its). */
+  .mini-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mini-space-2);
+  }
 
-.mini-prose {
-  overflow-wrap: anywhere;
-}
+  .mini-swatches > button,
+  .mini-swatches > .custom {
+    position: relative;
+    width: var(--mini-control-h-sm);
+    height: var(--mini-control-h-sm);
+    padding: 0;
+    border: 1px solid var(--mini-border);
+    border-radius: var(--mini-radius-pill);
+    background: var(--mini-surface);
+    cursor: pointer;
+  }
 
-/* Text blocks may carry dir=auto, so right-to-left and left-to-right paragraphs can share a document. A
+  .mini-swatches > .none {
+    background:
+      linear-gradient(135deg, transparent 45%, var(--mini-danger) 45% 55%, transparent 55%), var(--mini-surface);
+  }
+
+  .mini-swatches > [aria-pressed="true"],
+  .mini-swatches > .custom.on {
+    outline: 2px solid var(--mini-text);
+    outline-offset: 2px;
+  }
+
+  .mini-swatches > .custom {
+    overflow: hidden;
+    background: conic-gradient(#e5484d, #f5b301, #30a46c, #0090ff, #8e4ec6, #e5484d);
+  }
+
+  .mini-swatches > .custom input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  /* Touch screens: segments and menu items as tall as a button (fields: controls.css). */
+  @media (pointer: coarse) {
+    .mini-seg > button {
+      min-height: calc(var(--mini-control-h) - 2px);
+    }
+
+    .mini-menu .item {
+      min-height: var(--mini-control-h);
+    }
+  }
+
+  /* ---------- messages ---------- */
+
+  .mini-empty {
+    padding: var(--mini-space-4) 0;
+    color: var(--mini-text-muted);
+  }
+
+  .mini-hint {
+    margin: 0;
+    color: var(--mini-text-muted);
+    font-size: var(--mini-text-sm);
+  }
+
+  .mini-err {
+    color: var(--mini-danger);
+  }
+
+  /* ---------- prose (formatted text, as a Markdown renderer writes it) ---------- */
+
+  .mini-prose {
+    overflow-wrap: anywhere;
+  }
+
+  /* Text blocks may carry dir=auto, so right-to-left and left-to-right paragraphs can share a document. A
    right-to-left font comes from --mini-font-rtl when an app sets one. Code fonts and inline Latin names stay. */
-.mini-prose :is(p, li, h2, h3, h4, th, td):dir(rtl) {
-  font-family: var(--mini-font-rtl, inherit);
-  line-height: 1.9;
-}
+  .mini-prose :is(p, li, h2, h3, h4, th, td):dir(rtl) {
+    font-family: var(--mini-font-rtl, inherit);
+    line-height: 1.9;
+  }
 
-.mini-prose :is(ul, ol):has(> li:first-child:dir(rtl)),
-.mini-prose blockquote:has(> :first-child:dir(rtl)) {
-  direction: rtl;
-}
+  .mini-prose :is(ul, ol):has(> li:first-child:dir(rtl)),
+  .mini-prose blockquote:has(> :first-child:dir(rtl)) {
+    direction: rtl;
+  }
 
-.mini-prose > :first-child {
-  margin-top: 0;
-}
+  .mini-prose > :first-child {
+    margin-top: 0;
+  }
 
-.mini-prose > :last-child {
-  margin-bottom: 0;
-}
+  .mini-prose > :last-child {
+    margin-bottom: 0;
+  }
 
-.mini-prose p,
-.mini-prose ul,
-.mini-prose ol,
-.mini-prose pre,
-.mini-prose table,
-.mini-prose blockquote {
-  margin: 0 0 var(--mini-space-3);
-}
+  .mini-prose p,
+  .mini-prose ul,
+  .mini-prose ol,
+  .mini-prose pre,
+  .mini-prose table,
+  .mini-prose blockquote {
+    margin: 0 0 var(--mini-space-3);
+  }
 
-/* images (a.md-image around an img): drawn, each linking to itself; or held as a card (its alt text and site) */
-.mini-prose .md-image {
-  display: inline-block;
-  max-width: 100%;
-}
+  /* images (a.md-image around an img): drawn, each linking to itself; or held as a card (its alt text and site) */
+  .mini-prose .md-image {
+    display: inline-block;
+    max-width: 100%;
+  }
 
-.mini-prose .md-image img {
-  display: block;
-  max-width: 100%;
-  max-height: 480px;
-  border-radius: var(--mini-radius-sm);
-}
+  .mini-prose .md-image img {
+    display: block;
+    max-width: 100%;
+    max-height: 480px;
+    border-radius: var(--mini-radius-sm);
+  }
 
-.mini-prose .md-image.held {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--mini-space-2);
-  padding: var(--mini-space-1) var(--mini-space-2);
-  border: 1px dashed var(--mini-border);
-  border-radius: var(--mini-radius-sm);
-  color: inherit;
-  font-size: var(--mini-text-sm);
-  text-decoration: none;
-}
+  .mini-prose .md-image.held {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--mini-space-2);
+    padding: var(--mini-space-1) var(--mini-space-2);
+    border: 1px dashed var(--mini-border);
+    border-radius: var(--mini-radius-sm);
+    color: inherit;
+    font-size: var(--mini-text-sm);
+    text-decoration: none;
+  }
 
-.mini-prose .md-image.held small {
-  color: var(--mini-text-muted);
-  font-size: var(--mini-text-xs);
-}
+  .mini-prose .md-image.held small {
+    color: var(--mini-text-muted);
+    font-size: var(--mini-text-xs);
+  }
 
-.mini-prose h2,
-.mini-prose h3,
-.mini-prose h4 {
-  margin: var(--mini-space-4) 0 var(--mini-space-2);
-  font-size: var(--mini-text-lg);
-}
+  .mini-prose h2,
+  .mini-prose h3,
+  .mini-prose h4 {
+    margin: var(--mini-space-4) 0 var(--mini-space-2);
+    font-size: var(--mini-text-lg);
+  }
 
-.mini-prose h4 {
-  font-size: var(--mini-text-md);
-}
+  .mini-prose h4 {
+    font-size: var(--mini-text-md);
+  }
 
-.mini-prose ul,
-.mini-prose ol {
-  padding-inline-start: 1.4em;
-}
+  .mini-prose ul,
+  .mini-prose ol {
+    padding-inline-start: 1.4em;
+  }
 
-.mini-prose li {
-  margin: var(--mini-space-1) 0;
-}
+  .mini-prose li {
+    margin: var(--mini-space-1) 0;
+  }
 
-.mini-prose li > ul,
-.mini-prose li > ol {
-  margin: var(--mini-space-1) 0 0;
-}
+  .mini-prose li > ul,
+  .mini-prose li > ol {
+    margin: var(--mini-space-1) 0 0;
+  }
 
-.mini-prose a {
-  color: var(--mini-accent);
-}
+  .mini-prose a {
+    color: var(--mini-accent);
+  }
 
-.mini-prose code {
-  padding: 0 4px;
-  border-radius: var(--mini-radius-sm);
-  background: var(--mini-surface-muted);
-  font: 0.9em var(--mini-font-mono);
-}
+  .mini-prose code {
+    padding: 0 4px;
+    border-radius: var(--mini-radius-sm);
+    background: var(--mini-surface-muted);
+    font: 0.9em var(--mini-font-mono);
+  }
 
-.mini-prose pre {
-  overflow-x: auto;
-  padding: var(--mini-space-2) var(--mini-space-3);
-  border: 1px solid var(--mini-border);
-  border-radius: var(--mini-radius);
-  background: var(--mini-surface-muted);
-}
+  .mini-prose pre {
+    overflow-x: auto;
+    padding: var(--mini-space-2) var(--mini-space-3);
+    border: 1px solid var(--mini-border);
+    border-radius: var(--mini-radius);
+    background: var(--mini-surface-muted);
+  }
 
-.mini-prose pre code {
-  padding: 0;
-  background: none;
-  font-size: var(--mini-text-sm);
-}
+  .mini-prose pre code {
+    padding: 0;
+    background: none;
+    font-size: var(--mini-text-sm);
+  }
 
-.mini-prose blockquote {
-  padding-inline-start: var(--mini-space-3);
-  border-inline-start: 3px solid var(--mini-border);
-  color: var(--mini-text-muted);
-}
+  .mini-prose blockquote {
+    padding-inline-start: var(--mini-space-3);
+    border-inline-start: 3px solid var(--mini-border);
+    color: var(--mini-text-muted);
+  }
 
-.mini-prose table {
-  display: block;
-  overflow-x: auto;
-  border-collapse: collapse;
-  font-size: var(--mini-text-sm);
-}
+  .mini-prose table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: var(--mini-text-sm);
+  }
 
-.mini-prose th,
-.mini-prose td {
-  padding: var(--mini-space-1) var(--mini-space-2);
-  border: 1px solid var(--mini-border);
-  text-align: start;
-}
+  .mini-prose th,
+  .mini-prose td {
+    padding: var(--mini-space-1) var(--mini-space-2);
+    border: 1px solid var(--mini-border);
+    text-align: start;
+  }
 
-.mini-prose th {
-  background: var(--mini-surface-muted);
-}
+  .mini-prose th {
+    background: var(--mini-surface-muted);
+  }
 
-.mini-prose math {
-  font-size: 1.1em;
-}
+  .mini-prose math {
+    font-size: 1.1em;
+  }
 
-.mini-prose math[display="block"] {
-  margin: var(--mini-space-3) 0;
-  overflow-x: auto;
-  font-size: 1.25em;
-}
+  .mini-prose math[display="block"] {
+    margin: var(--mini-space-3) 0;
+    overflow-x: auto;
+    font-size: 1.25em;
+  }
 
-.mini-prose hr {
-  margin: var(--mini-space-4) 0;
-  border: 0;
-  border-top: 1px solid var(--mini-border);
-}
+  .mini-prose hr {
+    margin: var(--mini-space-4) 0;
+    border: 0;
+    border-top: 1px solid var(--mini-border);
+  }
 
-/* ---------- text ---------- */
+  /* ---------- text ---------- */
 
-.mini-text-xs {
-  font-size: var(--mini-text-xs);
-}
+  .mini-text-xs {
+    font-size: var(--mini-text-xs);
+  }
 
-.mini-text-sm {
-  font-size: var(--mini-text-sm);
-}
+  .mini-text-sm {
+    font-size: var(--mini-text-sm);
+  }
 
-.mini-text-lg {
-  font-size: var(--mini-text-lg);
-}
+  .mini-text-lg {
+    font-size: var(--mini-text-lg);
+  }
 
-.mini-text-muted {
-  color: var(--mini-text-muted);
-}
+  .mini-text-muted {
+    color: var(--mini-text-muted);
+  }
 
-.mini-fw-normal {
-  font-weight: var(--mini-weight-normal);
-}
+  .mini-fw-normal {
+    font-weight: var(--mini-weight-normal);
+  }
 
-.mini-fw-semibold {
-  font-weight: var(--mini-weight-semibold);
-}
+  .mini-fw-semibold {
+    font-weight: var(--mini-weight-semibold);
+  }
 
-.mini-text-center {
-  text-align: center;
-}
+  .mini-text-center {
+    text-align: center;
+  }
 
-.mini-text-end {
-  text-align: end;
-}
+  .mini-text-end {
+    text-align: end;
+  }
 
-.mini-truncate {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+  .mini-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
-.mini-nowrap {
-  white-space: nowrap;
-}
+  .mini-nowrap {
+    white-space: nowrap;
+  }
 
-/* ---------- display and flex ---------- */
+  /* ---------- display and flex ---------- */
 
-.mini-d-none {
-  display: none;
-}
+  .mini-d-none {
+    display: none;
+  }
 
-.mini-d-block {
-  display: block;
-}
+  .mini-d-block {
+    display: block;
+  }
 
-.mini-d-flex {
-  display: flex;
-}
+  .mini-d-flex {
+    display: flex;
+  }
 
-.mini-d-grid {
-  display: grid;
-}
+  .mini-d-grid {
+    display: grid;
+  }
 
-.mini-flex-1 {
-  flex: 1;
-}
+  .mini-flex-1 {
+    flex: 1;
+  }
 
-.mini-flex-wrap {
-  flex-wrap: wrap;
-}
+  .mini-flex-wrap {
+    flex-wrap: wrap;
+  }
 
-.mini-align-items-center {
-  align-items: center;
-}
+  .mini-align-items-center {
+    align-items: center;
+  }
 
-.mini-justify-content-between {
-  justify-content: space-between;
-}
+  .mini-justify-content-between {
+    justify-content: space-between;
+  }
 
-.mini-justify-content-end {
-  justify-content: flex-end;
-}
+  .mini-justify-content-end {
+    justify-content: flex-end;
+  }
 
-.mini-w-100 {
-  width: 100%;
-}
+  .mini-w-100 {
+    width: 100%;
+  }
 
-.mini-min-w-0 {
-  min-width: 0;
-}
+  .mini-min-w-0 {
+    min-width: 0;
+  }
 
-/* ---------- spacing (Bootstrap's names and scale) ---------- */
+  /* ---------- spacing (Bootstrap's names and scale) ---------- */
 
-.mini-m-0 {
-  margin: 0;
-}
-.mini-mt-0 {
-  margin-top: 0;
-}
-.mini-mt-1 {
-  margin-top: var(--mini-space-1);
-}
-.mini-mt-2 {
-  margin-top: var(--mini-space-2);
-}
-.mini-mt-3 {
-  margin-top: var(--mini-space-3);
-}
-.mini-mt-4 {
-  margin-top: var(--mini-space-4);
-}
-.mini-mt-5 {
-  margin-top: var(--mini-space-5);
-}
-.mini-mb-0 {
-  margin-bottom: 0;
-}
-.mini-mb-1 {
-  margin-bottom: var(--mini-space-1);
-}
-.mini-mb-2 {
-  margin-bottom: var(--mini-space-2);
-}
-.mini-mb-3 {
-  margin-bottom: var(--mini-space-3);
-}
-.mini-mb-4 {
-  margin-bottom: var(--mini-space-4);
-}
-.mini-mb-5 {
-  margin-bottom: var(--mini-space-5);
-}
-.mini-my-0 {
-  margin-block: 0;
-}
-.mini-my-1 {
-  margin-block: var(--mini-space-1);
-}
-.mini-my-2 {
-  margin-block: var(--mini-space-2);
-}
-.mini-my-3 {
-  margin-block: var(--mini-space-3);
-}
-.mini-my-4 {
-  margin-block: var(--mini-space-4);
-}
-.mini-my-5 {
-  margin-block: var(--mini-space-5);
-}
-.mini-ms-0 {
-  margin-inline-start: 0;
-}
-.mini-ms-1 {
-  margin-inline-start: var(--mini-space-1);
-}
-.mini-ms-2 {
-  margin-inline-start: var(--mini-space-2);
-}
-.mini-ms-3 {
-  margin-inline-start: var(--mini-space-3);
-}
-.mini-ms-auto {
-  margin-inline-start: auto;
-}
-.mini-me-0 {
-  margin-inline-end: 0;
-}
-.mini-me-1 {
-  margin-inline-end: var(--mini-space-1);
-}
-.mini-me-2 {
-  margin-inline-end: var(--mini-space-2);
-}
-.mini-me-3 {
-  margin-inline-end: var(--mini-space-3);
-}
-.mini-me-auto {
-  margin-inline-end: auto;
-}
-.mini-mx-auto {
-  margin-inline: auto;
-}
-.mini-p-0 {
-  padding: 0;
-}
-.mini-p-1 {
-  padding: var(--mini-space-1);
-}
-.mini-p-2 {
-  padding: var(--mini-space-2);
-}
-.mini-p-3 {
-  padding: var(--mini-space-3);
-}
-.mini-p-4 {
-  padding: var(--mini-space-4);
-}
-.mini-px-0 {
-  padding-inline: 0;
-}
-.mini-px-1 {
-  padding-inline: var(--mini-space-1);
-}
-.mini-px-2 {
-  padding-inline: var(--mini-space-2);
-}
-.mini-px-3 {
-  padding-inline: var(--mini-space-3);
-}
-.mini-px-4 {
-  padding-inline: var(--mini-space-4);
-}
-.mini-py-0 {
-  padding-block: 0;
-}
-.mini-py-1 {
-  padding-block: var(--mini-space-1);
-}
-.mini-py-2 {
-  padding-block: var(--mini-space-2);
-}
-.mini-py-3 {
-  padding-block: var(--mini-space-3);
-}
-.mini-py-4 {
-  padding-block: var(--mini-space-4);
-}
-.mini-gap-0 {
-  gap: 0;
-}
-.mini-gap-1 {
-  gap: var(--mini-space-1);
-}
-.mini-gap-2 {
-  gap: var(--mini-space-2);
-}
-.mini-gap-3 {
-  gap: var(--mini-space-3);
-}
-.mini-gap-4 {
-  gap: var(--mini-space-4);
-}
-.mini-gap-5 {
-  gap: var(--mini-space-5);
+  .mini-m-0 {
+    margin: 0;
+  }
+  .mini-mt-0 {
+    margin-top: 0;
+  }
+  .mini-mt-1 {
+    margin-top: var(--mini-space-1);
+  }
+  .mini-mt-2 {
+    margin-top: var(--mini-space-2);
+  }
+  .mini-mt-3 {
+    margin-top: var(--mini-space-3);
+  }
+  .mini-mt-4 {
+    margin-top: var(--mini-space-4);
+  }
+  .mini-mt-5 {
+    margin-top: var(--mini-space-5);
+  }
+  .mini-mb-0 {
+    margin-bottom: 0;
+  }
+  .mini-mb-1 {
+    margin-bottom: var(--mini-space-1);
+  }
+  .mini-mb-2 {
+    margin-bottom: var(--mini-space-2);
+  }
+  .mini-mb-3 {
+    margin-bottom: var(--mini-space-3);
+  }
+  .mini-mb-4 {
+    margin-bottom: var(--mini-space-4);
+  }
+  .mini-mb-5 {
+    margin-bottom: var(--mini-space-5);
+  }
+  .mini-my-0 {
+    margin-block: 0;
+  }
+  .mini-my-1 {
+    margin-block: var(--mini-space-1);
+  }
+  .mini-my-2 {
+    margin-block: var(--mini-space-2);
+  }
+  .mini-my-3 {
+    margin-block: var(--mini-space-3);
+  }
+  .mini-my-4 {
+    margin-block: var(--mini-space-4);
+  }
+  .mini-my-5 {
+    margin-block: var(--mini-space-5);
+  }
+  .mini-ms-0 {
+    margin-inline-start: 0;
+  }
+  .mini-ms-1 {
+    margin-inline-start: var(--mini-space-1);
+  }
+  .mini-ms-2 {
+    margin-inline-start: var(--mini-space-2);
+  }
+  .mini-ms-3 {
+    margin-inline-start: var(--mini-space-3);
+  }
+  .mini-ms-auto {
+    margin-inline-start: auto;
+  }
+  .mini-me-0 {
+    margin-inline-end: 0;
+  }
+  .mini-me-1 {
+    margin-inline-end: var(--mini-space-1);
+  }
+  .mini-me-2 {
+    margin-inline-end: var(--mini-space-2);
+  }
+  .mini-me-3 {
+    margin-inline-end: var(--mini-space-3);
+  }
+  .mini-me-auto {
+    margin-inline-end: auto;
+  }
+  .mini-mx-auto {
+    margin-inline: auto;
+  }
+  .mini-p-0 {
+    padding: 0;
+  }
+  .mini-p-1 {
+    padding: var(--mini-space-1);
+  }
+  .mini-p-2 {
+    padding: var(--mini-space-2);
+  }
+  .mini-p-3 {
+    padding: var(--mini-space-3);
+  }
+  .mini-p-4 {
+    padding: var(--mini-space-4);
+  }
+  .mini-px-0 {
+    padding-inline: 0;
+  }
+  .mini-px-1 {
+    padding-inline: var(--mini-space-1);
+  }
+  .mini-px-2 {
+    padding-inline: var(--mini-space-2);
+  }
+  .mini-px-3 {
+    padding-inline: var(--mini-space-3);
+  }
+  .mini-px-4 {
+    padding-inline: var(--mini-space-4);
+  }
+  .mini-py-0 {
+    padding-block: 0;
+  }
+  .mini-py-1 {
+    padding-block: var(--mini-space-1);
+  }
+  .mini-py-2 {
+    padding-block: var(--mini-space-2);
+  }
+  .mini-py-3 {
+    padding-block: var(--mini-space-3);
+  }
+  .mini-py-4 {
+    padding-block: var(--mini-space-4);
+  }
+  .mini-gap-0 {
+    gap: 0;
+  }
+  .mini-gap-1 {
+    gap: var(--mini-space-1);
+  }
+  .mini-gap-2 {
+    gap: var(--mini-space-2);
+  }
+  .mini-gap-3 {
+    gap: var(--mini-space-3);
+  }
+  .mini-gap-4 {
+    gap: var(--mini-space-4);
+  }
+  .mini-gap-5 {
+    gap: var(--mini-space-5);
+  }
 }

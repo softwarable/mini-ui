@@ -61,7 +61,7 @@ export class Toast extends Component {
         left: 50%;
         bottom: calc(24px + env(safe-area-inset-bottom));
         transform: translateX(-50%);
-        z-index: 30;
+        z-index: var(--mini-z-toast);
         display: flex;
         align-items: center;
         gap: 8px;
@@ -72,7 +72,7 @@ export class Toast extends Component {
         border-radius: 10px;
         font-size: var(--mini-text-sm);
         box-shadow: var(--mini-shadow-pop);
-        animation: mini-fade-in 0.15s ease-out;
+        animation: mini-fade-in var(--mini-duration) var(--mini-ease);
       }
       #toast[hidden] {
         display: none;

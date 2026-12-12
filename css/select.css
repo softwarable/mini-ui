@@ -1,24 +1,28 @@
 /* Keep the native select interaction, with a consistently inset Lucide indicator. Its color follows
    the theme through the --mini-select-chevron token (tokens.css: light and dark); without the tokens
    (a page with its own palette) the shared SVG beside this stylesheet, in a system color. */
-select:not([multiple]):not([size]),
-select.mini-field:not([multiple]):not([size]) {
-  appearance: none;
-  padding-inline-end: calc(var(--mini-space-3, 16px) * 2);
-  background-image: var(--mini-select-chevron, url("./select-chevron.svg"));
-  background-repeat: no-repeat;
-  background-size: var(--mini-space-3, 16px);
-  background-position: right var(--mini-space-2, 8px) center;
-}
 
-select:not([multiple]):not([size]):dir(rtl) {
-  background-position: left var(--mini-space-2, 8px) center;
-}
-
-@media (forced-colors: active) {
+/* In the mini layer: a page's own CSS (outside any layer) wins over anything here, whatever its specificity. */
+@layer mini {
   select:not([multiple]):not([size]),
   select.mini-field:not([multiple]):not([size]) {
-    appearance: auto;
-    background-image: none;
+    appearance: none;
+    padding-inline-end: calc(var(--mini-space-3, 16px) * 2);
+    background-image: var(--mini-select-chevron, url("./select-chevron.svg"));
+    background-repeat: no-repeat;
+    background-size: var(--mini-space-3, 16px);
+    background-position: right var(--mini-space-2, 8px) center;
+  }
+
+  select:not([multiple]):not([size]):dir(rtl) {
+    background-position: left var(--mini-space-2, 8px) center;
+  }
+
+  @media (forced-colors: active) {
+    select:not([multiple]):not([size]),
+    select.mini-field:not([multiple]):not([size]) {
+      appearance: auto;
+      background-image: none;
+    }
   }
 }

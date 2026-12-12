@@ -34,17 +34,18 @@ export class Menu extends Component {
         display: flex;
         flex-direction: column;
         padding: 6px;
-        background: var(--mini-surface);
+        z-index: var(--mini-z-menu); /* when the app positions it */
+        background: var(--mini-menu-bg, var(--mini-surface));
         border: 1px solid var(--mini-border);
-        border-radius: 10px; /* the kit's .menu */
-        box-shadow: var(--mini-shadow-pop, var(--mini-shadow));
+        border-radius: var(--mini-menu-radius, 10px); /* the kit's .mini-menu */
+        box-shadow: var(--mini-menu-shadow, var(--mini-shadow-pop));
       }
       /* closed: gone, whatever the app's own CSS says about display */
       :host(:not([open])) {
         display: none !important;
       }
       :host([open]) {
-        animation: mini-menu-in 0.15s ease-out;
+        animation: mini-menu-in var(--mini-duration) var(--mini-ease);
       }
       @keyframes mini-menu-in {
         from {

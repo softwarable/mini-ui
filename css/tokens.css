@@ -3,253 +3,283 @@
    Light and dark: each color is light-dark(light, dark), so both are written once, side by side. Which one shows
    follows color-scheme: the system's by default, or the person's choice (applyTheme() sets data-theme on <html>).
    Components inside shadow roots inherit it. */
-:root {
-  color-scheme: light dark;
 
-  --mini-font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mini-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
-  --mini-font-serif: Georgia, serif;
-  --mini-link-underline-offset: 0.25em;
+/* In the mini layer: a page's own CSS (outside any layer) wins over anything here, whatever its specificity. */
+@layer mini {
+  :root {
+    color-scheme: light dark;
 
-  /* Light: warm paper, with an indigo accent. Dark: navy, with the same indigo lighter (periwinkle). The accent is
+    --mini-font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mini-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+    --mini-font-serif: Georgia, serif;
+    --mini-link-underline-offset: 0.25em;
+
+    /* Light: warm paper, with an indigo accent. Dark: navy, with the same indigo lighter (periwinkle). The accent is
      apart from ok (green), so a selected or primary thing never reads as a success. */
-  --mini-bg: light-dark(#f6f5f1, #121620);
-  --mini-surface: light-dark(#ffffff, #1a1f2c);
-  --mini-surface-muted: light-dark(#efede7, #1d2333);
-  --mini-text: light-dark(#1d1c1a, #e3e7f1);
-  --mini-text-muted: light-dark(#6b6860, #9aa3b9);
-  --mini-border: light-dark(#e2dfd6, #283043);
-  --mini-accent: light-dark(#4555c2, #93a9ff);
-  --mini-accent-text: light-dark(#ffffff, #141824);
-  --mini-ok: light-dark(#2f7d4f, #4cc38a);
-  --mini-warn: light-dark(#a46a12, #ffa654);
-  --mini-danger: light-dark(#b2392f, #ff6f76);
-  /* text on a status's fill (a solid button, a toast's tone): at least 4.5:1 in both themes (tested) */
-  --mini-ok-text: light-dark(#ffffff, #141824);
-  --mini-warn-text: light-dark(#ffffff, #141824);
-  --mini-danger-text: light-dark(#ffffff, #141824);
-  /* what dims the page behind a dialog */
-  --mini-backdrop: light-dark(rgb(15 14 13 / 0.35), rgb(0 0 0 / 0.5));
+    --mini-bg: light-dark(#f6f5f1, #121620);
+    --mini-surface: light-dark(#ffffff, #1a1f2c);
+    --mini-surface-muted: light-dark(#efede7, #1d2333);
+    --mini-text: light-dark(#1d1c1a, #e3e7f1);
+    --mini-text-muted: light-dark(#6b6860, #9aa3b9);
+    --mini-border: light-dark(#e2dfd6, #283043);
+    --mini-accent: light-dark(#4555c2, #93a9ff);
+    --mini-accent-text: light-dark(#ffffff, #141824);
+    --mini-ok: light-dark(#2f7d4f, #4cc38a);
+    --mini-warn: light-dark(#a46a12, #ffa654);
+    --mini-danger: light-dark(#b2392f, #ff6f76);
+    /* text on a status's fill (a solid button, a toast's tone): at least 4.5:1 in both themes (tested) */
+    --mini-ok-text: light-dark(#ffffff, #141824);
+    --mini-warn-text: light-dark(#ffffff, #141824);
+    --mini-danger-text: light-dark(#ffffff, #141824);
+    /* what dims the page behind a dialog */
+    --mini-backdrop: light-dark(rgb(15 14 13 / 0.35), rgb(0 0 0 / 0.5));
 
-  /* Made from the colours above, so they follow an app's own (and light and dark): see-through, over whatever is
+    /* Made from the colours above, so they follow an app's own (and light and dark): see-through, over whatever is
      under them. A fill: the text's colour, faint (a hover, a track, a chip) or stronger (pressed, a handle). The
      accent: faint (a hover in the accent), soft (selected, pressed, a focus ring, a badge) and as a line (a border,
      a ring, a bar). A status's soft fill: a badge or a note in it. */
-  --mini-fill: color-mix(in srgb, var(--mini-text) 7%, transparent);
-  --mini-fill-strong: color-mix(in srgb, var(--mini-text) 12%, transparent);
-  --mini-accent-faint: color-mix(in srgb, var(--mini-accent) 8%, transparent);
-  --mini-accent-soft: color-mix(in srgb, var(--mini-accent) 15%, transparent);
-  --mini-accent-line: color-mix(in srgb, var(--mini-accent) 40%, transparent);
-  --mini-ok-soft: color-mix(in srgb, var(--mini-ok) 15%, transparent);
-  --mini-warn-soft: color-mix(in srgb, var(--mini-warn) 15%, transparent);
-  --mini-danger-soft: color-mix(in srgb, var(--mini-danger) 15%, transparent);
-  /* An inverted surface, for what floats over the page and must stand out from it (a toast, a tooltip): the text's
+    --mini-fill: color-mix(in srgb, var(--mini-text) 7%, transparent);
+    --mini-fill-strong: color-mix(in srgb, var(--mini-text) 12%, transparent);
+    --mini-accent-faint: color-mix(in srgb, var(--mini-accent) 8%, transparent);
+    --mini-accent-soft: color-mix(in srgb, var(--mini-accent) 15%, transparent);
+    --mini-accent-line: color-mix(in srgb, var(--mini-accent) 40%, transparent);
+    --mini-ok-soft: color-mix(in srgb, var(--mini-ok) 15%, transparent);
+    --mini-warn-soft: color-mix(in srgb, var(--mini-warn) 15%, transparent);
+    --mini-danger-soft: color-mix(in srgb, var(--mini-danger) 15%, transparent);
+    /* An inverted surface, for what floats over the page and must stand out from it (a toast, a tooltip): the text's
      colour as the background, the page's as the text, so it follows an app's own colours. */
-  --mini-inverse: var(--mini-text);
-  --mini-inverse-text: var(--mini-bg);
+    --mini-inverse: var(--mini-text);
+    --mini-inverse-text: var(--mini-bg);
 
-  /* a select's arrow, in the muted text color (an image can't follow currentColor or light-dark(): the dark one
+    /* a select's arrow, in the muted text color (an image can't follow currentColor or light-dark(): the dark one
      is set below) */
-  --mini-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6860' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  /* a check mark's shape (a mask: its color is the element's own, so one for both themes) */
-  --mini-check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+    --mini-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6860' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    /* a check mark's shape (a mask: its color is the element's own, so one for both themes) */
+    --mini-check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 
-  /* Spacing: Bootstrap's scale (the kit's m-/p-/gap- utilities use the same steps) */
-  --mini-space-1: 4px;
-  --mini-space-2: 8px;
-  --mini-space-3: 16px;
-  --mini-space-4: 24px;
-  --mini-space-5: 48px;
+    /* Spacing: Bootstrap's scale (the kit's m-/p-/gap- utilities use the same steps) */
+    --mini-space-1: 4px;
+    --mini-space-2: 8px;
+    --mini-space-3: 16px;
+    --mini-space-4: 24px;
+    --mini-space-5: 48px;
 
-  /* Type: body text is md; 2xs for the smallest labels (a count, a badge) */
-  --mini-text-2xs: 11px;
-  --mini-text-xs: 12px;
-  --mini-text-sm: 13px;
-  --mini-text-base: 14px;
-  --mini-text-input: 16px; /* fields on touch screens (the kit's .mini-field): under 16px, iOS zooms in on focus */
-  --mini-text-md: 15px;
-  --mini-text-lg: 17px;
-  --mini-text-xl: 20px;
-  --mini-text-2xl: 28px;
-  --mini-weight-normal: 400;
-  --mini-weight-medium: 500;
-  --mini-weight-semibold: 600;
-  --mini-weight-bold: 700;
-  --mini-weight-heavy: 800;
+    /* Type: body text is md; 2xs for the smallest labels (a count, a badge) */
+    --mini-text-2xs: 11px;
+    --mini-text-xs: 12px;
+    --mini-text-sm: 13px;
+    --mini-text-base: 14px;
+    --mini-text-input: 16px; /* fields on touch screens (the kit's .mini-field): under 16px, iOS zooms in on focus */
+    --mini-text-md: 15px;
+    --mini-text-lg: 17px;
+    --mini-text-xl: 20px;
+    --mini-text-2xl: 28px;
+    --mini-weight-normal: 400;
+    --mini-weight-medium: 500;
+    --mini-weight-semibold: 600;
+    --mini-weight-bold: 700;
+    --mini-weight-heavy: 800;
 
-  --mini-radius-sm: 8px;
-  --mini-radius: 12px;
-  --mini-radius-lg: 16px;
-  --mini-radius-pill: 999px;
-  /* In dark, only the close shadow (the wide one is transparent). */
-  --mini-shadow:
-    0 1px 2px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.4)), 0 4px 16px light-dark(rgb(0 0 0 / 0.04), transparent);
-  --mini-shadow-pop: 0 12px 32px rgb(0 0 0 / 0.18);
+    --mini-radius-sm: 8px;
+    --mini-radius: 12px;
+    --mini-radius-lg: 16px;
+    --mini-radius-pill: 999px;
+    /* In dark, only the close shadow (the wide one is transparent). */
+    --mini-shadow:
+      0 1px 2px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.4)), 0 4px 16px light-dark(rgb(0 0 0 / 0.04), transparent);
+    --mini-shadow-pop: 0 12px 32px rgb(0 0 0 / 0.18);
 
-  /* The content width an app's shell caps its main area at (plus the gutters); .mini-page itself only adds edge spacing. */
-  --mini-page-width: 1600px;
-  --mini-side-width: 272px; /* a side column (the kit's .mini-split, .mini-split-end) */
-  --mini-gutter: 16px;
-  --mini-control-h: 34px;
-  --mini-control-h-sm: 28px;
-  --mini-tool-size: 32px; /* an icon button (.mini-tool) */
-  --mini-hit: 24px; /* the least tap area around a small control (.mini-hit): WCAG 2.5.8 */
-  /* Line icons: stroke width in 24-unit icon space. Set it on a component to change its icons. */
-  --mini-icon-stroke: 1.75;
-}
+    /* The content width an app's shell caps its main area at (plus the gutters); .mini-page itself only adds edge spacing. */
+    --mini-page-width: 1600px;
+    --mini-side-width: 272px; /* a side column (the kit's .mini-split, .mini-split-end) */
+    --mini-gutter: 16px;
+    --mini-control-h: 34px;
+    --mini-control-h-sm: 28px;
+    --mini-tool-size: 32px; /* an icon button (.mini-tool) */
+    --mini-hit: 24px; /* the least tap area around a small control (.mini-hit): WCAG 2.5.8 */
+    /* Line icons: stroke width in 24-unit icon space. Set it on a component to change its icons. */
+    --mini-icon-stroke: 1.75;
 
-@media (min-width: 768px) {
-  :root {
-    --mini-gutter: 24px;
+    /* Motion: how long things take (none with reduced motion, below) and how they ease. fast: a fade in (a dialog);
+     the default: a menu, a toast, a switch; slow: a panel sliding in (a drawer). The spring overshoots a little. */
+    --mini-duration-fast: 120ms;
+    --mini-duration: 150ms;
+    --mini-duration-slow: 380ms;
+    --mini-ease: ease-out;
+    --mini-ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.05);
+
+    /* Stacking, lowest first: what floats over the page. An app's own layers go in the gaps. */
+    --mini-z-drawer: 100;
+    --mini-z-menu: 200;
+    --mini-z-popover: 300; /* a floating toolbar, a tooltip */
+    --mini-z-dialog: 400;
+    --mini-z-toast: 500; /* over a dialog: an Undo stays reachable */
   }
-}
 
-/* Touch screens (a finger, not a mouse): controls and tap areas 44px, Apple's and WCAG's (2.5.5) size for touch. */
-@media (pointer: coarse) {
-  :root {
-    --mini-control-h: 44px;
-    --mini-control-h-sm: 36px;
-    --mini-tool-size: 40px;
-    --mini-hit: 44px;
+  /* Reduced motion: nothing slides or fades; it's just there. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --mini-duration-fast: 0s;
+      --mini-duration: 0s;
+      --mini-duration-slow: 0s;
+    }
   }
-}
 
-/* A theme the person chose (applyTheme() sets data-theme on <html>); otherwise the system's. */
-:root[data-theme="light"] {
-  color-scheme: light;
-}
+  @media (min-width: 768px) {
+    :root {
+      --mini-gutter: 24px;
+    }
+  }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
+  /* Touch screens (a finger, not a mouse): controls and tap areas 44px, Apple's and WCAG's (2.5.5) size for touch. */
+  @media (pointer: coarse) {
+    :root {
+      --mini-control-h: 44px;
+      --mini-control-h-sm: 36px;
+      --mini-tool-size: 40px;
+      --mini-hit: 44px;
+    }
+  }
 
-/* The select arrow in dark (an image, so light-dark() can't choose it): by the system, or chosen. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  /* A theme the person chose (applyTheme() sets data-theme on <html>); otherwise the system's. */
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  /* The select arrow in dark (an image, so light-dark() can't choose it): by the system, or chosen. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --mini-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3b9' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+  }
+
+  :root[data-theme="dark"] {
     --mini-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3b9' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   }
 }
 
-:root[data-theme="dark"] {
-  --mini-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3b9' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-}
-
 /* palette: written by palette.ts (pnpm palette); edit it there */
-:root {
-  --mini-red-1: light-dark(oklch(0.954 0.023 25), oklch(0.27 0.088 25));
-  --mini-red-2: light-dark(oklch(0.885 0.061 25), oklch(0.355 0.13 25));
-  --mini-red-3: light-dark(oklch(0.77 0.136 25), oklch(0.472 0.192 25));
-  --mini-red-4: light-dark(oklch(0.59 0.21 25), oklch(0.69 0.199 25));
-  --mini-red-5: light-dark(oklch(0.453 0.178 25), oklch(0.855 0.079 25));
-  --mini-orange-1: light-dark(oklch(0.963 0.021 50), oklch(0.27 0.072 50));
-  --mini-orange-2: light-dark(oklch(0.918 0.047 50), oklch(0.361 0.096 50));
-  --mini-orange-3: light-dark(oklch(0.836 0.101 50), oklch(0.481 0.127 50));
-  --mini-orange-4: light-dark(oklch(0.7 0.18 50), oklch(0.75 0.166 50));
-  --mini-orange-5: light-dark(oklch(0.48 0.127 50), oklch(0.873 0.076 50));
-  --mini-amber-1: light-dark(oklch(0.968 0.025 75), oklch(0.27 0.057 75));
-  --mini-amber-2: light-dark(oklch(0.939 0.05 75), oklch(0.366 0.077 75));
-  --mini-amber-3: light-dark(oklch(0.878 0.103 75), oklch(0.489 0.103 75));
-  --mini-amber-4: light-dark(oklch(0.77 0.162 75), oklch(0.8 0.169 75));
-  --mini-amber-5: light-dark(oklch(0.497 0.105 75), oklch(0.888 0.094 75));
-  --mini-yellow-1: light-dark(oklch(0.972 0.034 95), oklch(0.27 0.056 95));
-  --mini-yellow-2: light-dark(oklch(0.954 0.073 95), oklch(0.371 0.076 95));
-  --mini-yellow-3: light-dark(oklch(0.908 0.146 95), oklch(0.496 0.102 95));
-  --mini-yellow-4: light-dark(oklch(0.82 0.168 95), oklch(0.85 0.17 95));
-  --mini-yellow-5: light-dark(oklch(0.51 0.105 95), oklch(0.903 0.102 95));
-  --mini-green-1: light-dark(oklch(0.96 0.036 150), oklch(0.27 0.075 150));
-  --mini-green-2: light-dark(oklch(0.909 0.083 150), oklch(0.36 0.099 150));
-  --mini-green-3: light-dark(oklch(0.818 0.158 150), oklch(0.48 0.132 150));
-  --mini-green-4: light-dark(oklch(0.67 0.18 150), oklch(0.74 0.18 150));
-  --mini-green-5: light-dark(oklch(0.473 0.13 150), oklch(0.87 0.108 150));
-  --mini-teal-1: light-dark(oklch(0.96 0.026 185), oklch(0.27 0.048 185));
-  --mini-teal-2: light-dark(oklch(0.906 0.06 185), oklch(0.359 0.063 185));
-  --mini-teal-3: light-dark(oklch(0.812 0.114 185), oklch(0.478 0.084 185));
-  --mini-teal-4: light-dark(oklch(0.66 0.116 185), oklch(0.73 0.129 185));
-  --mini-teal-5: light-dark(oklch(0.47 0.083 185), oklch(0.867 0.078 185));
-  --mini-blue-1: light-dark(oklch(0.951 0.024 250), oklch(0.27 0.071 250));
-  --mini-blue-2: light-dark(oklch(0.873 0.065 250), oklch(0.356 0.101 250));
-  --mini-blue-3: light-dark(oklch(0.746 0.136 250), oklch(0.474 0.134 250));
-  --mini-blue-4: light-dark(oklch(0.55 0.156 250), oklch(0.7 0.163 250));
-  --mini-blue-5: light-dark(oklch(0.443 0.125 250), oklch(0.858 0.073 250));
-  --mini-indigo-1: light-dark(oklch(0.951 0.023 275), oklch(0.27 0.08 275));
-  --mini-indigo-2: light-dark(oklch(0.873 0.062 275), oklch(0.355 0.118 275));
-  --mini-indigo-3: light-dark(oklch(0.746 0.131 275), oklch(0.472 0.18 275));
-  --mini-indigo-4: light-dark(oklch(0.55 0.19 275), oklch(0.69 0.164 275));
-  --mini-indigo-5: light-dark(oklch(0.443 0.162 275), oklch(0.855 0.072 275));
-  --mini-purple-1: light-dark(oklch(0.952 0.028 305), oklch(0.27 0.084 305));
-  --mini-purple-2: light-dark(oklch(0.879 0.074 305), oklch(0.355 0.124 305));
-  --mini-purple-3: light-dark(oklch(0.758 0.156 305), oklch(0.472 0.19 305));
-  --mini-purple-4: light-dark(oklch(0.57 0.2 305), oklch(0.69 0.2 305));
-  --mini-purple-5: light-dark(oklch(0.448 0.17 305), oklch(0.855 0.089 305));
-  --mini-pink-1: light-dark(oklch(0.954 0.027 350), oklch(0.27 0.084 350));
-  --mini-pink-2: light-dark(oklch(0.885 0.072 350), oklch(0.356 0.124 350));
-  --mini-pink-3: light-dark(oklch(0.77 0.162 350), oklch(0.474 0.19 350));
-  --mini-pink-4: light-dark(oklch(0.59 0.2 350), oklch(0.7 0.2 350));
-  --mini-pink-5: light-dark(oklch(0.453 0.17 350), oklch(0.858 0.091 350));
-  --mini-brown-1: light-dark(oklch(0.952 0.015 55), oklch(0.27 0.032 55));
-  --mini-brown-2: light-dark(oklch(0.876 0.035 55), oklch(0.355 0.046 55));
-  --mini-brown-3: light-dark(oklch(0.752 0.066 55), oklch(0.472 0.071 55));
-  --mini-brown-4: light-dark(oklch(0.56 0.075 55), oklch(0.69 0.075 55));
-  --mini-brown-5: light-dark(oklch(0.445 0.064 55), oklch(0.855 0.045 55));
-  --mini-gray-1: light-dark(oklch(0.951 0.002 260), oklch(0.27 0.005 260));
-  --mini-gray-2: light-dark(oklch(0.873 0.006 260), oklch(0.356 0.007 260));
-  --mini-gray-3: light-dark(oklch(0.746 0.011 260), oklch(0.474 0.011 260));
-  --mini-gray-4: light-dark(oklch(0.55 0.012 260), oklch(0.7 0.012 260));
-  --mini-gray-5: light-dark(oklch(0.443 0.01 260), oklch(0.858 0.007 260));
-  --mini-lime-1: light-dark(oklch(0.968 0.038 125), oklch(0.27 0.068 125));
-  --mini-lime-2: light-dark(oklch(0.936 0.087 125), oklch(0.366 0.092 125));
-  --mini-lime-3: light-dark(oklch(0.872 0.167 125), oklch(0.489 0.123 125));
-  --mini-lime-4: light-dark(oklch(0.76 0.19 125), oklch(0.8 0.19 125));
-  --mini-lime-5: light-dark(oklch(0.495 0.125 125), oklch(0.888 0.114 125));
-  --mini-cyan-1: light-dark(oklch(0.961 0.024 210), oklch(0.27 0.047 210));
-  --mini-cyan-2: light-dark(oklch(0.912 0.055 210), oklch(0.361 0.063 210));
-  --mini-cyan-3: light-dark(oklch(0.824 0.106 210), oklch(0.481 0.083 210));
-  --mini-cyan-4: light-dark(oklch(0.68 0.118 210), oklch(0.75 0.12 210));
-  --mini-cyan-5: light-dark(oklch(0.475 0.082 210), oklch(0.873 0.072 210));
-  --mini-sky-1: light-dark(oklch(0.956 0.025 232), oklch(0.27 0.055 232));
-  --mini-sky-2: light-dark(oklch(0.894 0.063 232), oklch(0.359 0.073 232));
-  --mini-sky-3: light-dark(oklch(0.788 0.123 232), oklch(0.478 0.098 232));
-  --mini-sky-4: light-dark(oklch(0.62 0.127 232), oklch(0.73 0.14 232));
-  --mini-sky-5: light-dark(oklch(0.46 0.094 232), oklch(0.867 0.08 232));
-  --mini-fuchsia-1: light-dark(oklch(0.952 0.041 328), oklch(0.27 0.092 328));
-  --mini-fuchsia-2: light-dark(oklch(0.876 0.101 328), oklch(0.357 0.136 328));
-  --mini-fuchsia-3: light-dark(oklch(0.752 0.194 328), oklch(0.475 0.209 328));
-  --mini-fuchsia-4: light-dark(oklch(0.56 0.22 328), oklch(0.71 0.22 328));
-  --mini-fuchsia-5: light-dark(oklch(0.445 0.187 328), oklch(0.861 0.128 328));
-  --mini-rose-1: light-dark(oklch(0.952 0.024 8), oklch(0.27 0.08 8));
-  --mini-rose-2: light-dark(oklch(0.879 0.066 8), oklch(0.358 0.118 8));
-  --mini-rose-3: light-dark(oklch(0.758 0.15 8), oklch(0.477 0.18 8));
-  --mini-rose-4: light-dark(oklch(0.57 0.19 8), oklch(0.72 0.182 8));
-  --mini-rose-5: light-dark(oklch(0.448 0.162 8), oklch(0.864 0.076 8));
-  --mini-olive-1: light-dark(oklch(0.959 0.02 110), oklch(0.27 0.042 110));
-  --mini-olive-2: light-dark(oklch(0.903 0.046 110), oklch(0.358 0.062 110));
-  --mini-olive-3: light-dark(oklch(0.806 0.088 110), oklch(0.477 0.095 110));
-  --mini-olive-4: light-dark(oklch(0.65 0.1 110), oklch(0.72 0.1 110));
-  --mini-olive-5: light-dark(oklch(0.468 0.085 110), oklch(0.864 0.06 110));
-  /* text on a palette colour (or a custom one), by its tone */
-  --mini-on-tone-1: var(--mini-text);
-  --mini-on-tone-2: var(--mini-text);
-  --mini-on-tone-3: var(--mini-text);
-  --mini-on-tone-4: light-dark(#ffffff, #141824);
-  --mini-on-tone-5: light-dark(#ffffff, #141824);
-  /* text on a hue's tone 4 (textOn): white on the deep hues, dark on the bright ones */
-  --mini-on-red-4: light-dark(#ffffff, #141824);
-  --mini-on-orange-4: light-dark(var(--mini-text), #141824);
-  --mini-on-amber-4: light-dark(var(--mini-text), #141824);
-  --mini-on-yellow-4: light-dark(var(--mini-text), #141824);
-  --mini-on-green-4: light-dark(var(--mini-text), #141824);
-  --mini-on-teal-4: light-dark(var(--mini-text), #141824);
-  --mini-on-blue-4: light-dark(#ffffff, #141824);
-  --mini-on-indigo-4: light-dark(#ffffff, #141824);
-  --mini-on-purple-4: light-dark(#ffffff, #141824);
-  --mini-on-pink-4: light-dark(#ffffff, #141824);
-  --mini-on-brown-4: light-dark(#ffffff, #141824);
-  --mini-on-gray-4: light-dark(#ffffff, #141824);
-  --mini-on-lime-4: light-dark(var(--mini-text), #141824);
-  --mini-on-cyan-4: light-dark(var(--mini-text), #141824);
-  --mini-on-sky-4: light-dark(var(--mini-text), #141824);
-  --mini-on-fuchsia-4: light-dark(#ffffff, #141824);
-  --mini-on-rose-4: light-dark(#ffffff, #141824);
-  --mini-on-olive-4: light-dark(var(--mini-text), #141824);
+@layer mini {
+  :root {
+    --mini-red-1: light-dark(oklch(0.954 0.023 25), oklch(0.27 0.088 25));
+    --mini-red-2: light-dark(oklch(0.885 0.061 25), oklch(0.355 0.13 25));
+    --mini-red-3: light-dark(oklch(0.77 0.136 25), oklch(0.472 0.192 25));
+    --mini-red-4: light-dark(oklch(0.59 0.21 25), oklch(0.69 0.199 25));
+    --mini-red-5: light-dark(oklch(0.453 0.178 25), oklch(0.855 0.079 25));
+    --mini-orange-1: light-dark(oklch(0.963 0.021 50), oklch(0.27 0.072 50));
+    --mini-orange-2: light-dark(oklch(0.918 0.047 50), oklch(0.361 0.096 50));
+    --mini-orange-3: light-dark(oklch(0.836 0.101 50), oklch(0.481 0.127 50));
+    --mini-orange-4: light-dark(oklch(0.7 0.18 50), oklch(0.75 0.166 50));
+    --mini-orange-5: light-dark(oklch(0.48 0.127 50), oklch(0.873 0.076 50));
+    --mini-amber-1: light-dark(oklch(0.968 0.025 75), oklch(0.27 0.057 75));
+    --mini-amber-2: light-dark(oklch(0.939 0.05 75), oklch(0.366 0.077 75));
+    --mini-amber-3: light-dark(oklch(0.878 0.103 75), oklch(0.489 0.103 75));
+    --mini-amber-4: light-dark(oklch(0.77 0.162 75), oklch(0.8 0.169 75));
+    --mini-amber-5: light-dark(oklch(0.497 0.105 75), oklch(0.888 0.094 75));
+    --mini-yellow-1: light-dark(oklch(0.972 0.034 95), oklch(0.27 0.056 95));
+    --mini-yellow-2: light-dark(oklch(0.954 0.073 95), oklch(0.371 0.076 95));
+    --mini-yellow-3: light-dark(oklch(0.908 0.146 95), oklch(0.496 0.102 95));
+    --mini-yellow-4: light-dark(oklch(0.82 0.168 95), oklch(0.85 0.17 95));
+    --mini-yellow-5: light-dark(oklch(0.51 0.105 95), oklch(0.903 0.102 95));
+    --mini-green-1: light-dark(oklch(0.96 0.036 150), oklch(0.27 0.075 150));
+    --mini-green-2: light-dark(oklch(0.909 0.083 150), oklch(0.36 0.099 150));
+    --mini-green-3: light-dark(oklch(0.818 0.158 150), oklch(0.48 0.132 150));
+    --mini-green-4: light-dark(oklch(0.67 0.18 150), oklch(0.74 0.18 150));
+    --mini-green-5: light-dark(oklch(0.473 0.13 150), oklch(0.87 0.108 150));
+    --mini-teal-1: light-dark(oklch(0.96 0.026 185), oklch(0.27 0.048 185));
+    --mini-teal-2: light-dark(oklch(0.906 0.06 185), oklch(0.359 0.063 185));
+    --mini-teal-3: light-dark(oklch(0.812 0.114 185), oklch(0.478 0.084 185));
+    --mini-teal-4: light-dark(oklch(0.66 0.116 185), oklch(0.73 0.129 185));
+    --mini-teal-5: light-dark(oklch(0.47 0.083 185), oklch(0.867 0.078 185));
+    --mini-blue-1: light-dark(oklch(0.951 0.024 250), oklch(0.27 0.071 250));
+    --mini-blue-2: light-dark(oklch(0.873 0.065 250), oklch(0.356 0.101 250));
+    --mini-blue-3: light-dark(oklch(0.746 0.136 250), oklch(0.474 0.134 250));
+    --mini-blue-4: light-dark(oklch(0.55 0.156 250), oklch(0.7 0.163 250));
+    --mini-blue-5: light-dark(oklch(0.443 0.125 250), oklch(0.858 0.073 250));
+    --mini-indigo-1: light-dark(oklch(0.951 0.023 275), oklch(0.27 0.08 275));
+    --mini-indigo-2: light-dark(oklch(0.873 0.062 275), oklch(0.355 0.118 275));
+    --mini-indigo-3: light-dark(oklch(0.746 0.131 275), oklch(0.472 0.18 275));
+    --mini-indigo-4: light-dark(oklch(0.55 0.19 275), oklch(0.69 0.164 275));
+    --mini-indigo-5: light-dark(oklch(0.443 0.162 275), oklch(0.855 0.072 275));
+    --mini-purple-1: light-dark(oklch(0.952 0.028 305), oklch(0.27 0.084 305));
+    --mini-purple-2: light-dark(oklch(0.879 0.074 305), oklch(0.355 0.124 305));
+    --mini-purple-3: light-dark(oklch(0.758 0.156 305), oklch(0.472 0.19 305));
+    --mini-purple-4: light-dark(oklch(0.57 0.2 305), oklch(0.69 0.2 305));
+    --mini-purple-5: light-dark(oklch(0.448 0.17 305), oklch(0.855 0.089 305));
+    --mini-pink-1: light-dark(oklch(0.954 0.027 350), oklch(0.27 0.084 350));
+    --mini-pink-2: light-dark(oklch(0.885 0.072 350), oklch(0.356 0.124 350));
+    --mini-pink-3: light-dark(oklch(0.77 0.162 350), oklch(0.474 0.19 350));
+    --mini-pink-4: light-dark(oklch(0.59 0.2 350), oklch(0.7 0.2 350));
+    --mini-pink-5: light-dark(oklch(0.453 0.17 350), oklch(0.858 0.091 350));
+    --mini-brown-1: light-dark(oklch(0.952 0.015 55), oklch(0.27 0.032 55));
+    --mini-brown-2: light-dark(oklch(0.876 0.035 55), oklch(0.355 0.046 55));
+    --mini-brown-3: light-dark(oklch(0.752 0.066 55), oklch(0.472 0.071 55));
+    --mini-brown-4: light-dark(oklch(0.56 0.075 55), oklch(0.69 0.075 55));
+    --mini-brown-5: light-dark(oklch(0.445 0.064 55), oklch(0.855 0.045 55));
+    --mini-gray-1: light-dark(oklch(0.951 0.002 260), oklch(0.27 0.005 260));
+    --mini-gray-2: light-dark(oklch(0.873 0.006 260), oklch(0.356 0.007 260));
+    --mini-gray-3: light-dark(oklch(0.746 0.011 260), oklch(0.474 0.011 260));
+    --mini-gray-4: light-dark(oklch(0.55 0.012 260), oklch(0.7 0.012 260));
+    --mini-gray-5: light-dark(oklch(0.443 0.01 260), oklch(0.858 0.007 260));
+    --mini-lime-1: light-dark(oklch(0.968 0.038 125), oklch(0.27 0.068 125));
+    --mini-lime-2: light-dark(oklch(0.936 0.087 125), oklch(0.366 0.092 125));
+    --mini-lime-3: light-dark(oklch(0.872 0.167 125), oklch(0.489 0.123 125));
+    --mini-lime-4: light-dark(oklch(0.76 0.19 125), oklch(0.8 0.19 125));
+    --mini-lime-5: light-dark(oklch(0.495 0.125 125), oklch(0.888 0.114 125));
+    --mini-cyan-1: light-dark(oklch(0.961 0.024 210), oklch(0.27 0.047 210));
+    --mini-cyan-2: light-dark(oklch(0.912 0.055 210), oklch(0.361 0.063 210));
+    --mini-cyan-3: light-dark(oklch(0.824 0.106 210), oklch(0.481 0.083 210));
+    --mini-cyan-4: light-dark(oklch(0.68 0.118 210), oklch(0.75 0.12 210));
+    --mini-cyan-5: light-dark(oklch(0.475 0.082 210), oklch(0.873 0.072 210));
+    --mini-sky-1: light-dark(oklch(0.956 0.025 232), oklch(0.27 0.055 232));
+    --mini-sky-2: light-dark(oklch(0.894 0.063 232), oklch(0.359 0.073 232));
+    --mini-sky-3: light-dark(oklch(0.788 0.123 232), oklch(0.478 0.098 232));
+    --mini-sky-4: light-dark(oklch(0.62 0.127 232), oklch(0.73 0.14 232));
+    --mini-sky-5: light-dark(oklch(0.46 0.094 232), oklch(0.867 0.08 232));
+    --mini-fuchsia-1: light-dark(oklch(0.952 0.041 328), oklch(0.27 0.092 328));
+    --mini-fuchsia-2: light-dark(oklch(0.876 0.101 328), oklch(0.357 0.136 328));
+    --mini-fuchsia-3: light-dark(oklch(0.752 0.194 328), oklch(0.475 0.209 328));
+    --mini-fuchsia-4: light-dark(oklch(0.56 0.22 328), oklch(0.71 0.22 328));
+    --mini-fuchsia-5: light-dark(oklch(0.445 0.187 328), oklch(0.861 0.128 328));
+    --mini-rose-1: light-dark(oklch(0.952 0.024 8), oklch(0.27 0.08 8));
+    --mini-rose-2: light-dark(oklch(0.879 0.066 8), oklch(0.358 0.118 8));
+    --mini-rose-3: light-dark(oklch(0.758 0.15 8), oklch(0.477 0.18 8));
+    --mini-rose-4: light-dark(oklch(0.57 0.19 8), oklch(0.72 0.182 8));
+    --mini-rose-5: light-dark(oklch(0.448 0.162 8), oklch(0.864 0.076 8));
+    --mini-olive-1: light-dark(oklch(0.959 0.02 110), oklch(0.27 0.042 110));
+    --mini-olive-2: light-dark(oklch(0.903 0.046 110), oklch(0.358 0.062 110));
+    --mini-olive-3: light-dark(oklch(0.806 0.088 110), oklch(0.477 0.095 110));
+    --mini-olive-4: light-dark(oklch(0.65 0.1 110), oklch(0.72 0.1 110));
+    --mini-olive-5: light-dark(oklch(0.468 0.085 110), oklch(0.864 0.06 110));
+    /* text on a palette colour (or a custom one), by its tone */
+    --mini-on-tone-1: var(--mini-text);
+    --mini-on-tone-2: var(--mini-text);
+    --mini-on-tone-3: var(--mini-text);
+    --mini-on-tone-4: light-dark(#ffffff, #141824);
+    --mini-on-tone-5: light-dark(#ffffff, #141824);
+    /* text on a hue's tone 4 (textOn): white on the deep hues, dark on the bright ones */
+    --mini-on-red-4: light-dark(#ffffff, #141824);
+    --mini-on-orange-4: light-dark(var(--mini-text), #141824);
+    --mini-on-amber-4: light-dark(var(--mini-text), #141824);
+    --mini-on-yellow-4: light-dark(var(--mini-text), #141824);
+    --mini-on-green-4: light-dark(var(--mini-text), #141824);
+    --mini-on-teal-4: light-dark(var(--mini-text), #141824);
+    --mini-on-blue-4: light-dark(#ffffff, #141824);
+    --mini-on-indigo-4: light-dark(#ffffff, #141824);
+    --mini-on-purple-4: light-dark(#ffffff, #141824);
+    --mini-on-pink-4: light-dark(#ffffff, #141824);
+    --mini-on-brown-4: light-dark(#ffffff, #141824);
+    --mini-on-gray-4: light-dark(#ffffff, #141824);
+    --mini-on-lime-4: light-dark(var(--mini-text), #141824);
+    --mini-on-cyan-4: light-dark(var(--mini-text), #141824);
+    --mini-on-sky-4: light-dark(var(--mini-text), #141824);
+    --mini-on-fuchsia-4: light-dark(#ffffff, #141824);
+    --mini-on-rose-4: light-dark(#ffffff, #141824);
+    --mini-on-olive-4: light-dark(var(--mini-text), #141824);
+  }
 }
 /* palette end */

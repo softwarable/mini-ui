@@ -68,7 +68,7 @@ export class Swatches extends Component {
         border-radius: 50%;
         background: var(--c);
         cursor: pointer;
-        transition: transform 0.15s;
+        transition: transform var(--mini-duration) var(--mini-ease);
       }
       .sw:hover {
         transform: scale(1.15);

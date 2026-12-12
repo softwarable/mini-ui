@@ -246,16 +246,17 @@ export const PALETTE_END = '/* palette end */'
 
 /** The palette's tokens, as they stand in css/tokens.css. */
 export function paletteCss(): string {
-  const lines = [PALETTE_START, ':root {']
+  // in the mini layer, as the rest of tokens.css; indented as Biome formats it, so the file and this stay the same
+  const lines = [PALETTE_START, '@layer mini {', '  :root {']
   for (const h of HUES)
-    for (const t of TONES) lines.push(`  --mini-${h.name}-${t}: ${toneCss(h.hue, h.chroma, t, h.l4)};`)
-  lines.push('  /* text on a palette colour (or a custom one), by its tone */')
+    for (const t of TONES) lines.push(`    --mini-${h.name}-${t}: ${toneCss(h.hue, h.chroma, t, h.l4)};`)
+  lines.push('    /* text on a palette colour (or a custom one), by its tone */')
   for (const t of TONES)
     lines.push(
-      `  --mini-on-tone-${t}: ${t <= TEXT_UP_TO ? 'var(--mini-text)' : `light-dark(${WHITE_ON}, ${DARK_ON})`};`,
+      `    --mini-on-tone-${t}: ${t <= TEXT_UP_TO ? 'var(--mini-text)' : `light-dark(${WHITE_ON}, ${DARK_ON})`};`,
     )
-  lines.push("  /* text on a hue's tone 4 (textOn): white on the deep hues, dark on the bright ones */")
-  for (const h of HUES) lines.push(`  --mini-on-${h.name}-4: light-dark(${lightOn4(h)}, ${DARK_ON});`)
-  lines.push('}', PALETTE_END)
+  lines.push("    /* text on a hue's tone 4 (textOn): white on the deep hues, dark on the bright ones */")
+  for (const h of HUES) lines.push(`    --mini-on-${h.name}-4: light-dark(${lightOn4(h)}, ${DARK_ON});`)
+  lines.push('  }', '}', PALETTE_END)
   return lines.join('\n')
 }

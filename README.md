@@ -246,6 +246,48 @@ that changes only one mode repeats mini-ui's value for the other.
 What an app draws (cards, nodes, branches) is its own, with its own variables named for the app and its own themes.
 Those can start from the tokens.
 
+### The mini layer
+
+Every rule in mini-ui's stylesheets is in a cascade layer, `@layer mini`. A page's own CSS, outside any layer, wins
+over it whatever its specificity or the order the files load in: `.mini-btn { border-radius: 0 }` in an app's
+stylesheet just works. The flip side: a broad rule of the page's (`button { background: none }`) wins too, so keep
+resets to elements mini-ui doesn't style, or put them in a layer of their own before mini's
+(`@layer reset, mini;`). Inside a component's shadow root its own CSS wins over the kit the same way.
+
+### A part of the page
+
+The kit's main classes read tokens of their own before the global ones, so a part of the page (or one element) can
+look different without new classes: set them on anything, and they reach everything inside it, components included.
+
+| Class                       | Its tokens (and what they fall back to)                                                                                                                                    |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.mini-btn`                 | `--mini-btn-bg` (surface), `-color` (text), `-border` (border), `-radius` (radius-sm), `-h` (control-h), `-px` (12px), `-weight` (medium); the variants keep their colours |
+| `.mini-field`               | `--mini-field-bg` (surface), `-border` (border), `-radius` (radius-sm), `-h` (control-h)                                                                                   |
+| `.mini-card`                | `--mini-card-bg` (surface), `-border` (border), `-radius` (radius), `-pad` (space-3), `-shadow` (shadow)                                                                   |
+| `.mini-menu`, `<mini-menu>` | `--mini-menu-bg` (surface), `-radius` (10px), `-shadow` (shadow-pop)                                                                                                       |
+| `.mini-badge`               | `--mini-badge-radius` (radius-pill)                                                                                                                                        |
+| `.mini-tool`                | `--mini-tool-radius` (7px); its size is the token `--mini-tool-size`                                                                                                       |
+
+```css
+.settings {
+  --mini-btn-radius: var(--mini-radius-pill);
+  --mini-card-shadow: none;
+}
+```
+
+Each component lists its own (`--mini-date-*`, `--mini-swatch-*`, `--mini-editor-*`…) with it, below.
+
+### Motion and stacking
+
+| Token                                                       | What                                                                                                      |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `--mini-duration-fast`, `-duration`, `-duration-slow`       | 120ms (a dialog fades in), 150ms (a menu, a toast, a switch), 380ms (the drawer slides)                   |
+| `--mini-ease`, `--mini-ease-spring`                         | `ease-out`; a spring that overshoots a little (the drawer)                                                |
+| `--mini-z-drawer`, `-menu`, `-popover`, `-dialog`, `-toast` | 100, 200, 300 (a floating toolbar, a tooltip), 400, 500: lowest first; an app's own layers go in the gaps |
+
+With reduced motion (the system setting) every duration is 0: nothing slides or fades. Code of an app's own that
+moves uses the same tokens, so it stops too.
+
 ## Components
 
 ### `<mini-toast>` and `<mini-dialog>`
@@ -549,7 +591,7 @@ already) and fails when one is over its budget:
 | `mini-ui/icon-picker`                                                  |                 14 |
 | `mini-ui/textedit`, `mini-ui/md-editor`                                |               4, 8 |
 | `mini-ui/html-editor`, or the md editor's rich editor when it loads    |                 20 |
-| `mini-ui/kit`, `/check`, `/theme`, `/palette`, `/markdown`             |    5, 2, 1.5, 3, 2 |
+| `mini-ui/kit`, `/check`, `/theme`, `/palette`, `/markdown`             |    6, 2, 1.5, 3, 2 |
 
 ## Licence
 

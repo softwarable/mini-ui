@@ -24,7 +24,8 @@ const JS: [name: string, entry: string, budget: number][] = [
   // the md editor carries the markdown renderer and its plain-text editor; the rich editor loads later
   ['mini-ui/md-editor', src('md-editor.ts'), 8],
   ['mini-ui/html-editor', src('html-editor.ts'), 20],
-  ['mini-ui/kit (the kit as text)', src('kit.ts'), 5],
+  // the kit's own tokens (--mini-btn-bg…) add a fallback to each property they theme
+  ['mini-ui/kit (the kit as text)', src('kit.ts'), 6],
   ['mini-ui/check', src('check.ts'), 2],
   ['mini-ui/theme', src('theme.ts'), 1.5],
   ['mini-ui/palette', src('palette.ts'), 3],

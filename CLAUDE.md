@@ -40,6 +40,10 @@ than 0.5 KB gzipped; raise a budget only on purpose, with the reason beside it.
 - **One look.** A component draws buttons and fields with the kit's `controls` slice (`.mini-btn`, `.mini-tool`,
   `.mini-field`), never versions of its own, so they look as they do on the page. Its styles are a list
   (``static styles = [controls, css`…`]``): each shared piece is one stylesheet for every component (mini v0.5+).
+- **The mini layer.** Every rule in css/ is inside `@layer mini` (a test checks), so a page's own CSS wins. A new
+  file wraps its rules the same way; `@import`s stay outside the block.
+- **Motion and stacking come from tokens:** `--mini-duration*`, `--mini-ease*`, `--mini-z-*`. No component writes a
+  time or a z-index of its own (a test checks), so reduced motion stops everything and the layers stay in order.
 - **Tokens first.** Use a token wherever one exists: no raw colours or sizes. Don't alias tokens. A component exposes
   what an app may change as `--mini-<component>-*` variables or `::part()`, and documents them.
 - **Stable names.** A public name (element, attribute, event, variable, class, export) isn't renamed or removed

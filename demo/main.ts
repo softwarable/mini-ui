@@ -130,6 +130,11 @@ const TEXT_SIZES = ['2xs', 'xs', 'sm', 'base', 'md', 'lg', 'xl', '2xl']
 const WEIGHTS = ['normal', 'medium', 'semibold', 'bold', 'heavy']
 const SPACES = [1, 2, 3, 4, 5]
 
+const sample = () => html`<div class="mini-card mini-vstack mini-gap-2">
+          <div class="mini-hstack"><button class="mini-btn">Cancel</button><button class="mini-btn primary">Save</button></div>
+          <input class="mini-field" placeholder="A field" />
+        </div>`
+
 const tokens = () =>
   section(
     'tokens',
@@ -194,6 +199,26 @@ const tokens = () =>
       <code>--mini-gutter</code><div class="ks-bar" style="width: var(--mini-gutter)"></div>
     </div>`,
     "The page width (1600px) caps an app's main area; the gutter is 16px, 24px from 768px wide. On a touch screen controls are 44px (small ones 36px), icon buttons 40px and tap areas 44px: open this page on a phone, or in the browser's device mode, to see them.",
+  )}
+  ${demo(
+    'A part of the page, restyled',
+    '--mini-btn-* · --mini-field-* · --mini-card-* · --mini-badge-radius · --mini-menu-* · --mini-tool-radius',
+    html`<div class="mini-cols-2">
+      <div>${sample()}</div>
+      <div style="--mini-btn-radius: var(--mini-radius-pill); --mini-btn-px: 18px; --mini-field-radius: var(--mini-radius-pill); --mini-card-radius: 4px; --mini-card-bg: var(--mini-surface-muted); --mini-card-shadow: none">${sample()}</div>
+    </div>`,
+    'The same buttons, field and card; on the right, set inside a box: pill buttons and fields, a square card. Set on anything, they reach everything inside it, components too.',
+  )}
+  ${demo(
+    'Motion and stacking',
+    '--mini-duration-fast · --mini-duration · --mini-duration-slow · --mini-ease · --mini-ease-spring · --mini-z-drawer · -menu · -popover · -dialog · -toast',
+    html`<div class="ks-scale">
+      <code>--mini-duration-fast</code><span>120ms: a dialog fades in</span>
+      <code>--mini-duration</code><span>150ms: a menu, a toast, a switch</span>
+      <code>--mini-duration-slow</code><span>380ms: the drawer slides (with --mini-ease-spring)</span>
+      <code>--mini-z-*</code><span>drawer 100 · menu 200 · popover 300 · dialog 400 · toast 500</span>
+    </div>`,
+    'With reduced motion (the system setting) every duration is 0: nothing slides or fades.',
   )}`,
   )
 

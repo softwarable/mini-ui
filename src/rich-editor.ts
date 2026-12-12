@@ -311,7 +311,7 @@ export class RichEditor extends Component {
         position: fixed;
         inset: auto;
         margin: 0;
-        z-index: 40;
+        z-index: var(--mini-z-popover);
         flex-wrap: nowrap;
         border: 1px solid var(--mini-border);
         border-radius: var(--mini-editor-bar-radius, 12px);
@@ -322,7 +322,7 @@ export class RichEditor extends Component {
         color: var(--mini-text);
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.15s ease;
+        transition: opacity var(--mini-duration) var(--mini-ease);
       }
       .bar.float.show {
         opacity: 1;

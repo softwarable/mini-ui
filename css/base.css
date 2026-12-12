@@ -1,23 +1,27 @@
 /* The page itself: reset, background, text. What's inside components comes from the kit (kit.css). */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
 
-html,
-body {
-  margin: 0;
-}
+/* In the mini layer: a page's own CSS (outside any layer) wins over anything here, whatever its specificity. */
+@layer mini {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-body {
-  background: var(--mini-bg);
-  color: var(--mini-text);
-  font: var(--mini-text-md) / 1.5 var(--mini-font-ui);
-  -webkit-font-smoothing: antialiased;
-}
+  html,
+  body {
+    margin: 0;
+  }
 
-a {
-  color: inherit;
-  text-underline-offset: var(--mini-link-underline-offset, 0.25em);
+  body {
+    background: var(--mini-bg);
+    color: var(--mini-text);
+    font: var(--mini-text-md) / 1.5 var(--mini-font-ui);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: var(--mini-link-underline-offset, 0.25em);
+  }
 }

@@ -23,7 +23,9 @@ import { base } from './styles'
 
 export type DrawerCloseReason = 'outside' | 'escape'
 
-const SLIDE = 'transform 0.38s cubic-bezier(0.2, 0.9, 0.25, 1.05), opacity 0.25s'
+// the motion tokens: none with reduced motion (tokens.css), so the drawer just appears and goes
+const SLIDE =
+  'transform var(--mini-duration-slow) var(--mini-ease-spring), opacity calc(var(--mini-duration-slow) * 0.66)'
 
 export class Drawer extends Component {
   static override props = {
@@ -44,7 +46,7 @@ export class Drawer extends Component {
     css`
       :host {
         position: fixed;
-        z-index: 20;
+        z-index: var(--mini-z-drawer);
         top: var(--mini-drawer-top, 12px);
         left: calc(var(--mini-drawer-gap, 12px) + env(safe-area-inset-left));
         bottom: calc(var(--mini-drawer-gap, 12px) + env(safe-area-inset-bottom));
@@ -76,13 +78,7 @@ export class Drawer extends Component {
         transition: ${SLIDE}, visibility 0s;
       }
       :host([ready]:not([open])) {
-        transition: ${SLIDE}, visibility 0s 0.38s;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        :host([ready]),
-        :host([ready]:not([open])) {
-          transition: none;
-        }
+        transition: ${SLIDE}, visibility 0s var(--mini-duration-slow);
       }
     `,
   ]

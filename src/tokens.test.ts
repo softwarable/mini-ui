@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
@@ -90,14 +90,14 @@ describe('the kit', () => {
 
   it('takes the three-state checkbox from its own file, which a component can take alone', () => {
     expect(read('kit.css')).toContain('@import "./check.css";')
-    expect(read('kit.css')).not.toMatch(/^\.mini-check3 \{/m)
-    expect(read('check.css')).toMatch(/^\.mini-check3\.pie \{/m)
+    expect(read('kit.css')).not.toMatch(/^\s*\.mini-check3 \{/m)
+    expect(read('check.css')).toMatch(/^\s*\.mini-check3\.pie \{/m)
   })
 
   it('takes the controls from their own file first, which a component can take alone', () => {
     const kit = read('kit.css')
     expect(kit.indexOf('@import "./controls.css";')).toBeLessThan(kit.indexOf('@import "./select.css";'))
-    expect(kit).not.toMatch(/^\.mini-btn \{/m)
+    expect(kit).not.toMatch(/^\s*\.mini-btn \{/m)
     const controls = read('controls.css')
     for (const rule of [
       '.mini-btn {',
@@ -150,5 +150,83 @@ describe('tokens for what floats over the page', () => {
 
   it('dim the page behind a dialog in both themes', () => {
     expect(tokens).toMatch(/--mini-backdrop: light-dark\(/)
+  })
+})
+
+describe('the mini layer', () => {
+  /** What a stylesheet has outside any block, once comments and @imports are out. */
+  const outside = (css: string) => {
+    const text = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^@import [^\n]+\n/gm, '')
+    let depth = 0
+    let out = ''
+    let block = ''
+    for (const ch of text) {
+      if (ch === '{') {
+        if (depth === 0) out += `${block.trim()} {} `
+        depth++
+        block = ''
+      } else if (ch === '}') depth--
+      else if (depth === 0) block += ch
+    }
+    return out.trim()
+  }
+
+  it('holds every rule of every stylesheet, so a page’s own CSS wins over them', () => {
+    for (const file of [
+      'tokens.css',
+      'base.css',
+      'kit.css',
+      'controls.css',
+      'select.css',
+      'control-groups.css',
+      'check.css',
+    ])
+      expect(outside(read(file)), file).toMatch(/^(@layer mini \{\} ?)+$/)
+  })
+})
+
+describe('motion and stacking', () => {
+  const tokens = read('tokens.css')
+  const reduced = tokens.match(/@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n {2}\}/)?.[1] ?? ''
+
+  it('takes no time with reduced motion', () => {
+    for (const d of ['duration-fast', 'duration', 'duration-slow']) {
+      expect(tokens).toMatch(new RegExp(`--mini-${d}: \\d+ms;`))
+      expect(reduced).toContain(`--mini-${d}: 0s;`)
+    }
+  })
+
+  it('stacks the drawer, menus, pop-ups, dialogs and toasts in that order', () => {
+    const z = ['drawer', 'menu', 'popover', 'dialog', 'toast'].map((n) =>
+      Number(tokens.match(new RegExp(`--mini-z-${n}: (\\d+);`))?.[1]),
+    )
+    expect(z.every((v, i) => Number.isFinite(v) && (i === 0 || v > z[i - 1]))).toBe(true)
+  })
+
+  it('is what every component moves and stacks by: no times or z-indexes of their own', () => {
+    const dir = join(import.meta.dirname)
+    for (const f of readdirSync(dir).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'))) {
+      const src = readFileSync(join(dir, f), 'utf8')
+      // a time above zero written in a transition or animation (0s, an instant switch, is fine)
+      expect(src, f).not.toMatch(/(transition|animation)[^;`]*?(\b[1-9]\d*m?s\b|\b0?\.\d+s\b)/)
+      expect(src, f).not.toMatch(/z-index: \d/)
+    }
+  })
+})
+
+describe('the kit’s own tokens', () => {
+  it('let a button, field, card, badge, menu and icon button be restyled, the global tokens behind them', () => {
+    const css = read('controls.css') + read('kit.css')
+    for (const [token, fallback] of [
+      ['--mini-btn-bg', '--mini-surface'],
+      ['--mini-btn-radius', '--mini-radius-sm'],
+      ['--mini-field-bg', '--mini-surface'],
+      ['--mini-card-radius', '--mini-radius'],
+      ['--mini-card-pad', '--mini-space-3'],
+      ['--mini-badge-radius', '--mini-radius-pill'],
+      ['--mini-menu-bg', '--mini-surface'],
+    ])
+      expect(css).toContain(`var(${token}, var(${fallback}))`)
+    expect(css).toContain('var(--mini-tool-radius, 7px)')
   })
 })

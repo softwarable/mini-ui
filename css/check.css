@@ -1,86 +1,89 @@
 /* The three-state checkbox (check.ts), apart from the kit so a component that draws one can take just this
    (check3Css in check.ts); the kit imports it. */
 
-/* .mini-check3 (check.ts): a checkbox with three states, a button with role="checkbox": empty (to do), a
+/* In the mini layer: a page's own CSS (outside any layer) wins over anything here, whatever its specificity. */
+@layer mini {
+  /* .mini-check3 (check.ts): a checkbox with three states, a button with role="checkbox": empty (to do), a
    dash (aria-checked="mixed": doing), a check ("true": done). .pie: a parent's share done (--mini-pie, 0 to
    1). An app may color it (--mini-check-line, --mini-check-bg, --mini-check-doing, --mini-check-done, --mini-check-mark-color,
    --mini-check-hover), size it (--mini-check-size) and style its border (--mini-check-border-style: dashed, say, for a state of
    its own). */
-:where(.mini-check3) {
-  position: relative;
-}
+  :where(.mini-check3) {
+    position: relative;
+  }
 
-.mini-check3 {
-  flex: none;
-  display: inline-grid;
-  place-items: center;
-  width: var(--mini-check-size, 18px);
-  height: var(--mini-check-size, 18px);
-  margin: 0;
-  padding: 0;
-  border: 1.6px var(--mini-check-border-style, solid) var(--mini-check-line, var(--mini-text-muted));
-  border-radius: 5px;
-  background: var(--mini-check-bg, var(--mini-surface));
-  color: var(--mini-check-mark-color, var(--mini-accent-text));
-  vertical-align: middle;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
+  .mini-check3 {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: var(--mini-check-size, 18px);
+    height: var(--mini-check-size, 18px);
+    margin: 0;
+    padding: 0;
+    border: 1.6px var(--mini-check-border-style, solid) var(--mini-check-line, var(--mini-text-muted));
+    border-radius: 5px;
+    background: var(--mini-check-bg, var(--mini-surface));
+    color: var(--mini-check-mark-color, var(--mini-accent-text));
+    vertical-align: middle;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-.mini-check3:hover {
-  border-color: var(--mini-check-hover, var(--mini-text));
-}
+  .mini-check3:hover {
+    border-color: var(--mini-check-hover, var(--mini-text));
+  }
 
-.mini-check3:focus-visible {
-  outline: 2px solid var(--mini-accent);
-  outline-offset: 2px;
-}
+  .mini-check3:focus-visible {
+    outline: 2px solid var(--mini-accent);
+    outline-offset: 2px;
+  }
 
-.mini-check3:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
+  .mini-check3:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
 
-.mini-check3[aria-checked="true"] {
-  border-color: var(--mini-check-done, var(--mini-accent));
-  background: var(--mini-check-done, var(--mini-accent));
-}
+  .mini-check3[aria-checked="true"] {
+    border-color: var(--mini-check-done, var(--mini-accent));
+    background: var(--mini-check-done, var(--mini-accent));
+  }
 
-.mini-check3[aria-checked="mixed"] {
-  border-color: var(--mini-check-doing, var(--mini-accent));
-  background: var(--mini-check-doing, var(--mini-accent));
-}
+  .mini-check3[aria-checked="mixed"] {
+    border-color: var(--mini-check-doing, var(--mini-accent));
+    background: var(--mini-check-doing, var(--mini-accent));
+  }
 
-.mini-check3::after {
-  content: "";
-}
+  .mini-check3::after {
+    content: "";
+  }
 
-.mini-check3[aria-checked="true"]::after {
-  width: 72%;
-  height: 72%;
-  background: currentColor;
-  -webkit-mask: var(--mini-check-mark) center / contain no-repeat;
-  mask: var(--mini-check-mark) center / contain no-repeat;
-}
+  .mini-check3[aria-checked="true"]::after {
+    width: 72%;
+    height: 72%;
+    background: currentColor;
+    -webkit-mask: var(--mini-check-mark) center / contain no-repeat;
+    mask: var(--mini-check-mark) center / contain no-repeat;
+  }
 
-.mini-check3[aria-checked="mixed"]::after {
-  width: 56%;
-  height: 2px;
-  border-radius: 1px;
-  background: currentColor;
-}
+  .mini-check3[aria-checked="mixed"]::after {
+    width: 56%;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+  }
 
-.mini-check3.pie {
-  border-radius: 50%;
-  background: conic-gradient(
-    var(--mini-check-done, var(--mini-accent)) calc(var(--mini-pie, 0) * 1turn),
-    var(--mini-check-bg, var(--mini-surface)) 0
-  );
-}
+  .mini-check3.pie {
+    border-radius: 50%;
+    background: conic-gradient(
+      var(--mini-check-done, var(--mini-accent)) calc(var(--mini-pie, 0) * 1turn),
+      var(--mini-check-bg, var(--mini-surface)) 0
+    );
+  }
 
-/* its tap area: at least --mini-hit across (44px on a touch screen), drawn as it is (as .mini-hit in the kit) */
-.mini-check3::before {
-  content: "";
-  position: absolute;
-  inset: min(0px, (100% - var(--mini-hit)) / 2);
+  /* its tap area: at least --mini-hit across (44px on a touch screen), drawn as it is (as .mini-hit in the kit) */
+  .mini-check3::before {
+    content: "";
+    position: absolute;
+    inset: min(0px, (100% - var(--mini-hit)) / 2);
+  }
 }

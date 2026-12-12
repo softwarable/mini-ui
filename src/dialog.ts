@@ -44,11 +44,11 @@ export class Dialog extends Component {
       #confirm {
         position: fixed;
         inset: 0;
-        z-index: 20;
+        z-index: var(--mini-z-dialog);
         background: var(--mini-backdrop);
         display: grid;
         place-items: center;
-        animation: mini-fade-in 0.12s ease-out;
+        animation: mini-fade-in var(--mini-duration-fast) var(--mini-ease);
       }
       #confirm[hidden] {
         display: none;
