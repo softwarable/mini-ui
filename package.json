@@ -1,6 +1,6 @@
 {
   "name": "mini-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "A UI kit for mini: design tokens, a small CSS kit, and components (toast, dialog, menu, drawer, pickers, editor), themed by CSS variables.",
   "type": "module",
@@ -99,6 +99,7 @@
     "src",
     "css",
     "dist",
+    "docs",
     "LICENSE",
     "README.md"
   ],

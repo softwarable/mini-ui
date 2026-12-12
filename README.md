@@ -10,6 +10,8 @@ CSS can't change them by accident; the kit's classes work in a page or inside a 
 
 Every class and component, live: `pnpm dev` (the demo page, `demo/`).
 
+Bringing mini-ui into a project (a person or an agent): [docs/adopting.md](docs/adopting.md).
+
 ## What's in it
 
 | Part                               | What                                                                                                    |
@@ -36,7 +38,7 @@ mini-ui is pinned by tag, like mini, and needs mini v0.5.0 or later beside it:
 ```json
 "dependencies": {
   "mini": "github:softwarable/mini_ts#v0.5.0",
-  "mini-ui": "github:softwarable/mini-ui#v0.1.0"
+  "mini-ui": "github:softwarable/mini-ui#v0.1.1"
 }
 ```
 
