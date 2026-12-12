@@ -1,8 +1,8 @@
-// What <ui-editor> keeps: limited, safe HTML (the editing surface), read from and written to HTML or markdown.
+// What <mini-editor> keeps: limited, safe HTML (the editing surface), read from and written to HTML or markdown.
 //
 // HTML in (a value, a paste, the source view) goes through cleanHTML: only the tags and attributes below survive;
 // links and pictures only with http(s) (links also mailto) addresses; everything else is unwrapped or dropped.
-// Markdown in goes through @apps/core's parser (the notes' own), and back out with toMarkdown, which writes the same
+// Markdown in goes through lib/markdown.ts's parser (the notes' own), and back out with toMarkdown, which writes the same
 // subset: each line its own block, as notes are stored.
 
 import { parseMarkdown, renderInline } from './lib/markdown'

@@ -6,14 +6,14 @@ const tick = () => new Promise((r) => setTimeout(r, 0))
 async function setup(extra = '') {
   document.body.innerHTML = `<div id="out">outside</div>
     <div class="wrap"><button id="more">⋯</button>
-    <ui-menu ${extra}>
+    <mini-menu ${extra}>
       <button role="menuitem" id="a">A</button>
       <button role="menuitem" id="b" disabled>B</button>
       <button id="theme">Theme</button>
       <button role="menuitem" id="c">C</button>
-    </ui-menu></div>`
+    </mini-menu></div>`
   await tick()
-  const menu = document.querySelector('ui-menu') as Menu
+  const menu = document.querySelector('mini-menu') as Menu
   const closes: string[] = []
   menu.addEventListener('close', (e) => closes.push((e as CustomEvent<{ reason: string }>).detail.reason))
   const $ = (id: string) => document.getElementById(id) as HTMLElement
@@ -29,7 +29,7 @@ afterEach(() => {
   document.body.textContent = ''
 })
 
-describe('<ui-menu>', () => {
+describe('<mini-menu>', () => {
   it('opens and closes with `open`; the anchor (the element before it) follows in aria-expanded', async () => {
     const t = await setup()
     expect(t.menu.getAttribute('role')).toBe('menu')

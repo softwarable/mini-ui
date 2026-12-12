@@ -1,6 +1,6 @@
-// The UI kitchen sink (apps.softwarable.com/lab/ui-kitchensink): every class in the mini-css kit and every <ui-…>
-// component from @apps/ui, live, in light or dark and in each app's accent. A light-DOM page: the tokens, base and
-// kit are page stylesheets, as mini-css's README describes for light DOM.
+// The demo page (pnpm dev): every class in the kit and every <mini-…> component, live, in light or dark and in a
+// few accents. A light-DOM page: the tokens, base and kit are page stylesheets, as the README describes for light
+// DOM.
 import '../css/tokens.css'
 import '../css/base.css'
 import '../css/kit.css'
@@ -37,7 +37,7 @@ import { nodeSections } from './nodes'
 // ---- helpers ----------------------------------------------------------------------------------------------------
 
 type IconRef = Parameters<typeof iconSvg>[0]
-/** A line icon drawn with the kit's .icon class (16px; .icon-lg 20px). */
+/** A line icon drawn with the kit's .mini-icon class (16px; .mini-icon-lg 20px). */
 const ki = (ref: IconRef, cls = 'icon') => unsafeHTML(iconSvg(ref, null).replace('<svg ', `<svg class="${cls}" `))
 
 /** One example: a title, the names it shows, the live example and an optional note. */
@@ -61,8 +61,8 @@ const box = (text: string) => html`<div class="ks-box">${text}</div>`
 
 const ACCENTS = {
   mini: { label: 'mini', value: null },
-  timeboard: { label: 'Timeboard', value: 'light-dark(#2563eb, #60a5fa)' },
-  freemind: { label: 'Free Mind', value: 'light-dark(#5a54d6, #8f8af7)' },
+  blue: { label: 'Blue', value: 'light-dark(#2563eb, #60a5fa)' },
+  indigo: { label: 'Indigo', value: 'light-dark(#5a54d6, #8f8af7)' },
 } as const
 type Accent = keyof typeof ACCENTS
 
@@ -130,15 +130,15 @@ const tokens = () =>
   section(
     'tokens',
     'Tokens',
-    html`<code>mini-css/tokens.css</code>: every colour is <code>light-dark(light, dark)</code>; an app sets any of them in
-    its own theme (the accent switch above does what Timeboard and Free Mind do). The fills and tints are made from them.`,
+    html`<code>css/tokens.css</code>: every colour is <code>light-dark(light, dark)</code>; an app sets any of them in
+    its own theme (the accent switch above does that). The fills and tints are made from them.`,
     html`${demo(
       'Colours',
       '--mini-*',
       html`<div class="ks-colors">
       ${COLOR_TOKENS.map(
         ([t, what]) =>
-          html`<div class="ks-color"><i style=${`--c: var(${t})`}></i><span>${t}<br /><small class="text-muted">${what}</small></span></div>`,
+          html`<div class="ks-color"><i style=${`--c: var(${t})`}></i><span>${t}<br /><small class="mini-text-muted">${what}</small></span></div>`,
       )}
     </div>`,
     )}
@@ -199,52 +199,52 @@ const layout = () =>
   section(
     'layout',
     'Layout',
-    html`<code>mini-css/kit.css</code>. Names follow Bootstrap where it has one.`,
+    html`<code>css/kit.css</code>. Names follow Bootstrap where it has one, with <code>mini-</code> in front.`,
     html`${demo(
       'Page and its title row',
-      '.page · .page-head',
-      html`<div class="page" style="padding: 0">
-      <div class="page-head">
+      '.mini-page · .mini-page-head',
+      html`<div class="mini-page" style="padding: 0">
+      <div class="mini-page-head">
         <h1>Projects</h1>
-        <button class="btn">${ki(Upload)} Import</button>
-        <button class="btn primary">${ki(Plus)} New project</button>
+        <button class="mini-btn">${ki(Upload)} Import</button>
+        <button class="mini-btn primary">${ki(Plus)} New project</button>
       </div>
       ${box("A tab's content: the same width on every tab, its sides lined up with the header.")}
     </div>`,
     )}
   ${demo(
     'Stacks',
-    '.vstack · .hstack · .spacer',
-    html`<div class="vstack">
-      <div class="hstack">${box('hstack')} ${box('8px apart')} ${box('wraps')}<span class="spacer"></span>${box('after .spacer')}</div>
+    '.mini-vstack · .mini-hstack · .mini-spacer',
+    html`<div class="mini-vstack">
+      <div class="mini-hstack">${box('hstack')} ${box('8px apart')} ${box('wraps')}<span class="mini-spacer"></span>${box('after .mini-spacer')}</div>
       ${box('vstack: one under another')} ${box('16px apart')}
     </div>`,
   )}
   ${demo(
     'Columns',
-    '.cols (--col-min) · .cols-2 · .cols-3',
-    html`<div class="vstack">
-      <div class="cols">${box('.cols')} ${box('as many as fit')} ${box('at least 260px')}</div>
-      <div class="cols-2">${box('.cols-2')} ${box('two equal')}</div>
-      <div class="cols-3">${box('.cols-3')} ${box('three')} ${box('one on narrow screens')}</div>
+    '.mini-cols (--mini-col-min) · .mini-cols-2 · .mini-cols-3',
+    html`<div class="mini-vstack">
+      <div class="mini-cols">${box('.mini-cols')} ${box('as many as fit')} ${box('at least 260px')}</div>
+      <div class="mini-cols-2">${box('.mini-cols-2')} ${box('two equal')}</div>
+      <div class="mini-cols-3">${box('.mini-cols-3')} ${box('three')} ${box('one on narrow screens')}</div>
     </div>`,
   )}
   ${demo(
     'Side and main',
-    '.split > .split-side + .split-main · .split-back · .split-end · container-type: inline-size',
-    html`<div class="ks-cq vstack">
-      <div class="split" data-view=${splitView}>
-        <div class="split-side vstack">
+    '.mini-split > .split-side + .split-main · .split-back · .mini-split-end · container-type: inline-size',
+    html`<div class="ks-cq mini-vstack">
+      <div class="mini-split" data-view=${splitView}>
+        <div class="split-side mini-vstack">
           ${box('.split-side: a list')}
-          <button type="button" class="linkbtn" @click=${() => (splitView.value = 'main')}>Open an item</button>
+          <button type="button" class="mini-linkbtn" @click=${() => (splitView.value = 'main')}>Open an item</button>
         </div>
-        <div class="split-main vstack">
-          <button type="button" class="btn sm split-back" @click=${() => (splitView.value = 'side')}>‹ Back</button>
+        <div class="split-main mini-vstack">
+          <button type="button" class="mini-btn sm split-back" @click=${() => (splitView.value = 'side')}>‹ Back</button>
           ${box('.split-main. Under 760px of container, one at a time (data-view="side" | "main"); .split-back shows only then.')}
         </div>
       </div>
-      <div class="split-end">
-        <div class="split-side">${box(".split-end's side: search, filters")}</div>
+      <div class="mini-split-end">
+        <div class="split-side">${box(".mini-split-end's side: search, filters")}</div>
         <div class="split-main">${box('.split-main first, the side at the end. Under 760px both show, the side above.')}</div>
       </div>
     </div>`,
@@ -260,25 +260,25 @@ const surfaces = () =>
     'Cards and lists.',
     html`${demo(
       'Card',
-      '.card · .card.flush > .card-head + .card-body',
-      html`<div class="cols-2">
-      <div class="card"><h3 class="mt-0">A card</h3><p class="mb-0">16px inside, the surface colour, a line around.</p></div>
-      <div class="card flush">
-        <div class="card-head"><h3>With a head</h3><span class="spacer"></span><button class="tool" aria-label="More">${ki(Ellipsis)}</button></div>
-        <div class="card-body">.card.flush has no padding of its own: the head and the body bring theirs.</div>
+      '.mini-card · .mini-card.flush > .mini-card-head + .mini-card-body',
+      html`<div class="mini-cols-2">
+      <div class="mini-card"><h3 class="mini-mt-0">A card</h3><p class="mini-mb-0">16px inside, the surface colour, a line around.</p></div>
+      <div class="mini-card flush">
+        <div class="mini-card-head"><h3>With a head</h3><span class="mini-spacer"></span><button class="mini-tool" aria-label="More">${ki(Ellipsis)}</button></div>
+        <div class="mini-card-body">.mini-card.flush has no padding of its own: the head and the body bring theirs.</div>
       </div>
     </div>`,
     )}
   ${demo(
     'List',
-    '.list · .card.flush.list',
-    html`<div class="card flush list">
+    '.mini-list · .mini-card.flush.list',
+    html`<div class="mini-card flush mini-list">
       ${['Design review', 'Ship the update', 'Plan the quarter'].map(
         (t, i) =>
-          html`<div class="hstack">${ki(Folder)} ${t}<span class="spacer"></span><span class="badge">${i + 2}</span></div>`,
+          html`<div class="mini-hstack">${ki(Folder)} ${t}<span class="mini-spacer"></span><span class="mini-badge">${i + 2}</span></div>`,
       )}
     </div>`,
-    'Rows with a line between; inside a .card.flush, the card is the list.',
+    'Rows with a line between; inside a .mini-card.flush, the card is the list.',
   )}`,
   )
 
@@ -291,62 +291,62 @@ const buttons = () =>
     'Text buttons, icon buttons, groups and segmented buttons.',
     html`${demo(
       'Buttons',
-      '.btn · .primary · .ghost · .danger · .danger.armed · .sm · [aria-pressed] · [aria-disabled] · :disabled',
-      html`<div class="vstack">
-      <div class="hstack">
-        <button class="btn">Default</button>
-        <button class="btn primary">Primary</button>
-        <button class="btn ghost">Ghost</button>
-        <button class="btn danger">Danger</button>
-        <button class="btn danger armed">Danger, armed</button>
+      '.mini-btn · .primary · .ghost · .danger · .danger.armed · .sm · [aria-pressed] · [aria-disabled] · :disabled',
+      html`<div class="mini-vstack">
+      <div class="mini-hstack">
+        <button class="mini-btn">Default</button>
+        <button class="mini-btn primary">Primary</button>
+        <button class="mini-btn ghost">Ghost</button>
+        <button class="mini-btn danger">Danger</button>
+        <button class="mini-btn danger armed">Danger, armed</button>
       </div>
-      <div class="hstack">
-        <button class="btn sm">Small</button>
-        <button class="btn sm primary">${ki(Check)} Small primary</button>
-        <button class="btn" aria-pressed=${String(pressed.value)} @click=${() => (pressed.value = !pressed.value)}>
+      <div class="mini-hstack">
+        <button class="mini-btn sm">Small</button>
+        <button class="mini-btn sm primary">${ki(Check)} Small primary</button>
+        <button class="mini-btn" aria-pressed=${String(pressed.value)} @click=${() => (pressed.value = !pressed.value)}>
           ${ki(Star)} Toggle (${pressed.value ? 'on' : 'off'})
         </button>
-        <button class="btn" aria-disabled="true">aria-disabled</button>
-        <button class="btn" disabled>Disabled</button>
+        <button class="mini-btn" aria-disabled="true">aria-disabled</button>
+        <button class="mini-btn" disabled>Disabled</button>
       </div>
     </div>`,
       'A danger button is "armed" for a second click that confirms.',
     )}
   ${demo(
     'Icon buttons and links',
-    '.tool · .tool[aria-pressed] · .linkbtn',
-    html`<div class="hstack">
-      <button class="tool" aria-label="Search">${ki(Search)}</button>
-      <button class="tool" aria-label="Settings">${ki(Settings)}</button>
-      <button class="tool" aria-pressed="true" aria-label="Notifications">${ki(Bell)}</button>
-      <button class="linkbtn">A button that looks like a link</button>
+    '.mini-tool · .mini-tool[aria-pressed] · .mini-linkbtn',
+    html`<div class="mini-hstack">
+      <button class="mini-tool" aria-label="Search">${ki(Search)}</button>
+      <button class="mini-tool" aria-label="Settings">${ki(Settings)}</button>
+      <button class="mini-tool" aria-pressed="true" aria-label="Notifications">${ki(Bell)}</button>
+      <button class="mini-linkbtn">A button that looks like a link</button>
     </div>`,
   )}
   ${demo(
     'Tap areas',
-    '.hit · .check3',
-    html`<div class="hstack gap-4 ks-hits">
-      <button class="hit ks-mini" aria-label="Remove">${ki(X)}</button>
+    '.mini-hit · .mini-check3',
+    html`<div class="mini-hstack mini-gap-4 ks-hits">
+      <button class="mini-hit ks-mini" aria-label="Remove">${ki(X)}</button>
       ${check3('todo', { label: 'A task' })}
-      <span class="text-sm text-muted">← the dashed lines: where each one takes a tap</span>
+      <span class="mini-text-sm mini-text-muted">← the dashed lines: where each one takes a tap</span>
     </div>`,
     "A small control taps as --mini-hit across (24px, 44px on a touch screen) but is drawn as it is. Nearby controls' areas overlap, the later one on top: keep them --mini-hit apart where you can.",
   )}
   ${demo(
     'Joined buttons',
-    '.btn-group · .seg > button[aria-pressed]',
-    html`<div class="hstack gap-4">
-      <div class="btn-group">
-        <button class="btn primary">${ki(Download)} Export</button>
-        <button class="btn primary" aria-label="More export options">${ki(ChevronDown)}</button>
+    '.mini-btn-group · .mini-seg > button[aria-pressed]',
+    html`<div class="mini-hstack mini-gap-4">
+      <div class="mini-btn-group">
+        <button class="mini-btn primary">${ki(Download)} Export</button>
+        <button class="mini-btn primary" aria-label="More export options">${ki(ChevronDown)}</button>
       </div>
-      <div class="seg" role="group" aria-label="Range">
+      <div class="mini-seg" role="group" aria-label="Range">
         ${['Day', 'Week', 'Month'].map(
           (v) => html`<button aria-pressed=${String(seg.value === v)} @click=${() => (seg.value = v)}>${v}</button>`,
         )}
       </div>
     </div>`,
-    'A split button (.btn-group), and one-of-several (.seg).',
+    'A split button (.mini-btn-group), and one-of-several (.mini-seg).',
   )}`,
   )
 
@@ -359,42 +359,42 @@ const fields = () =>
     'Inputs, selects, checkboxes, switches and joined controls.',
     html`${demo(
       'Fields and labels',
-      'label.label > .field (input, select, textarea) · .field.sm',
-      html`<div class="cols-2">
-      <label class="label">Name<input class="field" placeholder="Ada Lovelace" /></label>
-      <label class="label">Kind<select class="field"><option>Project</option><option>Area</option><option>Resource</option></select></label>
-      <label class="label">Notes<textarea class="field" rows="3" placeholder="A few lines…"></textarea></label>
-      <div class="vstack">
-        <label class="label">Small<input class="field sm" placeholder=".field.sm" /></label>
-        <label class="label">Disabled<input class="field" disabled value="Can't change this" /></label>
+      'label.mini-label > .mini-field (input, select, textarea) · .mini-field.sm',
+      html`<div class="mini-cols-2">
+      <label class="mini-label">Name<input class="mini-field" placeholder="Ada Lovelace" /></label>
+      <label class="mini-label">Kind<select class="mini-field"><option>Project</option><option>Area</option><option>Resource</option></select></label>
+      <label class="mini-label">Notes<textarea class="mini-field" rows="3" placeholder="A few lines…"></textarea></label>
+      <div class="mini-vstack">
+        <label class="mini-label">Small<input class="mini-field sm" placeholder=".mini-field.sm" /></label>
+        <label class="mini-label">Disabled<input class="mini-field" disabled value="Can't change this" /></label>
       </div>
     </div>`,
     )}
   ${demo(
     'Choices',
-    'fieldset.group > legend.label · checkbox · radio · input.switch',
-    html`<div class="cols-3">
-      <fieldset class="group">
-        <legend class="label">Show</legend>
+    'fieldset.mini-group > legend.mini-label · checkbox · radio · input.mini-switch',
+    html`<div class="mini-cols-3">
+      <fieldset class="mini-group">
+        <legend class="mini-label">Show</legend>
         <label><input type="checkbox" checked /> Done tasks</label>
         <label><input type="checkbox" /> Archived lists</label>
       </fieldset>
-      <fieldset class="group">
-        <legend class="label">Sort by</legend>
+      <fieldset class="mini-group">
+        <legend class="mini-label">Sort by</legend>
         <label><input type="radio" name="ks-sort" checked /> Date</label>
         <label><input type="radio" name="ks-sort" /> Name</label>
       </fieldset>
-      <fieldset class="group">
-        <legend class="label">Switches</legend>
-        <label><input type="checkbox" class="switch" .checked=${sw1.value} @change=${(e: Event) => (sw1.value = (e.target as HTMLInputElement).checked)} /> Sync (${sw1.value ? 'on' : 'off'})</label>
-        <label><input type="checkbox" class="switch" .checked=${sw2.value} @change=${(e: Event) => (sw2.value = (e.target as HTMLInputElement).checked)} /> Reminders (${sw2.value ? 'on' : 'off'})</label>
+      <fieldset class="mini-group">
+        <legend class="mini-label">Switches</legend>
+        <label><input type="checkbox" class="mini-switch" .checked=${sw1.value} @change=${(e: Event) => (sw1.value = (e.target as HTMLInputElement).checked)} /> Sync (${sw1.value ? 'on' : 'off'})</label>
+        <label><input type="checkbox" class="mini-switch" .checked=${sw2.value} @change=${(e: Event) => (sw2.value = (e.target as HTMLInputElement).checked)} /> Reminders (${sw2.value ? 'on' : 'off'})</label>
       </fieldset>
     </div>`,
   )}
   ${demo(
     'Three-state checkbox',
-    '.check3[aria-checked=false | mixed | true] · .check3.pie · check3() in mini-css/check',
-    html`<div class="hstack gap-3">
+    '.mini-check3[aria-checked=false | mixed | true] · .mini-check3.pie · check3() in mini-ui/check',
+    html`<div class="mini-hstack mini-gap-3">
       ${checks.value.map((s, i) =>
         check3(s, {
           onClick: (e) => {
@@ -410,16 +410,16 @@ const fields = () =>
   )}
   ${demo(
     'Joined controls',
-    '.input-group > .input-group-text + .field + .btn · clearDateField()',
-    html`<div class="cols-2">
-      <div class="input-group">
-        <span class="input-group-text">${ki(Search)}</span>
-        <input class="field" placeholder="Search" />
-        <button class="btn">Go</button>
+    '.mini-input-group > .mini-input-group-text + .mini-field + .mini-btn · clearDateField()',
+    html`<div class="mini-cols-2">
+      <div class="mini-input-group">
+        <span class="mini-input-group-text">${ki(Search)}</span>
+        <input class="mini-field" placeholder="Search" />
+        <button class="mini-btn">Go</button>
       </div>
-      <div class="input-group">
-        <input class="field" type="date" .value=${dateField.value} @input=${(e: Event) => (dateField.value = (e.target as HTMLInputElement).value)} />
-        <button class="btn clear-field" aria-label="Clear the date" @click=${clearDateField}>${ki(X)}</button>
+      <div class="mini-input-group">
+        <input class="mini-field" type="date" .value=${dateField.value} @input=${(e: Event) => (dateField.value = (e.target as HTMLInputElement).value)} />
+        <button class="mini-btn clear-field" aria-label="Clear the date" @click=${clearDateField}>${ki(X)}</button>
       </div>
     </div>`,
     html`The date: <span class="ks-out">${dateField.value || '(none)'}</span>`,
@@ -435,27 +435,27 @@ const figures = () =>
     'Numbers side by side, parts of a whole, and small labels.',
     html`${demo(
       'Stats',
-      '.stats > .stat (.ok .bad) > .stat-label + .stat-value',
-      html`<div class="stats">
-      <div class="stat"><div class="stat-label">Open</div><div class="stat-value">24</div></div>
-      <div class="stat ok"><div class="stat-label">Done this week</div><div class="stat-value">17</div></div>
-      <div class="stat bad"><div class="stat-label">Overdue</div><div class="stat-value">3</div></div>
+      '.mini-stats > .mini-stat (.ok .bad) > .mini-stat-label + .mini-stat-value',
+      html`<div class="mini-stats">
+      <div class="mini-stat"><div class="mini-stat-label">Open</div><div class="mini-stat-value">24</div></div>
+      <div class="mini-stat ok"><div class="mini-stat-label">Done this week</div><div class="mini-stat-value">17</div></div>
+      <div class="mini-stat bad"><div class="mini-stat-label">Overdue</div><div class="mini-stat-value">3</div></div>
     </div>`,
     )}
   ${demo(
     'Meter',
-    '.meter > span (width: a share; .soft .bad)',
-    html`<div class="vstack">
-      <div class="meter"><span style="width: 45%"></span><span class="soft" style="width: 25%"></span><span class="bad" style="width: 10%"></span></div>
-      <p class="hint mb-0">45% done, 25% doing, 10% overdue.</p>
+    '.mini-meter > span (width: a share; .soft .bad)',
+    html`<div class="mini-vstack">
+      <div class="mini-meter"><span style="width: 45%"></span><span class="soft" style="width: 25%"></span><span class="bad" style="width: 10%"></span></div>
+      <p class="mini-hint mini-mb-0">45% done, 25% doing, 10% overdue.</p>
     </div>`,
   )}
   ${demo(
     'Badges',
-    '.badge · .accent · .ok · .warn · .bad · with an .icon',
-    html`<div class="hstack">
-      <span class="badge">12</span><span class="badge accent">New</span><span class="badge ok">${ki(Check)} Synced</span>
-      <span class="badge warn">Due soon</span><span class="badge bad">Overdue</span>
+    '.mini-badge · .accent · .ok · .warn · .bad · with an .mini-icon',
+    html`<div class="mini-hstack">
+      <span class="mini-badge">12</span><span class="mini-badge accent">New</span><span class="mini-badge ok">${ki(Check)} Synced</span>
+      <span class="mini-badge warn">Due soon</span><span class="mini-badge bad">Overdue</span>
     </div>`,
   )}`,
   )
@@ -467,13 +467,13 @@ const kitMenus = () =>
   section(
     'kit-menus',
     'Menus and swatches (CSS)',
-    html`The kit's CSS-only versions, on the browser's popover. The components below (<code>&lt;ui-menu&gt;</code>,
-    <code>&lt;ui-swatches&gt;</code>) are what Timeboard and Free Mind use.`,
+    html`The kit's CSS-only versions, on the browser's popover. The components below (<code>&lt;mini-menu&gt;</code>,
+    <code>&lt;mini-swatches&gt;</code>) add the behaviour.`,
     html`${demo(
       'Popover menu',
-      '.menu[popover] > .item · hr · placeMenu() in mini-css/kit',
-      html`<button class="btn" id="ks-kit-menu-btn" popovertarget="ks-kit-menu">${ki(Ellipsis)} Open the menu</button>
-      <div class="menu" popover id="ks-kit-menu" @beforetoggle=${placeKitMenu} @toggle=${placeKitMenu}>
+      '.mini-menu[popover] > .item · hr · placeMenu() in mini-ui/kit',
+      html`<button class="mini-btn" id="ks-kit-menu-btn" popovertarget="ks-kit-menu">${ki(Ellipsis)} Open the menu</button>
+      <div class="mini-menu" popover id="ks-kit-menu" @beforetoggle=${placeKitMenu} @toggle=${placeKitMenu}>
         <button class="item">${ki(Pencil)} Rename</button>
         <button class="item">${ki(Copy)} Duplicate</button>
         <button class="item" disabled>${ki(ArrowUp)} Move up</button>
@@ -484,8 +484,8 @@ const kitMenus = () =>
     )}
   ${demo(
     'Swatches',
-    '.swatches > button[aria-pressed] · .none · label.custom > input[type=color] · paletteSwatches() in mini-css/palette',
-    html`<div class="swatches">
+    '.mini-swatches > button[aria-pressed] · .none · label.custom > input[type=color] · paletteSwatches() in mini-ui/palette',
+    html`<div class="mini-swatches">
       ${KIT_SWATCHES.map(
         (c) =>
           html`<button aria-label=${c.label} aria-pressed=${String(kitSwatch.value === c.key)} style=${`background: ${c.color}`} @click=${() => (kitSwatch.value = c.key)}></button>`,
@@ -506,18 +506,18 @@ const messages = () =>
     'Nothing here yet, a hint, an error.',
     demo(
       'Messages',
-      '.empty · .hint · .err',
-      html`<div class="vstack">
-      <div class="empty">No projects yet. Add one to get started.</div>
-      <p class="hint mb-0">Hints are muted, smaller text under a control.</p>
-      <p class="err mb-0">Couldn't save: the file is read-only.</p>
+      '.mini-empty · .mini-hint · .mini-err',
+      html`<div class="mini-vstack">
+      <div class="mini-empty">No projects yet. Add one to get started.</div>
+      <p class="mini-hint mini-mb-0">Hints are muted, smaller text under a control.</p>
+      <p class="mini-err mini-mb-0">Couldn't save: the file is read-only.</p>
     </div>`,
     ),
   )
 
 const MARKDOWN = `# A heading
 ## A smaller one
-Text with **bold**, *italic*, ~~struck~~, \`code\` and [a link](https://apps.softwarable.com).
+Text with **bold**, *italic*, ~~struck~~, \`code\` and [a link](https://example.com).
 - A list
 - [ ] A task to do
 - [x] A task done
@@ -544,13 +544,13 @@ const prose = () =>
   section(
     'prose',
     'Prose',
-    html`Formatted text as a Markdown renderer writes it. This is <code>@apps/core</code>'s <code>renderMarkdown()</code>
-    (Free Mind's notes), then what the kit styles that our Markdown doesn't write: a table, pictures (.md-image, one
+    html`Formatted text as a Markdown renderer writes it. This is <code>renderMarkdown()</code> (the notes'
+    markdown, in src/lib), then what the kit styles that our Markdown doesn't write: a table, pictures (.md-image, one
     held back as a card) and MathML.`,
     demo(
       'Prose',
-      '.prose · .md-image (.held) · math',
-      html`<div class="prose">${unsafeHTML(renderMarkdown(MARKDOWN) + PROSE_TABLE + PROSE_EXTRAS)}</div>`,
+      '.mini-prose · .md-image (.held) · math',
+      html`<div class="mini-prose">${unsafeHTML(renderMarkdown(MARKDOWN) + PROSE_TABLE + PROSE_EXTRAS)}</div>`,
     ),
   )
 
@@ -561,36 +561,36 @@ const text = () =>
     'Text sizes and weights, display and flex helpers, and spacing.',
     html`${demo(
       'Text',
-      '.lead · .text-xs · .text-sm · .text-lg · .text-muted · .fw-normal · .fw-semibold · .text-center · .text-end · .truncate · .nowrap',
-      html`<div class="vstack gap-2">
-      <p class="lead mb-0">.lead: an opening line, a little larger.</p>
-      <div class="hstack"><span class="text-xs">.text-xs</span><span class="text-sm">.text-sm</span><span>body</span><span class="text-lg">.text-lg</span></div>
-      <div class="hstack"><span class="text-muted">.text-muted</span><span class="fw-normal">.fw-normal</span><span class="fw-semibold">.fw-semibold</span></div>
-      <div class="text-center">.text-center</div>
-      <div class="text-end">.text-end</div>
-      <div class="truncate" style="max-width: 320px">.truncate: a long line that doesn't fit is cut short with an ellipsis at the end</div>
+      '.mini-lead · .mini-text-xs · .mini-text-sm · .mini-text-lg · .mini-text-muted · .mini-fw-normal · .mini-fw-semibold · .mini-text-center · .mini-text-end · .mini-truncate · .mini-nowrap',
+      html`<div class="mini-vstack mini-gap-2">
+      <p class="mini-lead mini-mb-0">.mini-lead: an opening line, a little larger.</p>
+      <div class="mini-hstack"><span class="mini-text-xs">.mini-text-xs</span><span class="mini-text-sm">.mini-text-sm</span><span>body</span><span class="mini-text-lg">.mini-text-lg</span></div>
+      <div class="mini-hstack"><span class="mini-text-muted">.mini-text-muted</span><span class="mini-fw-normal">.mini-fw-normal</span><span class="mini-fw-semibold">.mini-fw-semibold</span></div>
+      <div class="mini-text-center">.mini-text-center</div>
+      <div class="mini-text-end">.mini-text-end</div>
+      <div class="mini-truncate" style="max-width: 320px">.mini-truncate: a long line that doesn't fit is cut short with an ellipsis at the end</div>
     </div>`,
     )}
   ${demo(
     'Display and flex',
-    '.d-none · .d-block · .d-flex · .d-grid · .flex-1 · .flex-wrap · .align-items-center · .justify-content-between · .justify-content-end · .w-100 · .min-w-0',
-    html`<div class="vstack">
-      <div class="d-flex justify-content-between align-items-center">${box('.d-flex')} ${box('.justify-content-between')}</div>
-      <div class="d-flex gap-2">${box('fixed')}<div class="flex-1">${box('.flex-1 takes the rest')}</div></div>
-      <div class="d-flex justify-content-end">${box('.justify-content-end')}</div>
+    '.mini-d-none · .mini-d-block · .mini-d-flex · .mini-d-grid · .mini-flex-1 · .mini-flex-wrap · .mini-align-items-center · .mini-justify-content-between · .mini-justify-content-end · .mini-w-100 · .mini-min-w-0',
+    html`<div class="mini-vstack">
+      <div class="mini-d-flex mini-justify-content-between mini-align-items-center">${box('.mini-d-flex')} ${box('.mini-justify-content-between')}</div>
+      <div class="mini-d-flex mini-gap-2">${box('fixed')}<div class="mini-flex-1">${box('.mini-flex-1 takes the rest')}</div></div>
+      <div class="mini-d-flex mini-justify-content-end">${box('.mini-justify-content-end')}</div>
     </div>`,
   )}
   ${demo(
     'Spacing utilities',
     'm-0 · mt- mb- my- 0–5 · ms- me- 0–3, auto · mx-auto · p- px- py- 0–4 · gap-0 … 5',
-    html`<div class="vstack">
-      <div class="d-flex align-items-start flex-wrap">${[0, 1, 2, 3, 4, 5].map((n) => html`<div class=${`mt-${n} me-2`}>${box(`mt-${n}`)}</div>`)}</div>
-      <div class="d-flex">${['ms-0', 'ms-1', 'ms-2', 'ms-3'].map((c) => html`<div class=${c}>${box(c)}</div>`)}<div class="ms-auto">${box('ms-auto')}</div></div>
-      <div class="d-flex"><div class="mx-auto">${box('mx-auto')}</div></div>
-      <div class="d-flex flex-wrap gap-2">${[1, 2, 3, 4].map((n) => html`<div class=${`p-${n} ks-box`}>p-${n}</div>`)}</div>
-      <div class="d-flex flex-wrap gap-2">${[1, 2, 3, 4].map((n) => html`<div class=${`px-${n} ks-box`}>px-${n}</div>`)}</div>
-      <div class="d-flex flex-wrap gap-2">${[1, 2, 3, 4].map((n) => html`<div class=${`py-${n} ks-box`}>py-${n}</div>`)}</div>
-      ${[0, 1, 2, 3, 4, 5].map((n) => html`<div class=${`d-flex gap-${n}`}>${box(`gap-${n}`)} ${box('between')} ${box('these')}</div>`)}
+    html`<div class="mini-vstack">
+      <div class="mini-d-flex align-items-start mini-flex-wrap">${[0, 1, 2, 3, 4, 5].map((n) => html`<div class=${`mini-mt-${n} mini-me-2`}>${box(`mini-mt-${n}`)}</div>`)}</div>
+      <div class="mini-d-flex">${['ms-0', 'ms-1', 'ms-2', 'ms-3'].map((c) => html`<div class=${`mini-${c}`}>${box(`mini-${c}`)}</div>`)}<div class="mini-ms-auto">${box('mini-ms-auto')}</div></div>
+      <div class="mini-d-flex"><div class="mini-mx-auto">${box('mini-mx-auto')}</div></div>
+      <div class="mini-d-flex mini-flex-wrap mini-gap-2">${[1, 2, 3, 4].map((n) => html`<div class=${`mini-p-${n} ks-box`}>mini-p-${n}</div>`)}</div>
+      <div class="mini-d-flex mini-flex-wrap mini-gap-2">${[1, 2, 3, 4].map((n) => html`<div class=${`mini-px-${n} ks-box`}>mini-px-${n}</div>`)}</div>
+      <div class="mini-d-flex mini-flex-wrap mini-gap-2">${[1, 2, 3, 4].map((n) => html`<div class=${`mini-py-${n} ks-box`}>mini-py-${n}</div>`)}</div>
+      ${[0, 1, 2, 3, 4, 5].map((n) => html`<div class=${`mini-d-flex mini-gap-${n}`}>${box(`mini-gap-${n}`)} ${box('between')} ${box('these')}</div>`)}
     </div>`,
     '1 = 4px, 2 = 8px, 3 = 16px, 4 = 24px, 5 = 48px. s and e are start and end (left and right in English). mb- and my- take the same steps as mt-; there is no pt-, pb-, ps- or pe-.',
   )}`,
@@ -618,13 +618,13 @@ const palette = () =>
   section(
     'palette',
     'Palette',
-    html`<code>mini-css/palette.ts</code> and the tokens it writes into <code>tokens.css</code>: 12 hues in 5 tones
+    html`<code>src/palette.ts</code> and the tokens it writes into <code>tokens.css</code>: 12 hues in 5 tones
       (1 subtle … 5 strong), each with a light and a dark colour, worked out in OKLCH so a tone is as light in every
       hue. Saved as a key: <code>blue-3</code>.`,
     html`${demo(
       'Hues and tones',
       '--mini-{hue}-{1…5} · --mini-on-tone-{1…5}',
-      html`<div class="cols-2">
+      html`<div class="mini-cols-2">
         ${PREVIEW_THEMES.map((theme) =>
           inTheme(
             theme,
@@ -652,8 +652,8 @@ const palette = () =>
     ${demo(
       'A custom colour',
       "colorCss('#rrggbb') · snapTone() · textOn()",
-      html`<div class="hstack gap-3">
-        <label class="label mb-0">Pick any colour<input type="color" class="field" style="width: 72px; padding: 2px" .value=${tryColor.value} @input=${(e: Event) => (tryColor.value = (e.target as HTMLInputElement).value)} /></label>
+      html`<div class="mini-hstack mini-gap-3">
+        <label class="mini-label mini-mb-0">Pick any colour<input type="color" class="mini-field" style="width: 72px; padding: 2px" .value=${tryColor.value} @input=${(e: Event) => (tryColor.value = (e.target as HTMLInputElement).value)} /></label>
         <div class="ks-swatch-picked" style=${`background: ${tryColor.value}`} title="As picked">As picked</div>
         ${PREVIEW_THEMES.map((theme) =>
           inTheme(
@@ -674,12 +674,12 @@ const icons = () =>
   section(
     'icons',
     'Icons',
-    html`Lucide line icons. An app's own controls import them by name from <code>lucide</code>; the item icons (the ones
-    people pick, saved in their data) are <code>@apps/ui</code>'s catalogue.`,
+    html`Lucide line icons. Any Lucide icon can be passed in (import it from <code>lucide</code>); the item icons (the
+    ones people pick, saved in their data) are mini-ui's own catalogue.`,
     html`${demo(
       'Sizes',
-      '.icon (16px) · .icon-lg (20px) · icon(ref, size) from @apps/ui',
-      html`<div class="hstack gap-3">
+      '.mini-icon (16px) · .mini-icon-lg (20px) · icon(ref, size) from mini-ui',
+      html`<div class="mini-hstack mini-gap-3">
       ${[Star, Bell, Folder, Settings].map((i) => ki(i))} ${[Star, Bell, Folder, Settings].map((i) => ki(i, 'icon icon-lg'))}
     </div>`,
     )}
@@ -688,7 +688,7 @@ const icons = () =>
     'ICON_GROUPS · ITEM_ICONS · icon(name)',
     ICON_GROUPS.map(
       ([group, names]) => html`<div class="ks-group">
-        <h4>${group} <span class="text-muted fw-normal">${names.length}</span></h4>
+        <h4>${group} <span class="mini-text-muted mini-fw-normal">${names.length}</span></h4>
         <div class="ks-icons">
           ${names.map((n) => html`<figure>${unsafeHTML(iconSvg(n, 22))}<figcaption>${iconLabel(n)}</figcaption></figure>`)}
         </div>
@@ -698,26 +698,26 @@ const icons = () =>
   )}`,
   )
 
-// ---- @apps/ui components ----------------------------------------------------------------------------------------------
+// ---- components -----------------------------------------------------------------------------------------------------
 
-// The palette's tone 3 (mini-css/palette): the colours the swatch examples offer.
+// The palette's tone 3 (mini-ui/palette): the colours the swatch examples offer.
 const COLORS = paletteSwatches([3])
 const pickedEvent = <T>(e: Event) => (e as CustomEvent<T>).detail
 
 const uiToast = () =>
   section(
-    'ui-toast',
-    '<ui-toast>',
-    html`A short message at the bottom. <code>toast(text, options?)</code>; put <code>&lt;ui-toast&gt;</code> in the
+    'mini-toast',
+    '<mini-toast>',
+    html`A short message at the bottom. <code>toast(text, options?)</code>; put <code>&lt;mini-toast&gt;</code> in the
     page once.`,
     demo(
       'Toast',
       "toast('Saved') · { action, onAction } · { ms: 0 } · hideToast()",
-      html`<div class="hstack">
-      <button class="btn" @click=${() => toast('Exported 12 items')}>Show a toast</button>
-      <button class="btn" @click=${() => toast('Deleted “Garden”', { action: 'Undo', onAction: () => toast('Restored') })}>With Undo</button>
-      <button class="btn" @click=${() => toast('Stays until hidden', { ms: 0 })}>Until hidden</button>
-      <button class="btn ghost" @click=${hideToast}>Hide it</button>
+      html`<div class="mini-hstack">
+      <button class="mini-btn" @click=${() => toast('Exported 12 items')}>Show a toast</button>
+      <button class="mini-btn" @click=${() => toast('Deleted “Garden”', { action: 'Undo', onAction: () => toast('Restored') })}>With Undo</button>
+      <button class="mini-btn" @click=${() => toast('Stays until hidden', { ms: 0 })}>Until hidden</button>
+      <button class="mini-btn ghost" @click=${hideToast}>Hide it</button>
     </div>`,
       '2.6 s, or 5 s with an action; a newer one replaces it.',
     ),
@@ -725,15 +725,15 @@ const uiToast = () =>
 
 const uiDialog = () =>
   section(
-    'ui-dialog',
-    '<ui-dialog>',
+    'mini-dialog',
+    '<mini-dialog>',
     html`"Are you sure?" in the page: <code>await confirmDialog({ title, body, confirmLabel, danger })</code>.`,
     demo(
       'Confirm',
       'confirmDialog() · isDialogOpen() · closeDialog()',
-      html`<div class="hstack">
+      html`<div class="mini-hstack">
       <button
-        class="btn"
+        class="mini-btn"
         @click=${async () => {
           const ok = await confirmDialog({
             title: 'Leave without saving?',
@@ -746,7 +746,7 @@ const uiDialog = () =>
         Ask
       </button>
       <button
-        class="btn danger"
+        class="mini-btn danger"
         @click=${async () => {
           const ok = await confirmDialog({
             title: 'Delete this list?',
@@ -767,61 +767,61 @@ const uiDialog = () =>
 
 const uiIconPicker = () =>
   section(
-    'ui-icon-picker',
-    '<ui-icon-picker>',
+    'mini-icon-picker',
+    '<mini-icon-picker>',
     'Pick an item icon: every group with a search box, or a compact grid, or a few chosen groups or icons.',
     html`${demo(
       'Full',
-      '<ui-icon-picker .value>',
-      html`<div class="ks-picker"><ui-icon-picker .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></ui-icon-picker></div>`,
+      '<mini-icon-picker .value>',
+      html`<div class="ks-picker"><mini-icon-picker .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></mini-icon-picker></div>`,
       html`Picked: <span class="ks-out">${iconOut.value || '(none)'}</span>. Type to search (name, group or a word); Enter takes the first found.`,
     )}
   ${demo(
     'Compact, chosen groups, chosen icons',
     'compact · groups · icons · nosearch · noremove',
-    html`<div class="cols-3">
-      <div class="ks-picker"><ui-icon-picker compact noremove .groups=${['Mark', 'Status']} .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></ui-icon-picker></div>
-      <div class="ks-picker"><ui-icon-picker nosearch .groups=${['Places']} .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></ui-icon-picker></div>
-      <div class="ks-picker"><ui-icon-picker compact noremove .icons=${['phone', 'plane', 'book-open', 'heart', 'star', 'flag']} .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></ui-icon-picker></div>
+    html`<div class="mini-cols-3">
+      <div class="ks-picker"><mini-icon-picker compact noremove .groups=${['Mark', 'Status']} .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></mini-icon-picker></div>
+      <div class="ks-picker"><mini-icon-picker nosearch .groups=${['Places']} .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></mini-icon-picker></div>
+      <div class="ks-picker"><mini-icon-picker compact noremove .icons=${['phone', 'plane', 'book-open', 'heart', 'star', 'flag']} .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></mini-icon-picker></div>
     </div>`,
-    'Colours: --ui-picked-bg and --ui-picked-color. Sizes: --ui-icon-cell, --ui-icon-glyph, --ui-icon-list-height.',
+    'Colours: --mini-picked-bg and --mini-picked-color. Sizes: --mini-icon-cell, --mini-icon-glyph, --mini-icon-list-height.',
   )}`,
   )
 
 const uiDatePicker = () =>
   section(
-    'ui-date-picker',
-    '<ui-date-picker>',
-    'A month of days to pick from. Days are text in local time (2026-11-21), as in @apps/core.',
+    'mini-date-picker',
+    '<mini-date-picker>',
+    'A month of days to pick from. Days are text in local time (2026-11-21).',
     html`${demo(
       'Three ways',
       'value · month-pick · clearable · shortcuts · range-start/-end · min',
-      html`<div class="hstack gap-3" style="align-items: flex-start">
+      html`<div class="mini-hstack mini-gap-3" style="align-items: flex-start">
       <div class="ks-cal">
-        <ui-date-picker .value=${dateOut.value} @pick=${(e: Event) => (dateOut.value = pickedEvent<{ value: string | null }>(e).value ?? '')}></ui-date-picker>
+        <mini-date-picker .value=${dateOut.value} @pick=${(e: Event) => (dateOut.value = pickedEvent<{ value: string | null }>(e).value ?? '')}></mini-date-picker>
       </div>
       <div class="ks-cal" style="width: 260px">
-        <ui-date-picker
-          style="--ui-date-cell: 1fr; --ui-date-cell-height: 30px; --ui-date-foot-basis: auto"
+        <mini-date-picker
+          style="--mini-date-cell: 1fr; --mini-date-cell-height: 30px; --mini-date-foot-basis: auto"
           .value=${dateOut.value}
           month-pick
           clearable
           .shortcuts=${[{ key: 'today', label: 'Today' }]}
           @pick=${(e: Event) => (dateOut.value = pickedEvent<{ value: string | null }>(e).value ?? '')}
           @shortcut=${() => (dateOut.value = new Date().toLocaleDateString('en-CA'))}
-        ></ui-date-picker>
+        ></mini-date-picker>
       </div>
       <div class="ks-cal">
-        <ui-date-picker
+        <mini-date-picker
           .value=${rangeEnd.value}
           .rangeStart=${'2026-11-18'}
           .rangeEnd=${rangeEnd.value}
           .min=${'2026-11-18'}
           @pick=${(e: Event) => (rangeEnd.value = pickedEvent<{ value: string }>(e).value)}
-        ></ui-date-picker>
+        ></mini-date-picker>
       </div>
     </div>`,
-      html`Left: a day. Middle: Free Mind's (a whole month, Today, Clear; 1fr fills the width). Right: Timeboard's end
+      html`Left: a day. Middle: a whole month, Today and Clear (1fr fills the width). Right: an end
       date (a range from the 18th, nothing before it). Picked: <span class="ks-out">${dateOut.value || '(none)'}</span>,
       end <span class="ks-out">${rangeEnd.value}</span>`,
     )}`,
@@ -829,16 +829,16 @@ const uiDatePicker = () =>
 
 const uiSwatches = () =>
   section(
-    'ui-swatches',
-    '<ui-swatches>',
+    'mini-swatches',
+    '<mini-swatches>',
     "A row of colours to pick from; the app brings its own colours (here, the palette's).",
     html`${demo(
       'Swatches',
       '.colors · value · custom · auto · none · none-on · mixed',
-      html`<div class="vstack">
-      <ui-swatches .colors=${COLORS} .value=${swatchOut.value} @pick=${(e: Event) => (swatchOut.value = pickedEvent<{ value: string | null }>(e).value ?? '')}></ui-swatches>
-      <ui-swatches
-        style="--ui-swatch-size: 30px; --ui-swatch-gap: 8px"
+      html`<div class="mini-vstack">
+      <mini-swatches .colors=${COLORS} .value=${swatchOut.value} @pick=${(e: Event) => (swatchOut.value = pickedEvent<{ value: string | null }>(e).value ?? '')}></mini-swatches>
+      <mini-swatches
+        style="--mini-swatch-size: 30px; --mini-swatch-gap: 8px"
         .colors=${COLORS}
         .value=${swatchOut.value}
         .custom=${customColor.value}
@@ -847,8 +847,8 @@ const uiSwatches = () =>
           customColor.value = pickedEvent<{ color: string }>(e).color
           swatchOut.value = customColor.value
         }}
-      ></ui-swatches>
-      <ui-swatches
+      ></mini-swatches>
+      <mini-swatches
         auto
         none="No background or border"
         .noneOn=${swatchNone.value}
@@ -856,24 +856,24 @@ const uiSwatches = () =>
         .value=${swatchOut.value === 'auto' ? '' : swatchOut.value}
         @pick=${(e: Event) => (swatchOut.value = pickedEvent<{ value: string | null }>(e).value ?? 'auto')}
         @none=${() => (swatchNone.value = !swatchNone.value)}
-      ></ui-swatches>
-      <ui-swatches mixed .colors=${COLORS}></ui-swatches>
+      ></mini-swatches>
+      <mini-swatches mixed .colors=${COLORS}></mini-swatches>
     </div>`,
-      html`Plain; with a custom colour (Timeboard's toolbar); with Automatic and "none" (Free Mind's); mixed (several
+      html`Plain; with a custom colour; with Automatic and "none"; mixed (several
       items, different colours). Picked: <span class="ks-out">${swatchOut.value}</span>${swatchNone.value ? ', none on' : ''}`,
     )}
     ${demo(
       'The whole palette',
       'columns="12" · paletteSwatches() · custom',
-      html`<ui-swatches
+      html`<mini-swatches
         columns="12"
-        style="--ui-swatch-size: 26px"
+        style="--mini-swatch-size: 26px"
         .colors=${paletteSwatches()}
         .value=${gridColor.value}
         .custom=${gridColor.value.startsWith('#') ? gridColor.value : '#3e63dd'}
         @pick=${(e: Event) => (gridColor.value = pickedEvent<{ value: string }>(e).value)}
         @custom=${(e: Event) => (gridColor.value = pickedEvent<{ color: string }>(e).color)}
-      ></ui-swatches>`,
+      ></mini-swatches>`,
       html`Hues across, tones down; ← → ↑ ↓ move. Picked:
         <span class="ks-chip" style=${`background: ${colorCss(gridColor.value)}; color: ${textOn(gridColor.value)}`}>${gridColor.value}</span>`,
     )}`,
@@ -881,15 +881,15 @@ const uiSwatches = () =>
 
 const uiMenu = () =>
   section(
-    'ui-menu',
-    '<ui-menu>',
+    'mini-menu',
+    '<mini-menu>',
     "A pop-up menu around the app's own items; the menu brings the frame and the keyboard.",
     demo(
       'Menu',
-      '<ui-menu .open anchor> · role="menuitem" · close event',
+      '<mini-menu .open anchor> · role="menuitem" · close event',
       html`<div class="ks-menu-wrap">
-        <button class="btn" aria-haspopup="menu" @click=${() => (menuOpen.value = !menuOpen.value)}>${ki(Ellipsis)} Options</button>
-        <ui-menu .open=${menuOpen.value} @close=${() => (menuOpen.value = false)}>
+        <button class="mini-btn" aria-haspopup="menu" @click=${() => (menuOpen.value = !menuOpen.value)}>${ki(Ellipsis)} Options</button>
+        <mini-menu .open=${menuOpen.value} @close=${() => (menuOpen.value = false)}>
           ${[
             [Pencil, 'Rename'],
             [Copy, 'Duplicate'],
@@ -900,26 +900,26 @@ const uiMenu = () =>
               html`<button role="menuitem" @click=${() => (menuOut.value = t as string)}>${ki(i as IconRef)} ${t}</button>`,
           )}
           <hr />
-          <div class="ks-menu-row">Compact <input type="checkbox" class="switch" aria-label="Compact" .checked=${menuDense.value} @change=${(e: Event) => (menuDense.value = (e.target as HTMLInputElement).checked)} /></div>
+          <div class="ks-menu-row">Compact <input type="checkbox" class="mini-switch" aria-label="Compact" .checked=${menuDense.value} @change=${(e: Event) => (menuDense.value = (e.target as HTMLInputElement).checked)} /></div>
           <hr />
           <button role="menuitem" class="danger" @click=${() => (menuOut.value = 'Delete')}>${ki(Trash2)} Delete</button>
-        </ui-menu>
+        </mini-menu>
       </div>
-      <span class="ks-out ms-3">${menuOut.value ? `picked: ${menuOut.value}` : ''}${menuDense.value ? ' · compact on' : ''}</span>`,
+      <span class="ks-out mini-ms-3">${menuOut.value ? `picked: ${menuOut.value}` : ''}${menuDense.value ? ' · compact on' : ''}</span>`,
       "↓ ↑ Home End move (from the button too), Esc closes and goes back to the button, Tab away or a press outside closes it. The switch doesn't close it; a menuitem does.",
     ),
   )
 
 const uiDrawer = () =>
   section(
-    'ui-drawer',
-    '<ui-drawer>',
+    'mini-drawer',
+    '<mini-drawer>',
     "A panel that slides in from the left, around the app's own content.",
     demo(
       'Drawer',
-      '<ui-drawer .open anchor dismissable keep> · close event',
-      html`<button class="btn" id="ks-drawer-btn" @click=${() => (drawerOpen.value = !drawerOpen.value)}>${drawerOpen.value ? 'Close' : 'Open'} the drawer</button>`,
-      "Dismissable (Free Mind's canvases): a press outside or Esc closes it. Without it, it stays (Timeboard's lists).",
+      '<mini-drawer .open anchor dismissable keep> · close event',
+      html`<button class="mini-btn" id="ks-drawer-btn" @click=${() => (drawerOpen.value = !drawerOpen.value)}>${drawerOpen.value ? 'Close' : 'Open'} the drawer</button>`,
+      'Dismissable: a press outside or Esc closes it. Without it, it stays (a list beside the main view).',
     ),
   )
 
@@ -927,7 +927,7 @@ const uiDrawer = () =>
 
 const NAV: [string, [string, string][]][] = [
   [
-    'mini-css',
+    'Kit (CSS)',
     [
       ['tokens', 'Tokens'],
       ['layout', 'Layout'],
@@ -943,35 +943,35 @@ const NAV: [string, [string, string][]][] = [
     ],
   ],
   [
-    '@apps/ui',
+    'Components',
     [
       ['icons', 'Icons'],
-      ['ui-toast', 'Toast'],
-      ['ui-dialog', 'Dialog'],
-      ['ui-icon-picker', 'Icon picker'],
-      ['ui-date-picker', 'Date picker'],
-      ['ui-swatches', 'Swatches'],
-      ['ui-menu', 'Menu'],
-      ['ui-drawer', 'Drawer'],
-      ['ui-node', 'Node'],
-      ['ui-title', 'Title'],
-      ['ui-note', 'Note'],
-      ['ui-editor', 'Editor'],
+      ['mini-toast', 'Toast'],
+      ['mini-dialog', 'Dialog'],
+      ['mini-icon-picker', 'Icon picker'],
+      ['mini-date-picker', 'Date picker'],
+      ['mini-swatches', 'Swatches'],
+      ['mini-menu', 'Menu'],
+      ['mini-drawer', 'Drawer'],
+      ['mini-node', 'Node'],
+      ['mini-title', 'Title'],
+      ['mini-note', 'Note'],
+      ['mini-editor', 'Editor'],
     ],
   ],
 ]
 
 const view = () => html`<header class="ks-top">
-    <h1>UI kitchen sink</h1>
-    <span class="ks-sub">mini-css kit · @apps/ui components</span>
+    <h1>mini-ui</h1>
+    <span class="ks-sub">tokens · kit · components</span>
     <div class="ks-controls">
-      <div class="seg" role="group" aria-label="Theme">
+      <div class="mini-seg" role="group" aria-label="Theme">
         ${(['system', 'light', 'dark'] as Theme[]).map(
           (t) =>
             html`<button aria-pressed=${String(theme.value === t)} @click=${() => (theme.value = t)}>${t[0].toUpperCase() + t.slice(1)}</button>`,
         )}
       </div>
-      <div class="seg" role="group" aria-label="Accent">
+      <div class="mini-seg" role="group" aria-label="Accent">
         ${(Object.keys(ACCENTS) as Accent[]).map(
           (a) =>
             html`<button aria-pressed=${String(accent.value === a)} @click=${() => (accent.value = a)}>${ACCENTS[a].label}</button>`,
@@ -989,28 +989,28 @@ const view = () => html`<header class="ks-top">
       ${uiMenu()} ${uiDrawer()} ${nodeSections(section, demo)} ${editorSection(section, demo)}
     </main>
   </div>
-  <ui-drawer
+  <mini-drawer
     class="ks-drawer"
     role="complementary"
     aria-label="Example drawer"
     anchor="#ks-drawer-btn"
     dismissable
-    keep="ui-toast, ui-dialog"
+    keep="mini-toast, mini-dialog"
     .open=${drawerOpen.value}
     @close=${() => (drawerOpen.value = false)}
   >
     <div class="ks-drawer-head">
       <h3>Canvases</h3>
-      <button class="btn sm primary">${ki(Plus)} New</button>
-      <button class="tool" aria-label="Close" @click=${() => (drawerOpen.value = false)}>${ki(X)}</button>
+      <button class="mini-btn sm primary">${ki(Plus)} New</button>
+      <button class="mini-tool" aria-label="Close" @click=${() => (drawerOpen.value = false)}>${ki(X)}</button>
     </div>
     <div class="ks-drawer-body">
-      <div class="list">${['Trip plans', 'Garden', 'Reading list', 'Ideas'].map((t) => html`<div class="hstack">${ki(Folder)} ${t}</div>`)}</div>
+      <div class="mini-list">${['Trip plans', 'Garden', 'Reading list', 'Ideas'].map((t) => html`<div class="mini-hstack">${ki(Folder)} ${t}</div>`)}</div>
     </div>
-    <div class="ks-drawer-foot"><button class="btn w-100">${ki(Download)} Download all</button></div>
-  </ui-drawer>
-  <ui-toast></ui-toast>
-  <ui-dialog></ui-dialog>`
+    <div class="ks-drawer-foot"><button class="mini-btn mini-w-100">${ki(Download)} Download all</button></div>
+  </mini-drawer>
+  <mini-toast></mini-toast>
+  <mini-dialog></mini-dialog>`
 
 const app = document.getElementById('app') as HTMLElement
 effect(() => render(view(), app))

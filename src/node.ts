@@ -1,12 +1,12 @@
-// <ui-node>: one node, the same element in every app: a map node, an outline or column row, a Timeboard event, a
-// calendar item. It draws what it is given and reports what the person did; the app keeps the data, the selection,
+// <mini-node>: one node, the same element in every app: a map node, an outline or column row, a board card,
+// a calendar item. It draws what it is given and reports what the person did; the app keeps the data, the selection,
 // the position and the size (set on the element), and decides what each event means.
 //
 // Content (properties)
-//   title, note           the title (a <ui-title>) and the note (a <ui-note>)
+//   title, note           the title (a <mini-title>) and the note (a <mini-note>)
 //   note-format           markdown (default) or plain
-//   icon                  an icon (a name from @apps/ui's icons, or a lucide icon)
-//   color                 a palette key ("blue-4") or "#rrggbb": the node's colour (--ui-node-color)
+//   icon                  an icon (an item icon's name from icons.ts, or a Lucide icon)
+//   color                 a palette key ("blue-4") or "#rrggbb": the node's colour (--mini-node-color)
 //   marker                none (default), bullet, number (.number), check (.status: todo, doing, done; check-label:
 //                         what it says instead of "To do (click for doing)", to a screen reader and as its tooltip), or icon
 //                         (marker-icon: what kind of item it is, before the item's own icon; a click sends marker)
@@ -17,12 +17,12 @@
 // Look (attributes)
 //   layout                stack (default: a card), inline (a row, the colour as a bar on the left), center
 //   size                  regular (default), compact
-//   overline-border       the overline sits on the top border (Free Mind's tags); otherwise it's over the title, and
-//                         the marker and icon line up with the title (--ui-node-overline-h: the overline's height)
+//   overline-border       the overline sits on the top border (tags, say); otherwise it's over the title, and
+//                         the marker and icon line up with the title (--mini-node-overline-h: the overline's height)
 //   title-view            full (default: wraps), line (one line, cut: a row in a list), flow (wraps, and runs on
 //                         under the badges, which sit at the top right; as full while the title is edited)
 //   note-view             full (default), line (one line, cut), clamp (as formatted, cut after a few lines:
-//                         --ui-note-lines, default 3), none (hidden unless it's being edited)
+//                         --mini-note-lines, default 3), none (hidden unless it's being edited)
 //   tint                  a background in the node's colour; clear: no background or border
 //   flush                 no card at all (no border, background or padding): a row in a list the app draws
 //   selected              drawn selected (selecting is the app's)
@@ -35,7 +35,7 @@
 //                         that takes a double-click
 //   edit-text, .parser, select   passed to the title (see title.ts)
 //   note-omit             passed to the note as omit: commands left out of its toolbar ("check")
-//   note-editor, note-toolbar, note-enter   passed to the note: rich (default, formatted as you type, Free Mind's
+//   note-editor, note-toolbar, note-enter   passed to the note: rich (default, formatted as you type, its
 //                         toolbar floating above this node) or text; the toolbar top, bottom, docked or none
 //
 // Slots: start (before the marker), end (end of the title row), below (under the chips), overlay (over the node,
@@ -190,7 +190,7 @@ export class UiNode extends Component {
     checks +
     css`
       :host {
-        --c: var(--ui-node-color, var(--mini-accent));
+        --c: var(--mini-node-color, var(--mini-accent));
         position: relative;
         display: block;
         min-width: 0;
@@ -203,25 +203,25 @@ export class UiNode extends Component {
         position: relative;
         display: block;
         min-width: 0;
-        padding: var(--ui-node-pad, 10px 14px);
-        border: 1px solid var(--ui-node-border, var(--mini-border));
-        border-radius: var(--ui-node-radius, 12px);
-        background: var(--ui-node-bg, var(--mini-surface));
+        padding: var(--mini-node-pad, 10px 14px);
+        border: 1px solid var(--mini-node-border, var(--mini-border));
+        border-radius: var(--mini-node-radius, 12px);
+        background: var(--mini-node-bg, var(--mini-surface));
       }
       .card.colored {
-        border-color: var(--ui-node-border, color-mix(in srgb, var(--c) 40%, var(--mini-border)));
+        border-color: var(--mini-node-border, color-mix(in srgb, var(--c) 40%, var(--mini-border)));
       }
       :host([tint]) .card {
-        background: var(--ui-node-bg, color-mix(in srgb, var(--c) 13%, var(--mini-surface)));
+        background: var(--mini-node-bg, color-mix(in srgb, var(--c) 13%, var(--mini-surface)));
       }
       :host([size='compact']) .card {
-        padding: var(--ui-node-pad, 6px 10px);
-        border-radius: var(--ui-node-radius, 8px);
+        padding: var(--mini-node-pad, 6px 10px);
+        border-radius: var(--mini-node-radius, 8px);
       }
       :host([layout='inline']) .card {
-        border-radius: var(--ui-node-radius, 8px);
+        border-radius: var(--mini-node-radius, 8px);
         border-left: 4px solid var(--c);
-        padding: var(--ui-node-pad, 8px 12px);
+        padding: var(--mini-node-pad, 8px 12px);
       }
       /* the lead column (start slot, marker, icon) beside the title; everything under the title lines up with it */
       .main {
@@ -230,7 +230,7 @@ export class UiNode extends Component {
         min-width: 0;
       }
       .main.lead-on {
-        gap: var(--ui-node-lead-gap, 8px);
+        gap: var(--mini-node-lead-gap, 8px);
       }
       .main:not(.lead-on) .lead {
         display: none;
@@ -240,27 +240,27 @@ export class UiNode extends Component {
         display: flex;
         align-items: center;
         justify-content: center;
-        min-width: var(--ui-node-lead-width, 0);
+        min-width: var(--mini-node-lead-width, 0);
         gap: 8px;
-        height: var(--ui-node-title-lh, calc(var(--ui-node-title-size, 14.5px) * 1.3));
+        height: var(--mini-node-title-lh, calc(var(--mini-node-title-size, 14.5px) * 1.3));
       }
       /* with an overline over the title, the lead lines up with the title */
       .main.over .lead {
-        margin-top: calc(var(--ui-node-overline-h, 16px) + var(--ui-node-gap, 3px));
+        margin-top: calc(var(--mini-node-overline-h, 16px) + var(--mini-node-gap, 3px));
       }
       :host([size='compact']) .lead {
         gap: 6px;
-        height: var(--ui-node-title-lh, calc(var(--ui-node-title-size, 13px) * 1.3));
+        height: var(--mini-node-title-lh, calc(var(--mini-node-title-size, 13px) * 1.3));
       }
       .body {
         flex: 1 1 auto;
         display: flex;
         flex-direction: column;
-        gap: var(--ui-node-gap, 3px);
+        gap: var(--mini-node-gap, 3px);
         min-width: 0;
       }
       :host([size='compact']) .body {
-        gap: var(--ui-node-gap, 1px);
+        gap: var(--mini-node-gap, 1px);
       }
       :host([layout='center']) .main {
         justify-content: center;
@@ -280,11 +280,11 @@ export class UiNode extends Component {
       }
       /* a list row: the row shows it's being edited, so its fields have no ring (an app can set them back) */
       :host([flush]) {
-        --ui-edit-ring: transparent;
-        --ui-edit-bg: transparent;
+        --mini-edit-ring: transparent;
+        --mini-edit-bg: transparent;
       }
       :host([flush]) .card {
-        padding: var(--ui-node-pad, 0);
+        padding: var(--mini-node-pad, 0);
         border: 0;
         border-radius: 0;
         background: none;
@@ -293,13 +293,13 @@ export class UiNode extends Component {
         margin-inline: -8px;
         padding-inline: 8px;
         border-radius: 8px;
-        background: var(--ui-node-selected-bg, var(--mini-surface-muted));
+        background: var(--mini-node-selected-bg, var(--mini-surface-muted));
         box-shadow: none;
       }
       :host([selected]:not([flush])) .card {
         box-shadow:
           0 0 0 2px var(--mini-bg),
-          0 0 0 4px var(--ui-node-ring, var(--mini-accent));
+          0 0 0 4px var(--mini-node-ring, var(--mini-accent));
       }
       .row {
         display: flex;
@@ -313,17 +313,17 @@ export class UiNode extends Component {
       }
       .row.flow > .badges {
         float: right;
-        margin: var(--ui-node-badges-flow-margin, 1px 0 0 8px);
+        margin: var(--mini-node-badges-flow-margin, 1px 0 0 8px);
       }
       .title {
         flex: 1 1 auto;
         min-width: 0;
-        font-size: var(--ui-node-title-size, var(--mini-text-md));
-        font-weight: var(--ui-node-title-weight, 600);
-        line-height: var(--ui-node-title-lh, 1.3);
+        font-size: var(--mini-node-title-size, var(--mini-text-md));
+        font-weight: var(--mini-node-title-weight, 600);
+        line-height: var(--mini-node-title-lh, 1.3);
       }
       :host([size='compact']) .title {
-        font-size: var(--ui-node-title-size, var(--mini-text-sm));
+        font-size: var(--mini-node-title-size, var(--mini-text-sm));
       }
       :host([layout='center']) .title {
         flex: 0 1 auto;
@@ -335,12 +335,12 @@ export class UiNode extends Component {
       .icon {
         flex: none;
         display: inline-flex;
-        color: var(--ui-node-icon-color, var(--c));
+        color: var(--mini-node-icon-color, var(--c));
       }
       .note {
-        font-size: var(--ui-node-note-size, var(--mini-text-sm));
+        font-size: var(--mini-node-note-size, var(--mini-text-sm));
         line-height: 1.45;
-        color: var(--ui-node-note-color, var(--mini-text-muted));
+        color: var(--mini-node-note-color, var(--mini-text-muted));
       }
       .region {
         display: flex;
@@ -371,10 +371,10 @@ export class UiNode extends Component {
       }
       /* tags on the border: the first row starts below them */
       .card.ob {
-        padding-top: var(--ui-node-pad-top, 17px);
+        padding-top: var(--mini-node-pad-top, 17px);
       }
       :host([size='compact']) .card.ob {
-        padding-top: var(--ui-node-pad-top, 13px);
+        padding-top: var(--mini-node-pad-top, 13px);
       }
       .chip {
         display: inline-flex;
@@ -384,8 +384,8 @@ export class UiNode extends Component {
         padding: 1px 7px;
         border: 0;
         border-radius: 999px;
-        background: var(--ui-chip-bg, var(--mini-fill-strong));
-        color: var(--ui-chip-color, color-mix(in srgb, var(--mini-text) 80%, var(--mini-surface)));
+        background: var(--mini-chip-bg, var(--mini-fill-strong));
+        color: var(--mini-chip-color, color-mix(in srgb, var(--mini-text) 80%, var(--mini-surface)));
         font: var(--mini-weight-semibold) var(--mini-text-2xs)/16px var(--mini-font-ui);
         white-space: nowrap;
         overflow: hidden;
@@ -406,12 +406,12 @@ export class UiNode extends Component {
       .chip.link {
         padding: 0 8px;
         background: none;
-        border: 1.5px solid color-mix(in srgb, var(--ui-chip-link, var(--c)) 60%, transparent);
-        color: var(--ui-chip-link, var(--c));
+        border: 1.5px solid color-mix(in srgb, var(--mini-chip-link, var(--c)) 60%, transparent);
+        color: var(--mini-chip-link, var(--c));
         font-size: var(--mini-text-xs);
       }
       .chip.link:hover {
-        background: color-mix(in srgb, var(--ui-chip-link, var(--c)) 12%, transparent);
+        background: color-mix(in srgb, var(--mini-chip-link, var(--c)) 12%, transparent);
       }
       .chip.text {
         padding: 0;
@@ -488,13 +488,13 @@ export class UiNode extends Component {
         outline-offset: 2px;
         border-radius: 4px;
       }
-      .check3 {
-        --check-line: var(--c);
-        --check-done: var(--c);
-        --check-doing: var(--c);
+      .mini-check3 {
+        --mini-check-line: var(--c);
+        --mini-check-done: var(--c);
+        --mini-check-doing: var(--c);
       }
-      :host([size='compact']) .check3 {
-        --check-size: 15px;
+      :host([size='compact']) .mini-check3 {
+        --mini-check-size: 15px;
       }
       ::slotted([slot='overlay']) {
         position: absolute;
@@ -503,8 +503,8 @@ export class UiNode extends Component {
 
   override render() {
     const c = this.color ? colorCss(this.color) : ''
-    if (c) this.style.setProperty('--ui-node-color', c)
-    else this.style.removeProperty('--ui-node-color')
+    if (c) this.style.setProperty('--mini-node-color', c)
+    else this.style.removeProperty('--mini-node-color')
     const edit = this.editable && this.state === 'edit'
     const titleState = edit && this.editing !== 'note' ? 'edit' : 'preview'
     const noteState = edit && this.editing === 'note' ? 'edit' : 'preview'
@@ -530,7 +530,7 @@ export class UiNode extends Component {
           ${this.overlineBorder ? null : this.#region('overline')}
           <div class="row ${flow ? 'flow' : ''}">
             ${flow ? this.#region('badges') : null}
-            <ui-title
+            <mini-title
               class="title"
               part="title"
               .value=${this.title}
@@ -542,14 +542,14 @@ export class UiNode extends Component {
               .parser=${this.parser ?? null}
               .line=${this.titleView === 'line'}
               .clickEdit=${edit && this.clickSwitch}
-            ></ui-title>
+            ></mini-title>
             ${flow ? null : this.#region('badges')}
             <slot name="end"></slot>
           </div>
           ${this.#region('subline')}
           ${
             showNote
-              ? html`<ui-note
+              ? html`<mini-note
                   class="note"
                   part="note"
                   .value=${this.note}
@@ -563,7 +563,7 @@ export class UiNode extends Component {
                   .line=${this.noteView === 'line' && noteState !== 'edit'}
                   .clamp=${this.noteView === 'clamp' && noteState !== 'edit'}
                   .clickEdit=${edit && this.clickSwitch}
-                ></ui-note>`
+                ></mini-note>`
               : null
           }
           ${this.#region('chips')}
@@ -634,4 +634,4 @@ export class UiNode extends Component {
   }
 }
 
-define('ui-node', UiNode)
+define('mini-node', UiNode)

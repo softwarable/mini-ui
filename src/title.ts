@@ -1,5 +1,5 @@
-// <ui-title>: a line of wrapping text that shows as text (`preview`) or is typed into (`edit`), the same size and
-// wrapping in both, so nothing moves when editing starts. <ui-node> uses it for its title; an app can use it alone
+// <mini-title>: a line of wrapping text that shows as text (`preview`) or is typed into (`edit`), the same size and
+// wrapping in both, so nothing moves when editing starts. <mini-node> uses it for its title; an app can use it alone
 // for any name edited in place (a list's, a lane's).
 //
 //   value        the text (never a line break)
@@ -11,9 +11,9 @@
 //   state        preview | edit (the app sets it: double-click only asks, with `edit`)
 //   select       where the caret goes when editing starts: end (default), all, start, point (where the
 //                double-click was)
-//   click-edit   a single click in preview asks to edit, as a double-click does (<ui-node click-switch>: the
+//   click-edit   a single click in preview asks to edit, as a double-click does (<mini-node click-switch>: the
 //                node's note is being edited)
-//   .parser      a TitleParser (@apps/core titleParser): tints what it understood while typing, and `commit` carries
+//   .parser      a TitleParser (lib/when.ts; the app's own): tints what it understood while typing, and `commit` carries
 //                parsed: parser.read(value)
 //
 // Events (they bubble, and leave a shadow root; `part` is always "title"):
@@ -26,8 +26,8 @@
 // The keys it handles stop there. Enter with Ctrl, ⌘ or Alt, and every other key, reach the app.
 // While composing (IME) Enter is part of typing. Paste is plain text, on one line.
 //
-// Looks: the editing box's ring and background are --ui-edit-ring and --ui-edit-bg; the tints --ui-mark-tag and
-// --ui-mark-date. Parts: text (the preview), edit.
+// Looks: the editing box's ring and background are --mini-edit-ring and --mini-edit-bg; the tints --mini-mark-tag and
+// --mini-mark-date. Parts: text (the preview), edit.
 import type { TitleParser } from './lib/when'
 import { Component, css, define, html } from 'mini'
 import { base } from './styles'
@@ -158,8 +158,8 @@ export class Title extends Component {
         margin: -2px -5px;
         padding: 2px 5px;
         border-radius: 5px;
-        background: var(--ui-edit-bg, var(--mini-surface));
-        box-shadow: 0 0 0 1.5px var(--ui-edit-ring, var(--mini-accent));
+        background: var(--mini-edit-bg, var(--mini-surface));
+        box-shadow: 0 0 0 1.5px var(--mini-edit-ring, var(--mini-accent));
       }
       .mirror {
         position: absolute;
@@ -170,10 +170,10 @@ export class Title extends Component {
       .mirror mark {
         color: transparent;
         border-radius: 3px;
-        background: var(--ui-mark-tag, var(--mini-accent-soft));
+        background: var(--mini-mark-tag, var(--mini-accent-soft));
       }
       .mirror mark.date {
-        background: var(--ui-mark-date, color-mix(in srgb, var(--mini-warn, #d97706) 24%, transparent));
+        background: var(--mini-mark-date, color-mix(in srgb, var(--mini-warn, #d97706) 24%, transparent));
       }
       /* The field: a block (an empty inline one has no line for Safari to put a caret on), and selectable even where
          the app's row isn't (Safari won't focus or place a caret in text under user-select: none; Chrome does). */
@@ -378,4 +378,4 @@ export class Title extends Component {
   }
 }
 
-define('ui-title', Title)
+define('mini-title', Title)

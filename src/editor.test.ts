@@ -4,7 +4,7 @@ import './editor'
 
 const tick = () => new Promise((r) => setTimeout(r, 0))
 async function editor(props: Partial<Editor> = {}) {
-  const el = document.createElement('ui-editor') as Editor
+  const el = document.createElement('mini-editor') as Editor
   Object.assign(el, props)
   document.body.appendChild(el)
   await tick()
@@ -21,7 +21,7 @@ afterEach(() => {
   document.body.textContent = ''
 })
 
-describe('<ui-editor>', () => {
+describe('<mini-editor>', () => {
   it("loads HTML, cleaned, and sends what's typed as HTML", async () => {
     const e = await editor({ value: '<p>Hi <b>there</b><script>x()</script></p>' })
     expect(e.visual().innerHTML).toBe('<p>Hi <strong>there</strong></p>')
@@ -53,7 +53,7 @@ describe('<ui-editor>', () => {
     expect(e.visual().textContent).toBe('new')
   })
 
-  it("the notes tools are Free Mind's toolbar, in its order; full has more; markdown leaves out what it can't keep", async () => {
+  it("the notes tools come in their order; full has more; markdown leaves out what it can't keep", async () => {
     const e = await editor()
     expect(e.tools()).toEqual([
       'bold',

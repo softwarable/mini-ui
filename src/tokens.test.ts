@@ -71,13 +71,15 @@ describe('touch screens', () => {
 
   it('give fields 16px text, so iOS doesn’t zoom in on them', () => {
     expect(tokens).toContain('--mini-text-input: 16px;')
-    expect(touch(kit)).toMatch(/\.field,\s*\.field\.sm \{\s*font-size: var\(--mini-text-input\);/)
+    expect(touch(kit)).toMatch(/\.mini-field,\s*\.mini-field\.sm \{\s*font-size: var\(--mini-text-input\);/)
   })
 
   it('size the kit’s controls by the tokens, so they follow', () => {
-    expect(kit).toMatch(/\.tool \{[^}]*width: var\(--mini-tool-size\);\s*height: var\(--mini-tool-size\);/)
-    expect(kit).toMatch(/\.hit::before \{[^}]*inset: min\(0px, \(100% - var\(--mini-hit\)\) \/ 2\);/)
-    expect(read('check.css')).toMatch(/\.check3::before \{[^}]*inset: min\(0px, \(100% - var\(--mini-hit\)\) \/ 2\);/)
+    expect(kit).toMatch(/\.mini-tool \{[^}]*width: var\(--mini-tool-size\);\s*height: var\(--mini-tool-size\);/)
+    expect(kit).toMatch(/\.mini-hit::before \{[^}]*inset: min\(0px, \(100% - var\(--mini-hit\)\) \/ 2\);/)
+    expect(read('check.css')).toMatch(
+      /\.mini-check3::before \{[^}]*inset: min\(0px, \(100% - var\(--mini-hit\)\) \/ 2\);/,
+    )
   })
 })
 
@@ -88,7 +90,7 @@ describe('the kit', () => {
 
   it('takes the three-state checkbox from its own file, which a component can take alone', () => {
     expect(read('kit.css')).toContain('@import "./check.css";')
-    expect(read('kit.css')).not.toMatch(/^\.check3 \{/m)
-    expect(read('check.css')).toMatch(/^\.check3\.pie \{/m)
+    expect(read('kit.css')).not.toMatch(/^\.mini-check3 \{/m)
+    expect(read('check.css')).toMatch(/^\.mini-check3\.pie \{/m)
   })
 })

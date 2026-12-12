@@ -1,7 +1,7 @@
 // A checkbox with three states: to do (empty), doing (a dash), done (a check). A click moves it on:
 // to do → doing → done → to do; with Shift, ⌘ or Ctrl, straight to done (clickedTo). What a click means beyond the
 // state (a repeating task moving to its next date, a parent checking what's under it) is the app's own work.
-// Drawn by the kit (`.check3`, css/check.css, which kit.css imports): a button with role="checkbox", aria-checked
+// Drawn by the kit (`.mini-check3`, css/check.css, which kit.css imports): a button with role="checkbox", aria-checked
 // false | mixed | true. `pie`: a parent's share done (0 to 1), drawn as a pie instead of a mark.
 
 import { html } from 'mini'
@@ -47,10 +47,10 @@ export interface CheckOptions {
 /** The checkbox, in a state. */
 export function check3(state: CheckState, o: CheckOptions = {}) {
   const pie = o.pie === undefined ? null : Math.min(1, Math.max(0, o.pie))
-  const cls = ['check3', pie !== null && state !== 'done' ? 'pie' : '', o.cls ?? ''].filter(Boolean).join(' ')
+  const cls = ['mini-check3', pie !== null && state !== 'done' ? 'pie' : '', o.cls ?? ''].filter(Boolean).join(' ')
   return html`<button type="button" class=${cls} role="checkbox" aria-checked=${ariaChecked(state)}
     aria-label=${o.label ?? checkLabel(state)} title=${o.title ?? CHECK_NAME[state]} data-act=${o.act ?? null}
-    tabindex=${o.tabIndex ?? null} ?disabled=${!!o.disabled} style=${pie !== null && state !== 'done' ? `--pie: ${pie}` : null}
+    tabindex=${o.tabIndex ?? null} ?disabled=${!!o.disabled} style=${pie !== null && state !== 'done' ? `--mini-pie: ${pie}` : null}
     @click=${o.onClick}></button>`
 }
 

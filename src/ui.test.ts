@@ -34,7 +34,7 @@ describe('confirmDialog', () => {
   })
 
   it('draws the question, and the buttons answer it', async () => {
-    const el = shadow('ui-dialog')
+    const el = shadow('mini-dialog')
     const answer = confirmDialog({
       title: 'Replace?',
       body: 'This cannot be undone.',
@@ -56,7 +56,7 @@ describe('confirmDialog', () => {
   })
 
   it('Escape cancels, wherever focus is', async () => {
-    shadow('ui-dialog')
+    shadow('mini-dialog')
     const answer = confirmDialog({ title: 'Sure?' })
     await tick()
     document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
@@ -64,7 +64,7 @@ describe('confirmDialog', () => {
   })
 
   it('Tab keeps focus on its two buttons', async () => {
-    const el = shadow('ui-dialog')
+    const el = shadow('mini-dialog')
     confirmDialog({ title: 'Sure?', confirmLabel: 'Delete' })
     await tick()
     const root = el.shadowRoot as ShadowRoot
@@ -86,7 +86,7 @@ describe('confirmDialog', () => {
 describe('toast', () => {
   it('shows a message, then hides it', async () => {
     vi.useFakeTimers()
-    const el = shadow('ui-toast')
+    const el = shadow('mini-toast')
     toast('Saved', 1000)
     await vi.advanceTimersByTimeAsync(0)
     const box = el.shadowRoot?.querySelector('#toast')
@@ -101,7 +101,7 @@ describe('toast', () => {
 describe('toast options', () => {
   it('an action: a button that hides the toast and runs it; shown 5 s by default', async () => {
     vi.useFakeTimers()
-    const el = shadow('ui-toast')
+    const el = shadow('mini-toast')
     const undo = vi.fn()
     toast('Deleted 3 ideas', { action: 'Undo', onAction: undo })
     await vi.advanceTimersByTimeAsync(0)

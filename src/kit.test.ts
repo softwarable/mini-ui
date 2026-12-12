@@ -11,7 +11,7 @@ afterEach(() => {
 describe('joined native date/time fields', () => {
   it('clears only its own field and notifies both input-driven and change-driven editors, without submitting', () => {
     document.body.innerHTML =
-      '<form><span class="input-group"><input type="date" value="2026-11-05"><button>Clear</button></span><input type="date" value="2026-12-01"></form>'
+      '<form><span class="mini-input-group"><input type="date" value="2026-11-05"><button>Clear</button></span><input type="date" value="2026-12-01"></form>'
     const field = document.querySelector('input') as HTMLInputElement
     const button = document.querySelector('button') as HTMLButtonElement
     const events: string[] = []
@@ -32,7 +32,7 @@ describe('joined native date/time fields', () => {
 
   it('respects disabled and readonly fields and clears optional times', () => {
     document.body.innerHTML =
-      '<span class="input-group"><input type="time" value="09:30"><button type="button">Clear</button></span>'
+      '<span class="mini-input-group"><input type="time" value="09:30"><button type="button">Clear</button></span>'
     const field = document.querySelector('input') as HTMLInputElement
     const button = document.querySelector('button') as HTMLButtonElement
     button.addEventListener('click', clearDateField)

@@ -3,7 +3,7 @@ import './date-picker'
 
 const tick = () => new Promise((r) => setTimeout(r, 0))
 async function picker(props: Record<string, unknown> = {}) {
-  const el = document.createElement('ui-date-picker') as HTMLElement & Record<string, unknown>
+  const el = document.createElement('mini-date-picker') as HTMLElement & Record<string, unknown>
   Object.assign(el, props)
   document.body.appendChild(el)
   await tick()
@@ -20,7 +20,7 @@ afterEach(() => {
   document.body.textContent = ''
 })
 
-describe('<ui-date-picker>', () => {
+describe('<mini-date-picker>', () => {
   it('pads to the first weekday and lists every day of the month', async () => {
     const nov = await picker({ month: '2026-11' }) // starts on a Sunday
     expect(nov.cells()[0].textContent?.trim()).toBe('1')

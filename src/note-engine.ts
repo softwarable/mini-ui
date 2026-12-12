@@ -1,4 +1,4 @@
-// The editor inside <ui-note>, behind a small interface so a richer one (formatted as you type) can replace it
+// The editor inside <mini-note>, behind a small interface so a richer one (formatted as you type) can replace it
 // without touching the note, the node or the apps: it reads and writes the same markdown (or plain text).
 //
 // The first engine is markdown text in a box that grows with it: lists continue on a new line (an empty item ends

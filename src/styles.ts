@@ -57,7 +57,7 @@ export const buttons = css`
 
 /** A quick fade in, for things that pop up. */
 export const fadeIn = css`
-  @keyframes ui-fade-in {
+  @keyframes mini-fade-in {
     from {
       opacity: 0;
     }

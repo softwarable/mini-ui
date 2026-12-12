@@ -1,4 +1,4 @@
-// <ui-date-picker>: a month of days to pick from. Days are text ("2026-11-21", local time), like @apps/core's dates.
+// <mini-date-picker>: a month of days to pick from. Days are text ("2026-11-21", local time), as lib/dates.ts reads them.
 //
 //   value              the picked day ("2026-11-21"), or a whole month ("2026-11") with month-pick
 //   month              the month shown ("2026-11"); without it, the picker starts at the value's month (or today's)
@@ -14,8 +14,8 @@
 //   long-month         the month's name in full ("November 2026", not "Nov 2026")
 //
 // Events: pick { value } (a day, a month, or null for Clear); shortcut { key }; month { month }.
-// Colours: --ui-date-picked-bg / --ui-date-picked-color (default: the accent, white), --ui-date-range-bg.
-// Sizes: --ui-date-cell (a day's width, 38px; 1fr fills the width given), --ui-date-cell-height (34px); --ui-date-foot-basis (0%: the buttons
+// Colours: --mini-date-picked-bg / --mini-date-picked-color (default: the accent, white), --mini-date-range-bg.
+// Sizes: --mini-date-cell (a day's width, 38px; 1fr fills the width given), --mini-date-cell-height (34px); --mini-date-foot-basis (0%: the buttons
 // under the days share the width equally; auto: each as wide as its label, wrapping onto more lines).
 import { isMonthOnly, monthName, toDate, ym, ymd } from './lib/dates'
 import { ChevronLeft, ChevronRight } from './generated/lucide'
@@ -95,7 +95,7 @@ export class DatePicker extends Component {
       }
       .days {
         display: grid;
-        grid-template-columns: repeat(7, minmax(0, var(--ui-date-cell, 38px)));
+        grid-template-columns: repeat(7, minmax(0, var(--mini-date-cell, 38px)));
         row-gap: 2px;
       }
       .wd {
@@ -108,7 +108,7 @@ export class DatePicker extends Component {
       .d {
         border: 0;
         background: transparent;
-        height: var(--ui-date-cell-height, 34px);
+        height: var(--mini-date-cell-height, 34px);
         min-width: 0;
         padding: 0;
         border-radius: 0;
@@ -120,7 +120,7 @@ export class DatePicker extends Component {
         border-radius: 17px;
       }
       .d.rng {
-        background: var(--ui-date-range-bg, var(--mini-accent-soft));
+        background: var(--mini-date-range-bg, var(--mini-accent-soft));
       }
       .d.rs {
         border-top-left-radius: 17px;
@@ -140,8 +140,8 @@ export class DatePicker extends Component {
       }
       .d.sel,
       .d.sel:hover {
-        background: var(--ui-date-picked-bg, var(--mini-accent));
-        color: var(--ui-date-picked-color, #fff);
+        background: var(--mini-date-picked-bg, var(--mini-accent));
+        color: var(--mini-date-picked-color, #fff);
         border-radius: 17px;
       }
       /* ends-picked: rounded squares; the range's start rounded on the left, its end on the right, the band between */
@@ -171,7 +171,7 @@ export class DatePicker extends Component {
         border-top: 1px solid var(--mini-border);
       }
       .foot button {
-        flex: 1 1 var(--ui-date-foot-basis, 0%);
+        flex: 1 1 var(--mini-date-foot-basis, 0%);
         background: var(--mini-surface-muted);
         border: 0;
         height: 32px;
@@ -180,8 +180,8 @@ export class DatePicker extends Component {
         white-space: nowrap;
       }
       .foot button.sel {
-        background: var(--ui-date-picked-bg, var(--mini-accent));
-        color: var(--ui-date-picked-color, #fff);
+        background: var(--mini-date-picked-bg, var(--mini-accent));
+        color: var(--mini-date-picked-color, #fff);
       }
       .foot button.clear {
         color: #dc2626;
@@ -193,7 +193,7 @@ export class DatePicker extends Component {
           height: var(--mini-tool-size);
         }
         .d {
-          height: max(var(--ui-date-cell-height, 34px), var(--mini-tool-size));
+          height: max(var(--mini-date-cell-height, 34px), var(--mini-tool-size));
         }
         .d:not(.sel):not(:disabled):hover,
         .d.sel,
@@ -298,4 +298,4 @@ export class DatePicker extends Component {
   }
 }
 
-define('ui-date-picker', DatePicker)
+define('mini-date-picker', DatePicker)

@@ -1,27 +1,27 @@
-// <ui-note>: a note shown (`preview`) or edited (`edit`). It always reads and writes a markdown string (or plain text),
-// so the editor inside can be replaced later without changing any stored data. <ui-node> uses it for its note.
+// <mini-note>: a note shown (`preview`) or edited (`edit`). It always reads and writes a markdown string (or plain text),
+// so the editor inside can be replaced later without changing any stored data. <mini-node> uses it for its note.
 //
 //   value        the note
-//   format       markdown (default): rendered by @apps/core's renderMarkdown, tasks tickable in preview;
+//   format       markdown (default): rendered by lib/markdown.ts's renderMarkdown, tasks tickable in preview;
 //                plain: one line each, nothing styled
 //   placeholder  in the editor, and in preview when empty and editable ("Add a note…")
 //   editable     may be edited at all; without it, state="edit" is ignored and double-click does nothing
 //   state        preview | edit (the app sets it)
-//   click-edit   a single click in preview asks to edit, as a double-click does (<ui-node click-switch>: the
+//   click-edit   a single click in preview asks to edit, as a double-click does (<mini-node click-switch>: the
 //                node's title is being edited); a checkbox or a link in it still acts
 //   select       where the caret goes when editing starts: end (default), all, start
 //   enter        commit (default): Enter finishes, Shift+Enter is a new line; newline: Enter is a new line,
 //                ⌘/Ctrl+Enter finishes
-//   editor       rich (default for markdown: a flush <ui-editor>, formatted as you type, Free Mind's note toolbar;
+//   editor       rich (default for markdown: a flush <mini-editor>, formatted as you type, with the notes toolbar;
 //                loaded in idle time while the note is editable; the preview stays until it's mounted) or text (markdown as typed, in a growing box); plain notes always use text
 //   toolbar      where the toolbar goes: top (default for rich: floating above the anchor), bottom, docked, none;
 //                for text, any but none shows its small bar (bold, italic, list, task, link)
 //   omit         rich: commands left out of its toolbar, space-separated ("check": no checklist)
-//   anchor       what a floating toolbar sits against: a selector for an element around the note ("ui-node",
+//   anchor       what a floating toolbar sits against: a selector for an element around the note ("mini-node",
 //                the default), across shadow roots
 //   line         preview on one line, cut with an ellipsis: its lines joined with " · " (markdown: its marks left out)
-//   clamp        preview as it's formatted, wrapping, cut after a few lines (--ui-note-lines, default 3)
-//   --ui-note-edit-color  the rich editor's text colour (default --mini-text); the text box's is the note's own
+//   clamp        preview as it's formatted, wrapping, cut after a few lines (--mini-note-lines, default 3)
+//   --mini-note-edit-color  the rich editor's text colour (default --mini-text); the text box's is the note's own
 //   .engine      makes the editor (default: the rich or text engine, preloaded)
 //
 // Events (they bubble and leave a shadow root; `part` is always "note"):
@@ -110,7 +110,7 @@ export class Note extends Component {
     enter: { type: String, default: 'commit' },
     editor: { type: String, default: 'rich' },
     toolbar: { type: String, default: '' },
-    anchor: { type: String, default: 'ui-node' },
+    anchor: { type: String, default: 'mini-node' },
     omit: { type: String, default: '' },
     line: Boolean,
     clamp: Boolean,
@@ -145,8 +145,8 @@ export class Note extends Component {
       }
       /* the rich editor's text: as an editor's (--mini-text), unless the note's place sets it (a muted note typed in
          in its own grey) */
-      ui-editor {
-        color: var(--ui-note-edit-color, var(--mini-text));
+      mini-editor {
+        color: var(--mini-note-edit-color, var(--mini-text));
       }
       .view {
         overflow-wrap: anywhere;
@@ -159,8 +159,8 @@ export class Note extends Component {
       .view.clamp {
         display: -webkit-box;
         -webkit-box-orient: vertical;
-        -webkit-line-clamp: var(--ui-note-lines, 3);
-        line-clamp: var(--ui-note-lines, 3);
+        -webkit-line-clamp: var(--mini-note-lines, 3);
+        line-clamp: var(--mini-note-lines, 3);
         overflow: hidden;
       }
       .view > :first-child {
@@ -203,7 +203,7 @@ export class Note extends Component {
         overflow-x: auto;
       }
       .view a {
-        color: var(--ui-note-link, var(--mini-accent));
+        color: var(--mini-note-link, var(--mini-accent));
       }
       .view .md-quote {
         border-left: 2px solid var(--mini-border);
@@ -299,8 +299,8 @@ export class Note extends Component {
         resize: none;
         overflow: hidden;
         outline: none;
-        background: var(--ui-edit-bg, var(--mini-surface));
-        box-shadow: 0 0 0 1.5px var(--ui-edit-ring, var(--mini-accent));
+        background: var(--mini-edit-bg, var(--mini-surface));
+        box-shadow: 0 0 0 1.5px var(--mini-edit-ring, var(--mini-accent));
       }
       .text::placeholder {
         color: var(--mini-text-muted);
@@ -473,4 +473,4 @@ export class Note extends Component {
   }
 }
 
-define('ui-note', Note)
+define('mini-note', Note)

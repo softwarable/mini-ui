@@ -1,4 +1,4 @@
-// <ui-dialog>: the in-page "are you sure?" dialog (window.confirm is blocked in some embeds and looks out of
+// <mini-dialog>: the in-page "are you sure?" dialog (window.confirm is blocked in some embeds and looks out of
 // place). Ask with confirmDialog(); Enter confirms (the confirm button has focus), Esc or a click outside cancels.
 // While it's open, focus stays on its two buttons (Tab moves between them) and Esc cancels wherever focus is.
 import { Component, css, define, html, signal } from 'mini'
@@ -48,7 +48,7 @@ export class Dialog extends Component {
         background: rgba(15, 14, 13, 0.35);
         display: grid;
         place-items: center;
-        animation: ui-fade-in 0.12s ease-out;
+        animation: mini-fade-in 0.12s ease-out;
       }
       #confirm[hidden] {
         display: none;
@@ -138,4 +138,4 @@ export class Dialog extends Component {
   }
 }
 
-define('ui-dialog', Dialog)
+define('mini-dialog', Dialog)

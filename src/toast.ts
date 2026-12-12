@@ -1,4 +1,4 @@
-// <ui-toast>: a short message at the bottom of the screen, with an optional action ("Undo"). Show one with
+// <mini-toast>: a short message at the bottom of the screen, with an optional action ("Undo"). Show one with
 // toast('Saved') or toast('Deleted 3 ideas', { action: 'Undo', onAction: undo }).
 import { Component, css, define, html, signal } from 'mini'
 import { base, fadeIn } from './styles'
@@ -51,7 +51,7 @@ export class Toast extends Component {
         border-radius: 10px;
         font-size: var(--mini-text-sm);
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-        animation: ui-fade-in 0.15s ease-out;
+        animation: mini-fade-in 0.15s ease-out;
       }
       #toast[hidden] {
         display: none;
@@ -100,4 +100,4 @@ export class Toast extends Component {
   }
 }
 
-define('ui-toast', Toast)
+define('mini-toast', Toast)

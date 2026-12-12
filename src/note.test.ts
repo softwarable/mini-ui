@@ -9,7 +9,7 @@ const settle = async () => {
   for (let i = 0; i < 5; i++) await tick() // the editor loads on first edit
 }
 async function note(props: Partial<Note> = {}) {
-  const el = document.createElement('ui-note') as Note
+  const el = document.createElement('mini-note') as Note
   Object.assign(el, { editor: 'text', ...props }) // these tests are the text engine's; the rich one's are below
   document.body.appendChild(el)
   await settle()
@@ -35,7 +35,7 @@ afterEach(() => {
   document.body.textContent = ''
 })
 
-describe('<ui-note> preview', () => {
+describe('<mini-note> preview', () => {
   it('renders markdown, or plain lines', async () => {
     const n = await note({ value: '**Agenda**\n- owners' })
     expect(n.view().querySelector('strong')?.textContent).toBe('Agenda')
@@ -85,7 +85,7 @@ describe('<ui-note> preview', () => {
   })
 })
 
-describe('<ui-note> editing', () => {
+describe('<mini-note> editing', () => {
   it('loads the editor only when editing starts, focused, with the note', async () => {
     const n = await note({ value: 'Agenda', editable: true })
     expect(n.ta()).toBeNull()
@@ -204,7 +204,7 @@ describe('the text engine', () => {
   })
 })
 
-describe('<ui-note> loading its editor', () => {
+describe('<mini-note> loading its editor', () => {
   it('once an editor is loaded, editing starts at once: keys typed straight after land in it', async () => {
     const first = await note({ value: 'a', format: 'plain', editable: true, state: 'edit' })
     await vi.waitFor(() => expect(first.ta()).not.toBeNull()) // loads the text editor
@@ -216,15 +216,15 @@ describe('<ui-note> loading its editor', () => {
   })
 })
 
-describe('<ui-note> rich (the default for markdown)', () => {
+describe('<mini-note> rich (the default for markdown)', () => {
   async function rich(props: Partial<Note> = {}) {
-    const el = document.createElement('ui-note') as Note
+    const el = document.createElement('mini-note') as Note
     Object.assign(el, { value: 'Plan\n- [ ] zoom', editable: true, ...props })
     document.body.appendChild(el)
-    const ed = () => el.shadowRoot?.querySelector('ui-editor') as Editor
+    const ed = () => el.shadowRoot?.querySelector('mini-editor') as Editor
     // the first edit imports the editor, which can take more than a few ticks under load
     const mounted = () =>
-      vi.waitFor(() => expect(el.shadowRoot?.querySelector('.host :is(ui-editor, textarea)')).not.toBeNull())
+      vi.waitFor(() => expect(el.shadowRoot?.querySelector('.host :is(mini-editor, textarea)')).not.toBeNull())
     await settle()
     if (props.state === 'edit') await mounted()
     const events: [string, Record<string, unknown>][] = []
@@ -239,7 +239,7 @@ describe('<ui-note> rich (the default for markdown)', () => {
     return { el, events, ed, visual, key, mounted }
   }
 
-  it('edits with a flush markdown <ui-editor>, its toolbar floating above the node', async () => {
+  it('edits with a flush markdown <mini-editor>, its toolbar floating above the node', async () => {
     const n = await rich()
     expect(n.ed()).toBeNull()
     n.el.state = 'edit'
@@ -251,7 +251,7 @@ describe('<ui-note> rich (the default for markdown)', () => {
       'markdown',
       'notes',
       'top',
-      'ui-node',
+      'mini-node',
     ])
     expect(n.visual().querySelector('ul[data-checklist] input')).not.toBeNull()
     expect(n.el.shadowRoot?.querySelector('.host')?.classList.contains('rich')).toBe(true)

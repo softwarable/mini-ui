@@ -5,9 +5,9 @@ import type { Drawer } from './drawer'
 const tick = () => new Promise((r) => setTimeout(r, 0))
 async function setup(attrs = '') {
   document.body.innerHTML = `<button id="toggle">Lists</button><div id="toast">Undo</div><div id="out">outside</div>
-    <ui-drawer anchor="#toggle" ${attrs}><button id="inside">New</button><input id="name" /></ui-drawer>`
+    <mini-drawer anchor="#toggle" ${attrs}><button id="inside">New</button><input id="name" /></mini-drawer>`
   await tick()
-  const drawer = document.querySelector('ui-drawer') as Drawer
+  const drawer = document.querySelector('mini-drawer') as Drawer
   const closes: string[] = []
   drawer.addEventListener('close', (e) => closes.push((e as CustomEvent<{ reason: string }>).detail.reason))
   const $ = (id: string) => document.getElementById(id) as HTMLElement
@@ -24,7 +24,7 @@ afterEach(() => {
   document.body.textContent = ''
 })
 
-describe('<ui-drawer>', () => {
+describe('<mini-drawer>', () => {
   it("reflects `full` (full screen), for the app's styles", async () => {
     const t = await setup()
     expect(t.drawer.hasAttribute('full')).toBe(false)
@@ -44,7 +44,7 @@ describe('<ui-drawer>', () => {
 
   it('leaves a toggle anchor (aria-pressed) to the app', async () => {
     document.body.innerHTML =
-      '<button id="toggle" aria-pressed="true"></button><ui-drawer anchor="#toggle" open></ui-drawer>'
+      '<button id="toggle" aria-pressed="true"></button><mini-drawer anchor="#toggle" open></mini-drawer>'
     await tick()
     expect(document.getElementById('toggle')?.hasAttribute('aria-expanded')).toBe(false)
   })

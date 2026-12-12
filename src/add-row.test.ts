@@ -5,7 +5,7 @@ import './add-row'
 
 const tick = () => new Promise((r) => setTimeout(r, 0))
 async function row(props: Partial<AddRow> = {}, end = '') {
-  const el = document.createElement('ui-add-row') as AddRow
+  const el = document.createElement('mini-add-row') as AddRow
   Object.assign(el, props)
   el.innerHTML = end
   document.body.appendChild(el)
@@ -29,7 +29,7 @@ afterEach(() => {
   document.body.textContent = ''
 })
 
-describe('<ui-add-row>', () => {
+describe('<mini-add-row>', () => {
   it('an editable field with the placeholder, a + before it', async () => {
     const r = await row({ placeholder: 'Add to Work…' })
     expect(r.edit().getAttribute('contenteditable')).toMatch(/plaintext-only|true/)

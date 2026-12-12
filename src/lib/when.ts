@@ -50,7 +50,7 @@ export interface TitleMark {
   kind: 'tag' | 'date'
 }
 
-/** Reads typed title text and writes it back: what <ui-title> runs while editing (@apps/ui). */
+/** Reads typed title text and writes it back: what <mini-title> runs while editing. */
 export interface TitleParser {
   /** On commit: the typed text, read. */
   read(text: string): TitleParts

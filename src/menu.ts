@@ -1,7 +1,7 @@
-// <ui-menu>: a pop-up menu around the app's own items. The items are the element's children (light DOM), so the
+// <mini-menu>: a pop-up menu around the app's own items. The items are the element's children (light DOM), so the
 // app's markup and styles stay its own; the menu brings the frame and the behaviour:
 //
-//   open      shows it (an attribute: <ui-menu open>, or .open=${…})
+//   open      shows it (an attribute: <mini-menu open>, or .open=${…})
 //   anchor    the button that opens it: a CSS selector, looked up from the menu's parent outwards (".lh-more" finds
 //             the one in the same list); without it, the element just before the menu
 //
@@ -44,9 +44,9 @@ export class Menu extends Component {
         display: none !important;
       }
       :host([open]) {
-        animation: ui-menu-in 0.15s ease-out;
+        animation: mini-menu-in 0.15s ease-out;
       }
-      @keyframes ui-menu-in {
+      @keyframes mini-menu-in {
         from {
           opacity: 0;
           transform: translateY(-4px);
@@ -146,4 +146,4 @@ export class Menu extends Component {
   }
 }
 
-define('ui-menu', Menu)
+define('mini-menu', Menu)

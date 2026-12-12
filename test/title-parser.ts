@@ -17,7 +17,7 @@ export type { DateRange, TitleMark, TitleParser, TitleParts, When } from '../src
 export interface ShortcutOptions {
   /**
    * Read two @dates as a range (default). Off: there's one date, the last valid @date, and every valid @date is
-   * taken out of the text (Free Mind, until it has end dates).
+   * taken out of the text (an app without end dates).
    */
   ranges?: boolean
   /** "Today" for relative dates (@fri, @nov 20 without a year). */
@@ -142,7 +142,7 @@ export function writeShortcuts(text: string, tags?: string[], date?: DateRange |
 }
 
 /** The #tags and @dates parser (parseShortcuts and writeShortcuts) as a TitleParser. `ranges: false`: one date (the
- *  last), as Free Mind keeps until it has end dates. */
+ *  last), for an app without end dates. */
 export function titleParser(options: ShortcutOptions = {}): TitleParser {
   const now = () => options.now ?? new Date()
   return {

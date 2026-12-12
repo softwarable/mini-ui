@@ -7,7 +7,7 @@ const COLORS = [
 ]
 const tick = () => new Promise((r) => setTimeout(r, 0))
 async function swatches(props: Record<string, unknown> = {}) {
-  const el = document.createElement('ui-swatches') as HTMLElement & Record<string, unknown>
+  const el = document.createElement('mini-swatches') as HTMLElement & Record<string, unknown>
   Object.assign(el, { colors: COLORS, ...props })
   document.body.appendChild(el)
   await tick()
@@ -24,7 +24,7 @@ afterEach(() => {
   document.body.textContent = ''
 })
 
-describe('<ui-swatches>', () => {
+describe('<mini-swatches>', () => {
   it("draws the app's colours and marks the value", async () => {
     const s = await swatches({ value: 'blue' })
     expect(s.kids().map((k) => k.getAttribute('aria-label'))).toEqual(['Red', 'Blue'])

@@ -1,12 +1,12 @@
-// <ui-editor>: rich text, formatted as you type. Notes (flush, Free Mind's toolbar, kept as markdown) and documents
+// <mini-editor>: rich text, formatted as you type. Notes (flush, a small toolbar, kept as markdown) and documents
 // (framed, a fuller toolbar, kept as HTML) are the same element. Started from the draftkit prototype: its sanitizer,
-// commands, checklists, link and picture dialog and source view, on mini, the tokens and Free Mind's toolbar.
+// commands, checklists, link and picture dialog and source view, on mini and the tokens.
 //
 //   value        the content, in `format`; set it to load new content (what the editor sent back is not reloaded)
-//   format       html (default) or markdown (@apps/core's subset, as notes are stored: no underline or alignment)
+//   format       html (default) or markdown (lib/markdown.ts's subset, as notes are stored: no underline or alignment)
 //   toolbar      docked (default: a bar at the top of the frame), top or bottom (floating above or below the editor
-//                while it has focus, as Free Mind's note toolbar), none
-//   tools        notes (default: Free Mind's: bold, italic, struck, code, link, picture; lists, checklist, quote) or
+//                while it has focus, as a note’s toolbar), none
+//   tools        notes (default: bold, italic, struck, code, link, picture; lists, checklist, quote) or
 //                full (paragraph, headings, quote, code block; bold, italic, underline, struck, code; alignment;
 //                lists, checklist; link, picture)
 //   omit         commands left out of the toolbar, space-separated ("check": no checklist button)
@@ -15,14 +15,14 @@
 //   count        a footer with words and characters
 //   placeholder  shown while empty; label: what a screen reader calls it ("Text")
 //   anchor       what a floating toolbar sits above or below (default: the editor): a selector for an element around
-//                the editor, across shadow roots ("ui-node", ".card"), or the element itself as a property; so the
+//                the editor, across shadow roots ("mini-node", ".card"), or the element itself as a property; so the
 //                toolbar doesn't cover the node's title
 //
 // Events (they bubble and leave the shadow root): input { value } on each change; commit { value, how: 'blur' }
 // when focus leaves it after a change. Keys it doesn't use (Esc, the app's shortcuts) reach the app.
 // Methods: focusText(at?), run(command), newline() (a new paragraph or list item, as Enter), atStart(); dialogOpen.
-// Looks: --ui-editor-min-height, --ui-editor-pad, --ui-editor-font; the toolbar's --ui-editor-tool (a button's size),
-// --ui-editor-tool-icon (its icon's), --ui-editor-tool-radius, --ui-editor-bar-radius (a floating bar's); parts frame,
+// Looks: --mini-editor-min-height, --mini-editor-pad, --mini-editor-font; the toolbar's --mini-editor-tool (a button's size),
+// --mini-editor-tool-icon (its icon's), --mini-editor-tool-radius, --mini-editor-bar-radius (a floating bar's); parts frame,
 // content, toolbar.
 import {
   AlignCenter,
@@ -92,7 +92,7 @@ const TOOLS: Record<EditorCommand, Tool> = {
   link: { label: 'Link (⌘K)', icon: Link },
   image: { label: 'Picture from a link', icon: Image },
 }
-/** The tool sets, in groups. notes: Free Mind's note toolbar, in its order. */
+/** The tool sets, in groups. notes: a note's toolbar, in its order. */
 export const TOOL_SETS: Record<'notes' | 'full', EditorCommand[][]> = {
   notes: [
     ['bold', 'italic', 'strike', 'code', 'link', 'image'],
@@ -284,7 +284,7 @@ export class Editor extends Component {
       .head button:hover {
         background: var(--mini-surface-muted);
       }
-      /* the toolbar: Free Mind's note toolbar */
+      /* the toolbar: the notes toolbar */
       .bar {
         display: flex;
         flex-wrap: wrap;
@@ -298,7 +298,7 @@ export class Editor extends Component {
         background: var(--mini-surface);
       }
       :host([flush]) .bar.docked {
-        --ui-editor-tool: 28px;
+        --mini-editor-tool: 28px;
         flex-wrap: nowrap;
         overflow-x: auto;
         scrollbar-width: none;
@@ -313,8 +313,8 @@ export class Editor extends Component {
         z-index: 40;
         flex-wrap: nowrap;
         border: 1px solid var(--mini-border);
-        border-radius: var(--ui-editor-bar-radius, 12px);
-        background: var(--ui-glass, color-mix(in srgb, var(--mini-surface) 84%, transparent));
+        border-radius: var(--mini-editor-bar-radius, 12px);
+        background: var(--mini-glass, color-mix(in srgb, var(--mini-surface) 84%, transparent));
         -webkit-backdrop-filter: blur(14px) saturate(1.4);
         backdrop-filter: blur(14px) saturate(1.4);
         box-shadow: var(--mini-shadow, 0 8px 28px rgb(0 0 0 / 0.14));
@@ -331,11 +331,11 @@ export class Editor extends Component {
       .tool {
         display: inline-grid;
         place-items: center;
-        width: var(--ui-editor-tool, 32px);
-        height: var(--ui-editor-tool, 32px);
+        width: var(--mini-editor-tool, 32px);
+        height: var(--mini-editor-tool, 32px);
         padding: 0;
         border: 0;
-        border-radius: var(--ui-editor-tool-radius, 10px);
+        border-radius: var(--mini-editor-tool-radius, 10px);
         background: transparent;
         color: var(--mini-text);
         cursor: pointer;
@@ -347,8 +347,8 @@ export class Editor extends Component {
          bar scrolls, rather than shrinking them */
       @media (pointer: coarse) {
         .tool {
-          width: max(var(--ui-editor-tool, 32px), var(--mini-tool-size));
-          height: max(var(--ui-editor-tool, 32px), var(--mini-tool-size));
+          width: max(var(--mini-editor-tool, 32px), var(--mini-tool-size));
+          height: max(var(--mini-editor-tool, 32px), var(--mini-tool-size));
         }
         .bar.docked .tool {
           flex: none;
@@ -363,11 +363,11 @@ export class Editor extends Component {
         outline-offset: 1px;
       }
       .tool svg {
-        width: var(--ui-editor-tool-icon, 17px);
-        height: var(--ui-editor-tool-icon, 17px);
+        width: var(--mini-editor-tool-icon, 17px);
+        height: var(--mini-editor-tool-icon, 17px);
       }
       .g {
-        font: 700 calc(var(--ui-editor-tool-icon, 17px) - 2px) / 1 var(--mini-font-ui);
+        font: 700 calc(var(--mini-editor-tool-icon, 17px) - 2px) / 1 var(--mini-font-ui);
         font-style: normal;
         text-decoration: none;
       }
@@ -393,20 +393,20 @@ export class Editor extends Component {
       .code {
         display: block;
         width: 100%;
-        min-height: var(--ui-editor-min-height, 160px);
-        padding: var(--ui-editor-pad, 14px 18px);
+        min-height: var(--mini-editor-min-height, 160px);
+        padding: var(--mini-editor-pad, 14px 18px);
         border: 0;
         outline: 0;
         background: none;
         color: inherit;
-        font: var(--ui-editor-font, inherit);
+        font: var(--mini-editor-font, inherit);
         line-height: 1.55;
         overflow-wrap: anywhere;
       }
       :host([flush]) .visual,
       :host([flush]) .code {
-        min-height: var(--ui-editor-min-height, 1lh);
-        padding: var(--ui-editor-pad, 0);
+        min-height: var(--mini-editor-min-height, 1lh);
+        padding: var(--mini-editor-pad, 0);
       }
       /* the placeholder while empty: nothing in it, or (once typed in and cleared) one empty line. On the field's own
          ::before, where attr(data-ph) is the field's: on the line's, it read the line's (none), so it showed nothing */
@@ -953,7 +953,7 @@ export class Editor extends Component {
       else if (cmd === 'code') this.#inlineCode(r)
       else exec(NATIVE[cmd] as string)
     } catch (e) {
-      console.warn('ui-editor:', cmd, e)
+      console.warn('mini-editor:', cmd, e)
     }
     this.#syncChecks()
     this.#changed()
@@ -1296,4 +1296,4 @@ export class Editor extends Component {
   }
 }
 
-define('ui-editor', Editor)
+define('mini-editor', Editor)

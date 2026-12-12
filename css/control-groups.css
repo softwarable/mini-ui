@@ -1,21 +1,21 @@
 /* Native fields and optional buttons joined to a label/icon, without losing native select behavior. */
-.input-group {
+.mini-input-group {
   display: inline-flex;
   align-items: stretch;
   min-width: 0;
   max-width: 100%;
 }
-.input-group > .field {
+.mini-input-group > .mini-field {
   flex: 1;
   min-width: 0;
   width: auto;
 }
-.input-group > .clear-field {
+.mini-input-group > .clear-field {
   flex: none;
   width: var(--mini-control-h);
   padding-inline: 0;
 }
-.input-group-text {
+.mini-input-group-text {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -25,30 +25,30 @@
   background: var(--mini-surface-muted);
   color: var(--mini-text-muted);
 }
-.input-group > :not(:first-child) {
+.mini-input-group > :not(:first-child) {
   margin-inline-start: -1px;
   border-start-start-radius: 0;
   border-end-start-radius: 0;
 }
-.input-group > :not(:last-child) {
+.mini-input-group > :not(:last-child) {
   border-start-end-radius: 0;
   border-end-end-radius: 0;
 }
-.input-group > :focus-visible {
+.mini-input-group > :focus-visible {
   position: relative;
   z-index: 1;
 }
 
 /* buttons joined into one (a split button: [Save | ▾]) */
-.btn-group {
+.mini-btn-group {
   display: inline-flex;
 }
-.btn-group > .btn:not(:first-child) {
+.mini-btn-group > .mini-btn:not(:first-child) {
   margin-inline-start: -1px;
   border-start-start-radius: 0;
   border-end-start-radius: 0;
 }
-.btn-group > .btn:not(:last-child) {
+.mini-btn-group > .mini-btn:not(:last-child) {
   border-start-end-radius: 0;
   border-end-end-radius: 0;
 }

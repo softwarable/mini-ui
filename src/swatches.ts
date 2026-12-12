@@ -1,4 +1,4 @@
-// <ui-swatches>: a row of colours to pick from. The app brings its own colours (any CSS colour, so a theme's
+// <mini-swatches>: a row of colours to pick from. The app brings its own colours (any CSS colour, so a theme's
 // light-dark() pairs work) and decides what a key means.
 //
 //   colors    [{ key, color, label }]: the swatches, in order
@@ -7,15 +7,15 @@
 //   auto      an "Automatic" swatch first (a ring of the colours): sends pick { value: null }
 //   custom    a colour (#rrggbb) to start a custom-colour ring from, first and set apart: sends custom { color } as it
 //             changes
-//   none      the label of a "none" swatch at the end, set apart (Free Mind: no background or border): sends none
+//   none      the label of a "none" swatch at the end, set apart (say, "no colour: follow the parent"): sends none
 //   none-on   mark the "none" swatch
-//   columns   a grid this many columns wide (mini-css's palette: 12, hues across and tones down), the extras in a
+//   columns   a grid this many columns wide (the palette's: 12, hues across and tones down), the extras in a
 //             row above it; ← → ↑ ↓ move between the colours
 //
 // Events: pick { value } (a key, or null for automatic); custom { color }; none.
-// Sizes: --ui-swatch-size (24px), --ui-swatch-gap (6px). A separator is part `sep`.
-// The automatic ring is the colours in their order; --ui-swatch-auto replaces it (a conic-gradient in another order
-// blends better). --ui-swatch-none-color is the line across "none" (default the shared red).
+// Sizes: --mini-swatch-size (24px), --mini-swatch-gap (6px). A separator is part `sep`.
+// The automatic ring is the colours in their order; --mini-swatch-auto replaces it (a conic-gradient in another order
+// blends better). --mini-swatch-none-color is the line across "none" (default the shared red).
 import { Component, css, define, html } from 'mini'
 import { base } from './styles'
 
@@ -54,14 +54,14 @@ export class Swatches extends Component {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: var(--ui-swatch-gap, 6px);
+        gap: var(--mini-swatch-gap, 6px);
       }
       .sw {
         display: block;
         flex: none;
         position: relative;
-        width: var(--ui-swatch-size, 24px);
-        height: var(--ui-swatch-size, 24px);
+        width: var(--mini-swatch-size, 24px);
+        height: var(--mini-swatch-size, 24px);
         padding: 0;
         border: 0;
         border-radius: 50%;
@@ -109,8 +109,8 @@ export class Swatches extends Component {
           linear-gradient(
             135deg,
             transparent 45%,
-            var(--ui-swatch-none-color, #dc2626) 45%,
-            var(--ui-swatch-none-color, #dc2626) 55%,
+            var(--mini-swatch-none-color, #dc2626) 45%,
+            var(--mini-swatch-none-color, #dc2626) 55%,
             transparent 55%
           ),
           var(--mini-surface);
@@ -128,13 +128,13 @@ export class Swatches extends Component {
       .row {
         display: flex;
         align-items: center;
-        gap: var(--ui-swatch-gap, 6px);
-        margin-bottom: calc(var(--ui-swatch-gap, 6px) * 2);
+        gap: var(--mini-swatch-gap, 6px);
+        margin-bottom: calc(var(--mini-swatch-gap, 6px) * 2);
       }
       .grid {
         display: grid;
-        grid-template-columns: repeat(var(--cols), var(--ui-swatch-size, 24px));
-        gap: var(--ui-swatch-gap, 6px);
+        grid-template-columns: repeat(var(--cols), var(--mini-swatch-size, 24px));
+        gap: var(--mini-swatch-gap, 6px);
       }
       .sep {
         flex: none;
@@ -177,7 +177,7 @@ export class Swatches extends Component {
           title="Automatic"
           aria-label="Automatic"
           aria-pressed=${on('') ? 'true' : 'false'}
-          style=${`--c:var(--ui-swatch-auto, ${ring})`}
+          style=${`--c:var(--mini-swatch-auto, ${ring})`}
           @click=${() => this.emit('pick', { value: null })}
         ></button>`
       : null
@@ -212,4 +212,4 @@ export class Swatches extends Component {
   }
 }
 
-define('ui-swatches', Swatches)
+define('mini-swatches', Swatches)

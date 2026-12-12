@@ -1,11 +1,11 @@
-// <ui-add-row>: a row to add things by typing: a +, the text (it wraps), and the app's own controls at its start or
+// <mini-add-row>: a row to add things by typing: a +, the text (it wraps), and the app's own controls at its start or
 // end (slots "start" and "end": a list picker, say). Quiet until it's used: no box at rest, a light shade under the
 // pointer, a filled field with the focus ring while typing. Enter adds and leaves the row ready for the next one; Esc
 // empties it and leaves.
 //
 //   placeholder  shown when empty ("Add a task")
 //   plus         where the + is: start (default: a mark before the text) or end (after it, a button that adds)
-//   .parser      a TitleParser (@apps/core titleParser): tints what it understood while typing, and `add` carries
+//   .parser      a TitleParser (lib/when.ts; the app's own): tints what it understood while typing, and `add` carries
 //                parsed: parser.read(value)
 //
 // Events (they bubble, and leave the shadow root):
@@ -14,8 +14,8 @@
 // Enter with Ctrl, ⌘ or Alt reaches the app. While composing (IME) Enter is part of typing. Paste is plain text, on
 // one line. A click anywhere on the row but its slots puts the caret in the text; so does .focus().
 //
-// Looks: --ui-add-h (its least height, default --mini-control-h), --ui-add-hover (the shade under the pointer),
-// --ui-edit-bg and --ui-edit-ring (the field while typing, as <ui-title>'s), --ui-mark-tag and --ui-mark-date. Parts:
+// Looks: --mini-add-h (its least height, default --mini-control-h), --mini-add-hover (the shade under the pointer),
+// --mini-edit-bg and --mini-edit-ring (the field while typing, as <mini-title>'s), --mini-mark-tag and --mini-mark-date. Parts:
 // row, plus, edit.
 import type { TitleParser } from './lib/when'
 import { Plus } from './generated/lucide'
@@ -44,19 +44,19 @@ export class AddRow extends Component {
       .row {
         display: flex;
         align-items: center;
-        min-height: var(--ui-add-h, var(--mini-control-h));
+        min-height: var(--mini-add-h, var(--mini-control-h));
         border-radius: 8px;
         color: var(--mini-text-muted);
         cursor: text;
       }
       @media (hover: hover) {
         .row:hover {
-          background: var(--ui-add-hover, color-mix(in srgb, var(--mini-text) 5%, transparent));
+          background: var(--mini-add-hover, color-mix(in srgb, var(--mini-text) 5%, transparent));
         }
       }
       .row:focus-within {
-        background: var(--ui-edit-bg, var(--mini-surface));
-        box-shadow: 0 0 0 1.5px var(--ui-edit-ring, var(--mini-accent));
+        background: var(--mini-edit-bg, var(--mini-surface));
+        box-shadow: 0 0 0 1.5px var(--mini-edit-ring, var(--mini-accent));
       }
       .plus {
         display: grid;
@@ -108,12 +108,12 @@ export class AddRow extends Component {
       .mirror mark {
         color: transparent;
         border-radius: 3px;
-        background: var(--ui-mark-tag, var(--mini-accent-soft));
+        background: var(--mini-mark-tag, var(--mini-accent-soft));
       }
       .mirror mark.date {
-        background: var(--ui-mark-date, color-mix(in srgb, var(--mini-warn, #d97706) 24%, transparent));
+        background: var(--mini-mark-date, color-mix(in srgb, var(--mini-warn, #d97706) 24%, transparent));
       }
-      /* a block, selectable even where the app's page isn't (as <ui-title>'s field: Safari needs both for a caret) */
+      /* a block, selectable even where the app's page isn't (as <mini-title>'s field: Safari needs both for a caret) */
       .edit {
         position: relative;
         outline: none;
@@ -290,4 +290,4 @@ export class AddRow extends Component {
   }
 }
 
-define('ui-add-row', AddRow)
+define('mini-add-row', AddRow)

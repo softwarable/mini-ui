@@ -40,7 +40,7 @@ const both = (css: string) =>
   [...css.matchAll(/oklch\(([\d.]+) ([\d.]+) ([\d.]+)\)/g)].map((m) => luminance(+m[1], +m[2], +m[3]))
 
 describe('the palette', () => {
-  it('is written into tokens.css as palette.ts makes it (pnpm --filter mini-css palette)', () => {
+  it('is written into tokens.css as palette.ts makes it (pnpm palette)', () => {
     expect(tokens).toContain(paletteCss())
   })
 

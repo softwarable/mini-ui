@@ -4,7 +4,7 @@ import './icon-picker'
 
 const tick = () => new Promise((r) => setTimeout(r, 0))
 async function picker(attrs: Record<string, string> = {}) {
-  const el = document.createElement('ui-icon-picker')
+  const el = document.createElement('mini-icon-picker')
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v)
   document.body.appendChild(el)
   await tick()
@@ -22,7 +22,7 @@ afterEach(() => {
   document.body.textContent = ''
 })
 
-describe('<ui-icon-picker>', () => {
+describe('<mini-icon-picker>', () => {
   it('full: every group under its heading, with search and Remove', async () => {
     const { root, names } = await picker()
     expect([...root.querySelectorAll('.group')].map((g) => g.textContent)).toEqual(ICON_GROUPS.map(([g]) => g))

@@ -1,5 +1,5 @@
-/* The kitchen sink's own frame: a top bar, a contents column and the examples. Everything shown inside the examples
-   comes from mini-css (tokens, base, kit) and @apps/ui. */
+/* The demo page's own frame: a top bar, a contents column and the examples. Everything shown inside the examples
+   comes from mini-ui (tokens, base, kit, components). */
 
 .ks-top {
   position: sticky;
@@ -198,7 +198,7 @@
 }
 /* the demo's Back and Open an item sit in a stack: as wide as their words, not the column */
 .ks-cq .split-back,
-.ks-cq .split-side > .linkbtn {
+.ks-cq .split-side > .mini-linkbtn {
   align-self: start;
 }
 
@@ -232,19 +232,19 @@
   font-size: var(--mini-text-sm);
 }
 
-/* the <ui-menu> and <ui-drawer> examples, placed like an app would */
+/* the <mini-menu> and <mini-drawer> examples, placed like an app would */
 .ks-menu-wrap {
   position: relative;
   display: inline-block;
 }
-.ks-menu-wrap ui-menu {
+.ks-menu-wrap mini-menu {
   position: absolute;
   left: 0;
   top: calc(100% + 6px);
   min-width: 220px;
   z-index: 6;
 }
-.ks-menu-wrap ui-menu > button {
+.ks-menu-wrap mini-menu > button {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -259,30 +259,30 @@
   text-align: left;
   cursor: pointer;
 }
-.ks-menu-wrap ui-menu > button:hover,
-.ks-menu-wrap ui-menu > button:focus-visible {
+.ks-menu-wrap mini-menu > button:hover,
+.ks-menu-wrap mini-menu > button:focus-visible {
   background: var(--mini-surface-muted);
   outline: none;
 }
-.ks-menu-wrap ui-menu > button.danger {
+.ks-menu-wrap mini-menu > button.danger {
   color: var(--mini-danger);
 }
-.ks-menu-wrap ui-menu > hr {
+.ks-menu-wrap mini-menu > hr {
   width: 100%;
   margin: 5px 0;
   border: 0;
   border-top: 1px solid var(--mini-border);
 }
-.ks-menu-wrap ui-menu > .ks-menu-row {
+.ks-menu-wrap mini-menu > .ks-menu-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   padding: 4px 4px 4px 10px;
 }
-ui-drawer.ks-drawer {
-  --ui-drawer-top: 76px;
-  --ui-drawer-width: 300px;
+mini-drawer.ks-drawer {
+  --mini-drawer-top: 76px;
+  --mini-drawer-width: 300px;
   z-index: 8;
 }
 .ks-drawer-head {
@@ -378,7 +378,7 @@ ui-drawer.ks-drawer {
   font-size: var(--mini-text-xs);
 }
 
-/* <ui-node> demos */
+/* <mini-node> demos */
 .ks-nodes {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -411,7 +411,7 @@ ui-drawer.ks-drawer {
   background-image: radial-gradient(var(--mini-border) 1px, transparent 1px);
   background-size: 18px 18px;
 }
-.ks-node-map ui-node {
+.ks-node-map mini-node {
   max-width: 320px;
 }
 @media (max-width: 760px) {
@@ -425,7 +425,7 @@ ui-drawer.ks-drawer {
   flex-direction: column;
   gap: 6px;
 }
-.ks-outline ui-node {
+.ks-outline mini-node {
   padding-block: 4px;
 }
 .ks-outline-kids {
@@ -447,7 +447,7 @@ ui-drawer.ks-drawer {
   cursor: pointer;
 }
 
-/* <ui-editor> demos */
+/* <mini-editor> demos */
 .ks-note-card {
   max-width: 340px;
   padding: 12px 16px;
@@ -473,7 +473,7 @@ ui-drawer.ks-drawer {
   white-space: pre-wrap;
 }
 
-/* Tap areas: a little × (16px) with .hit, and each .hit's area (its ::before) outlined */
+/* Tap areas: a little × (16px) with .mini-hit, and each .mini-hit's area (its ::before) outlined */
 .ks-mini {
   display: inline-grid;
   place-items: center;
@@ -486,10 +486,10 @@ ui-drawer.ks-drawer {
   color: var(--mini-text-muted);
   cursor: pointer;
 }
-.ks-mini .icon {
+.ks-mini .mini-icon {
   width: 12px;
   height: 12px;
 }
-.ks-hits :is(.hit, .check3)::before {
+.ks-hits :is(.mini-hit, .mini-check3)::before {
   outline: 1px dashed var(--mini-accent);
 }

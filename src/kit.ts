@@ -12,7 +12,7 @@ export function clearDateField(event: Event): void {
   event.preventDefault()
   const button = event.currentTarget as HTMLElement | null
   const field = button
-    ?.closest('.input-group')
+    ?.closest('.mini-input-group')
     ?.querySelector<HTMLInputElement>('input[type="date"], input[type="time"], input[type="datetime-local"]')
   if (!field || field.disabled || field.readOnly || !field.value) return
   // Safari (WebKit): `value = ''` empties the field but leaves it half-filled inside, so its form

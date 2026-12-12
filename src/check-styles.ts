@@ -2,7 +2,7 @@
 // that never shows a checkbox doesn't carry them.
 import { check3Css } from './check'
 
-/** The three-state checkbox (mini-css/check's check3()): mini-css's own .check3, for a shadow root. Colours:
- *  --check-line, --check-bg, --check-doing, --check-done, --check-mark, --check-hover; size --check-size; its border's
- *  style --check-border-style (solid; an app's own state, such as dashed). Its tap area is --mini-hit across. */
+/** The three-state checkbox (check.ts's check3()): the kit's own .mini-check3, for a shadow root. Colours:
+ *  --mini-check-line, --mini-check-bg, --mini-check-doing, --mini-check-done, --mini-check-mark-color, --mini-check-hover; size --mini-check-size; its border's
+ *  style --mini-check-border-style (solid; an app's own state, such as dashed). Its tap area is --mini-hit across. */
 export const checks = check3Css

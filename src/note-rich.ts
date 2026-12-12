@@ -1,4 +1,4 @@
-// The rich engine for <ui-note>: a flush <ui-editor> kept as markdown, formatted as you type, with Free Mind's note
+// The rich engine for <mini-note>: a flush <mini-editor> kept as markdown, formatted as you type, with the notes
 // toolbar. Loaded the first time a markdown note is edited (note.ts imports it on demand), so a page of nodes carries
 // no editor until one is edited.
 //
@@ -14,7 +14,7 @@ export interface RichOptions {
   toolbar?: 'top' | 'bottom' | 'docked' | 'none'
   /** What a floating toolbar sits against: a selector for an element around the note, across shadow roots. */
   anchor?: string
-  /** Commands left out of the toolbar, space-separated (ui-editor's omit). */
+  /** Commands left out of the toolbar, space-separated (mini-editor's omit). */
   omit?: string
 }
 
@@ -51,7 +51,7 @@ export function richEngine(r: RichOptions = {}): () => NoteEngine {
     return {
       mount(host, opts) {
         o = opts
-        ed = document.createElement('ui-editor') as Editor
+        ed = document.createElement('mini-editor') as Editor
         ed.flush = true
         ed.format = 'markdown'
         ed.tools = 'notes'

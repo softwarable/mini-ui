@@ -1,5 +1,5 @@
-// Importing the package defines its elements: <ui-toast>, <ui-dialog>, <ui-icon-picker>, <ui-date-picker>,
-// <ui-swatches>, <ui-menu>, <ui-drawer>. The node, title, note, add row and editor have their own imports.
+// Importing the package defines its elements: <mini-toast>, <mini-dialog>, <mini-icon-picker>, <mini-date-picker>,
+// <mini-swatches>, <mini-menu>, <mini-drawer>. The node, title, note, add row and editor have their own imports.
 export type { DatePicker, DateShortcut } from './date-picker'
 export type { Drawer, DrawerCloseReason } from './drawer'
 export { type ConfirmOptions, closeDialog, confirmDialog, isDialogOpen } from './dialog'

@@ -1,4 +1,4 @@
-// <ui-icon-picker>: picks an item icon from the shared catalogue. Says what was picked with a `pick` event:
+// <mini-icon-picker>: picks an item icon from the shared catalogue. Says what was picked with a `pick` event:
 // detail { icon: name } (null for Remove).
 //
 //   full (default)  the icons in groups, under headings, with a search box (Enter takes the first found) and Remove
@@ -7,8 +7,8 @@
 //   icons           exactly these icons, in this order (instead of groups)
 //   nosearch, noremove   hide the search box, the Remove button
 //
-// The picked icon's colours: --ui-picked-bg and --ui-picked-color (default: the accent). Sizes: --ui-icon-cell (a
-// button, 40px), --ui-icon-glyph (the icon in it, 20px), --ui-icon-list-height (before it scrolls, 290px).
+// The picked icon's colours: --mini-picked-bg and --mini-picked-color (default: the accent). Sizes: --mini-icon-cell (a
+// button, 40px), --mini-icon-glyph (the icon in it, 20px), --mini-icon-list-height (before it scrolls, 290px).
 import { Component, css, define, html, signal } from 'mini'
 import { ICON_GROUPS, ICON_WORDS, icon, iconLabel, itemIconName } from './icons'
 import { base, buttons } from './styles'
@@ -36,7 +36,7 @@ export class IconPicker extends Component {
     css`
       :host {
         display: block;
-        --cell: var(--ui-icon-cell, 40px);
+        --cell: var(--mini-icon-cell, 40px);
       }
       input {
         font: inherit;
@@ -72,7 +72,7 @@ export class IconPicker extends Component {
         background: var(--mini-surface-muted);
       }
       .list {
-        max-height: var(--ui-icon-list-height, 290px);
+        max-height: var(--mini-icon-list-height, 290px);
         overflow: auto;
         overscroll-behavior: contain;
       }
@@ -103,15 +103,15 @@ export class IconPicker extends Component {
         border-radius: 10px;
       }
       .icons svg {
-        width: var(--ui-icon-glyph, 20px);
-        height: var(--ui-icon-glyph, 20px);
+        width: var(--mini-icon-glyph, 20px);
+        height: var(--mini-icon-glyph, 20px);
       }
       .icons button:hover {
         background: var(--mini-surface-muted);
       }
       .icons button.on {
-        background: var(--ui-picked-bg, var(--mini-accent-soft));
-        color: var(--ui-picked-color, var(--mini-accent));
+        background: var(--mini-picked-bg, var(--mini-accent-soft));
+        color: var(--mini-picked-color, var(--mini-accent));
       }
       .none {
         color: var(--mini-text-muted);
@@ -120,7 +120,7 @@ export class IconPicker extends Component {
       /* a finger: the search box 44px tall at 16px (iOS zooms in on smaller text), the icons 40px (an app's own if bigger) */
       @media (pointer: coarse) {
         :host {
-          --cell: max(var(--ui-icon-cell, 40px), var(--mini-tool-size));
+          --cell: max(var(--mini-icon-cell, 40px), var(--mini-tool-size));
         }
         input {
           min-height: var(--mini-control-h);
@@ -217,4 +217,4 @@ export class IconPicker extends Component {
   }
 }
 
-define('ui-icon-picker', IconPicker)
+define('mini-icon-picker', IconPicker)

@@ -12,7 +12,7 @@
 // custom colour keeps its hue and chroma and snaps to the nearest tone, so it gets a dark version and readable text
 // like the rest. colorCss(key) gives what to draw with; textOn(key) the text that goes on it.
 //
-// The tokens (--mini-blue-3…) are in css/tokens.css, written from this file: `pnpm --filter mini-css palette`.
+// The tokens (--mini-blue-3…) are in css/tokens.css, written from this file: `pnpm palette`.
 
 /** The hues: their angle, full chroma (tone 4's; sRGB may show less, see fitChroma) and tone 4's lightness in the
  *  light and the dark theme. */
@@ -224,7 +224,7 @@ export function textOn(key: string | null | undefined): string {
   return `var(--mini-on-tone-${p ? p.tone : 3})`
 }
 
-/** The palette for <ui-swatches columns="12">: tone 1 of every hue, then tone 2…, so hues run across. The first
+/** The palette for <mini-swatches columns="12">: tone 1 of every hue, then tone 2…, so hues run across. The first
  *  twelve hues unless `hues` says which (HUES: all eighteen). */
 export function paletteSwatches(
   tones: readonly Tone[] = TONES,
@@ -241,7 +241,7 @@ export function paletteSwatches(
 
 // ---- the tokens --------------------------------------------------------------------------------------------------
 
-export const PALETTE_START = '/* palette: written by palette.ts (pnpm --filter mini-css palette); edit it there */'
+export const PALETTE_START = '/* palette: written by palette.ts (pnpm palette); edit it there */'
 export const PALETTE_END = '/* palette end */'
 
 /** The palette's tokens, as they stand in css/tokens.css. */

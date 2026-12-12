@@ -1,4 +1,4 @@
-// <ui-drawer>: a panel that slides in from the left edge, around the app's own content (its children, light DOM:
+// <mini-drawer>: a panel that slides in from the left edge, around the app's own content (its children, light DOM:
 // a header, a list, a footer…, so the markup and styles stay the app's). The drawer brings the frame and the
 // behaviour:
 //
@@ -7,14 +7,14 @@
 //                 closes with focus inside, and its aria-expanded follows `open` (unless it's a toggle, aria-pressed)
 //   dismissable   a press outside it (not on the anchor, nor on anything matching `keep`) closes it, and so does
 //                 Escape while focus is in it and nobody is typing. Without it the drawer stays until the app closes
-//                 it (Timeboard's lists stay open beside the board)
+//                 it (a list that stays open beside the main view)
 //   keep          a selector for things outside the drawer that don't count as "outside": a toast's Undo, a dialog
 //   full          full screen: as wide as the window allows (the same gap on the right as on the left), up to
-//                 --ui-drawer-full-width (760px); still a floating card. The app decides when (a phone, an expand
-//                 button) and what's behind it (Timeboard: its view, under a frosted layer)
+//                 --mini-drawer-full-width (760px); still a floating card. The app decides when (a phone, an expand
+//                 button) and what's behind it (the view, say, under a frosted layer)
 //
 // It sends `close` { reason: 'outside' | 'escape' } when it closes itself. The app places and sizes it with
-// --ui-drawer-top (12px), --ui-drawer-width (320px) and --ui-drawer-gap (12px, from the left and the bottom), or with
+// --mini-drawer-top (12px), --mini-drawer-width (320px) and --mini-drawer-gap (12px, from the left and the bottom), or with
 // its own CSS on the element.
 import { focusedElement, isTyping } from './lib/focus'
 import { Component, css, define, html } from 'mini'
@@ -45,10 +45,10 @@ export class Drawer extends Component {
       :host {
         position: fixed;
         z-index: 20;
-        top: var(--ui-drawer-top, 12px);
-        left: calc(var(--ui-drawer-gap, 12px) + env(safe-area-inset-left));
-        bottom: calc(var(--ui-drawer-gap, 12px) + env(safe-area-inset-bottom));
-        width: min(var(--ui-drawer-width, 320px), calc(100vw - 2 * var(--ui-drawer-gap, 12px)));
+        top: var(--mini-drawer-top, 12px);
+        left: calc(var(--mini-drawer-gap, 12px) + env(safe-area-inset-left));
+        bottom: calc(var(--mini-drawer-gap, 12px) + env(safe-area-inset-bottom));
+        width: min(var(--mini-drawer-width, 320px), calc(100vw - 2 * var(--mini-drawer-gap, 12px)));
         display: flex;
         flex-direction: column;
         overflow: hidden;
@@ -60,13 +60,13 @@ export class Drawer extends Component {
       /* full screen: as wide as the window allows, the same gap on both sides, up to its full width */
       :host([full]) {
         width: min(
-          var(--ui-drawer-full-width, 760px),
-          calc(100vw - 2 * var(--ui-drawer-gap, 12px) - env(safe-area-inset-left) - env(safe-area-inset-right))
+          var(--mini-drawer-full-width, 760px),
+          calc(100vw - 2 * var(--mini-drawer-gap, 12px) - env(safe-area-inset-left) - env(safe-area-inset-right))
         );
       }
       /* closed: slid out and hidden */
       :host(:not([open])) {
-        transform: translateX(calc(-100% - 2 * var(--ui-drawer-gap, 12px)));
+        transform: translateX(calc(-100% - 2 * var(--mini-drawer-gap, 12px)));
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
@@ -146,4 +146,4 @@ export class Drawer extends Component {
   }
 }
 
-define('ui-drawer', Drawer)
+define('mini-drawer', Drawer)

@@ -1,5 +1,5 @@
 // Which element has focus, also inside components. document.activeElement stops at a component's shadow root (the
-// <ui-…> element itself), so an app that checks it can't tell that someone is typing in a component's search box.
+// <mini-…> element itself), so an app that checks it can't tell that someone is typing in a component's search box.
 
 /** The element that really has focus, looking inside shadow roots; null when nothing has. */
 export function focusedElement(): Element | null {

@@ -1,4 +1,4 @@
-// The kitchen sink's <ui-node>, <ui-title> and <ui-note> sections: a board to try editing on (the app's side done
+// The demo's <mini-node>, <mini-title> and <mini-note> sections: a board to try editing on (the app's side done
 // the way an app would: state in signals, the events applied to its own data), and every setting side by side.
 import { type TitleParts, titleParser, type When } from '../test/title-parser'
 import { type Chip, dateChip, linkChip, tagChips, textChip } from '../src/node'
@@ -81,11 +81,11 @@ function boardNode(it: Item, layout: 'stack' | 'inline') {
   const at = { id: it.id, view: layout }
   // while the title is typed, its tags and dates are part of the text: their chips step aside
   const typing = ed?.part === 'title'
-  return html`<ui-node
+  return html`<mini-node
     layout=${layout}
     .title=${it.title}
     .note=${it.note}
-    .icon=${it.icon}
+    .mini-icon=${it.icon}
     .color=${it.color}
     marker="check"
     .status=${it.status}
@@ -144,7 +144,7 @@ function boardNode(it: Item, layout: 'stack' | 'inline') {
       const d = detail<{ chip: Chip; region: string }>(e)
       log.value = `chip ${d.region}: ${d.chip.kind} ${d.chip.id ?? d.chip.label}`
     }}
-  ></ui-node>`
+  ></mini-node>`
 }
 
 // ---- the settings gallery -----------------------------------------------------------------------------------------
@@ -153,63 +153,63 @@ const cell = (node: unknown, cap: string) => html`<div class="ks-node-cell">${no
 const NOTE = 'Agenda, owners, first dates.'
 
 const layouts = () => html`<div class="ks-nodes">
-  ${cell(html`<ui-node .title=${'Kickoff'} .note=${NOTE} color="teal-4"></ui-node>`, 'layout="stack"')}
-  ${cell(html`<ui-node layout="inline" .title=${'Kickoff'} .note=${NOTE} color="teal-4"></ui-node>`, 'layout="inline"')}
-  ${cell(html`<ui-node layout="center" .title=${'Kickoff'} .note=${NOTE} color="teal-4"></ui-node>`, 'layout="center"')}
-  ${cell(html`<ui-node tint .title=${'Kickoff'} .note=${NOTE} color="teal-4"></ui-node>`, 'tint')}
-  ${cell(html`<ui-node clear .title=${'Kickoff'} .note=${NOTE} color="teal-4"></ui-node>`, 'clear')}
+  ${cell(html`<mini-node .title=${'Kickoff'} .note=${NOTE} color="teal-4"></mini-node>`, 'layout="stack"')}
+  ${cell(html`<mini-node layout="inline" .title=${'Kickoff'} .note=${NOTE} color="teal-4"></mini-node>`, 'layout="inline"')}
+  ${cell(html`<mini-node layout="center" .title=${'Kickoff'} .note=${NOTE} color="teal-4"></mini-node>`, 'layout="center"')}
+  ${cell(html`<mini-node tint .title=${'Kickoff'} .note=${NOTE} color="teal-4"></mini-node>`, 'tint')}
+  ${cell(html`<mini-node clear .title=${'Kickoff'} .note=${NOTE} color="teal-4"></mini-node>`, 'clear')}
   ${cell(
-    html`<ui-node size="compact" tint .title=${'Kickoff'} icon="flag" .subline=${[textChip('Nov 22 – Nov 23')]} .note=${NOTE} color="teal-4"></ui-node>`,
+    html`<mini-node size="compact" tint .title=${'Kickoff'} icon="flag" .subline=${[textChip('Nov 22 – Nov 23')]} .note=${NOTE} color="teal-4"></mini-node>`,
     'size="compact" tint · subline',
   )}
   ${cell(
-    html`<ui-node layout="inline" note-view="line" .title=${'Kickoff'} .badges=${[dateChip({ start: day(1) })]} .note=${'Agenda\nOwners\nFirst dates'} color="teal-4"></ui-node>`,
+    html`<mini-node layout="inline" note-view="line" .title=${'Kickoff'} .badges=${[dateChip({ start: day(1) })]} .note=${'Agenda\nOwners\nFirst dates'} color="teal-4"></mini-node>`,
     'note-view="line" · badges',
   )}
-  ${cell(html`<ui-node selected .title=${'Kickoff'} .note=${NOTE} color="teal-4"></ui-node>`, 'selected')}
+  ${cell(html`<mini-node selected .title=${'Kickoff'} .note=${NOTE} color="teal-4"></mini-node>`, 'selected')}
 </div>`
 
 const markers = () => html`<div class="ks-nodes">
-  ${cell(html`<ui-node layout="inline" marker="bullet" .title=${'A bullet'} color="purple-4"></ui-node>`, 'marker="bullet"')}
-  ${cell(html`<ui-node layout="inline" marker="number" .number=${2} .title=${'A number'} color="purple-4"></ui-node>`, 'marker="number"')}
+  ${cell(html`<mini-node layout="inline" marker="bullet" .title=${'A bullet'} color="purple-4"></mini-node>`, 'marker="bullet"')}
+  ${cell(html`<mini-node layout="inline" marker="number" .number=${2} .title=${'A number'} color="purple-4"></mini-node>`, 'marker="number"')}
   ${cell(
-    html`<div class="vstack" style="gap: 6px">
+    html`<div class="mini-vstack" style="gap: 6px">
       ${(['todo', 'doing', 'done'] as CheckState[]).map(
         (s) =>
-          html`<ui-node layout="inline" size="compact" marker="check" .status=${s} .title=${s} color="purple-4"></ui-node>`,
+          html`<mini-node layout="inline" size="compact" marker="check" .status=${s} .title=${s} color="purple-4"></mini-node>`,
       )}
     </div>`,
     'marker="check" · .status',
   )}
-  ${cell(html`<ui-node icon="rocket" .title=${'An icon only'} color="purple-4"></ui-node>`, 'icon')}
+  ${cell(html`<mini-node icon="rocket" .title=${'An icon only'} color="purple-4"></mini-node>`, 'icon')}
   ${cell(
-    html`<div class="vstack" style="gap: 6px">
-      <ui-node layout="inline" marker="icon" marker-icon="link" icon="book-open" .title=${'A link, with its own icon'} color="purple-4"></ui-node>
-      <ui-node layout="inline" marker="icon" marker-icon="flag" .title=${'A milestone'} color="purple-4"></ui-node>
+    html`<div class="mini-vstack" style="gap: 6px">
+      <mini-node layout="inline" marker="icon" marker-icon="link" icon="book-open" .title=${'A link, with its own icon'} color="purple-4"></mini-node>
+      <mini-node layout="inline" marker="icon" marker-icon="flag" .title=${'A milestone'} color="purple-4"></mini-node>
     </div>`,
     'marker="icon" · marker-icon · icon',
   )}
 </div>`
 
 const regions = () => html`<div class="ks-nodes">
-  ${cell(html`<ui-node .overline=${[textChip('Launch plan · Research')]} .title=${'Kickoff'} color="orange-4"></ui-node>`, 'overline (text)')}
-  ${cell(html`<ui-node overline-border .overline=${tagChips(['team', 'q1'])} .title=${'Kickoff'} color="orange-4"></ui-node>`, 'overline-border · tags')}
+  ${cell(html`<mini-node .overline=${[textChip('Launch plan · Research')]} .title=${'Kickoff'} color="orange-4"></mini-node>`, 'overline (text)')}
+  ${cell(html`<mini-node overline-border .overline=${tagChips(['team', 'q1'])} .title=${'Kickoff'} color="orange-4"></mini-node>`, 'overline-border · tags')}
   ${cell(
-    html`<ui-node .title=${'Kickoff'} .badges=${[dateChip({ start: day(1) }, { tone: 'soon' })]} .subline=${[textChip('Room 4')]} color="orange-4"></ui-node>`,
+    html`<mini-node .title=${'Kickoff'} .badges=${[dateChip({ start: day(1) }, { tone: 'soon' })]} .subline=${[textChip('Room 4')]} color="orange-4"></mini-node>`,
     'badges (soon) · subline',
   )}
   ${cell(
-    html`<ui-node .title=${'Kickoff'} .chips=${[...tagChips(['team']), { label: 'High', kind: 'priority', tone: 'accent' }, { label: 'Overdue', tone: 'overdue' }]} color="orange-4"></ui-node>`,
+    html`<mini-node .title=${'Kickoff'} .chips=${[...tagChips(['team']), { label: 'High', kind: 'priority', tone: 'accent' }, { label: 'Overdue', tone: 'overdue' }]} color="orange-4"></mini-node>`,
     'chips · tones',
   )}
   ${cell(
-    html`<ui-node overline-border .overline=${[dateChip({ start: day(3) }, { look: 'outline' })]} .badges=${tagChips(['v1'], 'text')} marker="check" .title=${'Ship beta'} color="green-4"></ui-node>`,
+    html`<mini-node overline-border .overline=${[dateChip({ start: day(3) }, { look: 'outline' })]} .badges=${tagChips(['v1'], 'text')} marker="check" .title=${'Ship beta'} color="green-4"></mini-node>`,
     'dates on top: date on the border, tags as badges',
   )}
   ${cell(
-    html`<ui-node size="compact" tint .title=${'Build v1'} icon="code" .subline=${[textChip('Nov 26 – Dec 4')]} .note=${'Core timeline\nCard editing'} note-format="plain" color="teal-4">
-      <span slot="end" class="badge">2</span>
-    </ui-node>`,
+    html`<mini-node size="compact" tint .title=${'Build v1'} icon="code" .subline=${[textChip('Nov 26 – Dec 4')]} .note=${'Core timeline\nCard editing'} note-format="plain" color="teal-4">
+      <span slot="end" class="mini-badge">2</span>
+    </mini-node>`,
     'slot end · plain note',
   )}
 </div>`
@@ -219,50 +219,50 @@ const regions = () => html`<div class="ks-nodes">
 const outlineOpen = signal(true)
 const outlineSel = signal('root')
 const outline = () => html`<div class="ks-outline">
-  <ui-node
+  <mini-node
     flush
-    .title=${'indie development'}
+    .title=${'Side projects'}
     icon="rocket"
     color="teal-4"
-    .note=${'Everything is softwarable'}
+    .note=${'Ideas, in an outline'}
     ?selected=${outlineSel.value === 'root'}
     @click=${() => (outlineSel.value = 'root')}
   >
     <button slot="start" class="ks-chev" aria-label="Collapse" @click=${() => (outlineOpen.value = !outlineOpen.value)}>
       ${outlineOpen.value ? '▾' : '▸'}
     </button>
-  </ui-node>
+  </mini-node>
   ${
     outlineOpen.value
       ? html`<div class="ks-outline-kids">
-          <ui-node
+          <mini-node
             flush
             marker="check"
             .status=${'doing'}
             color="red-4"
-            .title=${'Popgon'}
+            .title=${'A puzzle game'}
             .badges=${[dateChip({ start: day(7).slice(0, 7) }, { tone: 'accent' })]}
             .subline=${tagChips(['games'], 'text')}
-            .note=${'Tower Defense game\n- [ ] gameplay/level design'}
+            .note=${'Levels and art\n- [ ] the first ten levels'}
             .chips=${[linkChip('CloudFlare', { id: 'cloudflare' })]}
-            ?selected=${outlineSel.value === 'popgon'}
-            @click=${() => (outlineSel.value = 'popgon')}
+            ?selected=${outlineSel.value === 'game'}
+            @click=${() => (outlineSel.value = 'game')}
             @chip=${(e: Event) => (log.value = `chip ${detail<{ chip: Chip }>(e).chip.kind} → ${detail<{ chip: Chip }>(e).chip.id}`)}
           >
             <button slot="start" class="ks-chev" aria-label="Expand">▸</button>
-          </ui-node>
-          <ui-node
+          </mini-node>
+          <mini-node
             flush
             marker="check"
             color="red-4"
-            .title=${'Timeboard'}
+            .title=${'A planner'}
             .subline=${tagChips(['apps'], 'text')}
             .chips=${[linkChip('Docs', { href: 'https://example.com' })]}
-            ?selected=${outlineSel.value === 'tb'}
-            @click=${() => (outlineSel.value = 'tb')}
+            ?selected=${outlineSel.value === 'planner'}
+            @click=${() => (outlineSel.value = 'planner')}
           >
             <span slot="start" class="ks-chev"></span>
-          </ui-node>
+          </mini-node>
         </div>`
       : null
   }
@@ -279,15 +279,15 @@ const noteEditing = signal(false)
 
 export function nodeSections(section: Section, demo: Demo) {
   return html`${section(
-    'ui-node',
-    '<ui-node>',
-    'One node for every app: a map node, an outline row, a Timeboard event. The app gives it content and chips, and keeps the data, the selection and the editing state; the node reports what the person did.',
+    'mini-node',
+    '<mini-node>',
+    'One node for every app: a map node, an outline row, a board card. The app gives it content and chips, and keeps the data, the selection and the editing state; the node reports what the person did.',
     html`${demo(
       'Try it',
       'editable · state · editing · .parser · @commit @cancel @status @chip …',
       html`<div class="ks-node-board">
         <div class="ks-node-map">${items.value.map((it) => boardNode(it, 'stack'))}</div>
-        <div class="vstack" style="gap: 6px">${items.value.map((it) => boardNode(it, 'inline'))}</div>
+        <div class="mini-vstack" style="gap: 6px">${items.value.map((it) => boardNode(it, 'inline'))}</div>
       </div>`,
       html`<span class="ks-out">${log.value}</span>`,
     )}
@@ -302,14 +302,14 @@ export function nodeSections(section: Section, demo: Demo) {
     ${demo('Regions and slots', '.overline · overline-border · .badges · .subline · .chips · slot', regions())}`,
   )}
   ${section(
-    'ui-title',
-    '<ui-title>',
+    'mini-title',
+    '<mini-title>',
     'A name edited in place, with the same keys as a node’s title: on its own here, as a list’s name.',
     demo(
       'A list name',
       'value · editable · state · select="all"',
       html`<div style="font-size: 20px; font-weight: 700; max-width: 360px">
-        <ui-title
+        <mini-title
           .value=${listName.value}
           editable
           select="all"
@@ -320,24 +320,24 @@ export function nodeSections(section: Section, demo: Demo) {
             listEditing.value = false
           }}
           @cancel=${() => (listEditing.value = false)}
-        ></ui-title>
+        ></mini-title>
       </div>`,
       'Double-click to rename. Enter or Tab saves, Esc cancels.',
     ),
   )}
   ${section(
-    'ui-add-row',
-    '<ui-add-row>',
+    'mini-add-row',
+    '<mini-add-row>',
     'A row to add things by typing, quiet until it’s used. The app’s own controls go at its end.',
     demo(
       'Add a task',
       'placeholder · plus="end" · .parser · slot start · @add',
       html`<div style="max-width: 420px; font-size: 14px">
-        <ui-add-row
+        <mini-add-row
           plus="end"
           .parser=${addParser}
           @add=${(e: Event) => (added.value = [detail<{ value: string }>(e).value, ...added.value].slice(0, 5))}
-          ><button slot="start" type="button" class="ghost" style="border: 0; border-right: 1px solid var(--mini-border); background: none; padding: 0 10px; color: var(--mini-text-muted)">Inbox ▾</button></ui-add-row
+          ><button slot="start" type="button" class="ghost" style="border: 0; border-right: 1px solid var(--mini-border); background: none; padding: 0 10px; color: var(--mini-text-muted)">Inbox ▾</button></mini-add-row
         >
         <ul style="margin: 8px 0 0; padding-left: 20px; color: var(--mini-text-muted)">
           ${added.value.map((t) => html`<li>${t}</li>`)}
@@ -347,14 +347,14 @@ export function nodeSections(section: Section, demo: Demo) {
     ),
   )}
   ${section(
-    'ui-note',
-    '<ui-note>',
+    'mini-note',
+    '<mini-note>',
     'A note: markdown in preview (tasks tick without editing), and a light editor with list help, ⌘B ⌘I ⌘K and a toolbar.',
     demo(
       'Markdown',
       'value · editable · state · toolbar · @change',
       html`<div style="max-width: 420px; font-size: 14px">
-        <ui-note
+        <mini-note
           .value=${noteText.value}
           editable
           toolbar
@@ -366,7 +366,7 @@ export function nodeSections(section: Section, demo: Demo) {
             noteEditing.value = false
           }}
           @cancel=${() => (noteEditing.value = false)}
-        ></ui-note>
+        ></mini-note>
       </div>`,
       'Double-click to edit. Enter saves; Shift+Enter is a new line (lists carry on); Esc cancels.',
     ),

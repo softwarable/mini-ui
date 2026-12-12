@@ -5,7 +5,7 @@ import './title'
 
 const tick = () => new Promise((r) => setTimeout(r, 0))
 async function title(props: Partial<Title> = {}) {
-  const el = document.createElement('ui-title') as Title
+  const el = document.createElement('mini-title') as Title
   Object.assign(el, props)
   document.body.appendChild(el)
   await tick()
@@ -30,7 +30,7 @@ afterEach(() => {
   document.body.textContent = ''
 })
 
-describe('<ui-title>', () => {
+describe('<mini-title>', () => {
   it('shows the value, or the placeholder when empty', async () => {
     const t = await title({ value: 'Kickoff' })
     expect(t.view().textContent).toBe('Kickoff')
