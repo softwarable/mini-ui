@@ -19,7 +19,8 @@ const JS: [name: string, entry: string, budget: number][] = [
   // the add row shares the title's editing code (marks, selection, plain-text paste)
   ['mini-ui/add-row', src('add-row.ts'), 5],
   ['mini-ui/icon-picker (with the catalogue)', src('icon-picker.ts'), 14],
-  ['mini-ui/icons (with the catalogue)', src('icons.ts'), 12],
+  // the catalogue (about 10) and the control icons
+  ['mini-ui/icons (with the catalogue)', src('icons.ts'), 13],
   ['mini-ui/textedit', src('textedit.ts'), 4],
   // the md editor carries the markdown renderer and its plain-text editor; the rich editor loads later
   ['mini-ui/md-editor', src('md-editor.ts'), 8],
@@ -94,6 +95,14 @@ try {
     row(name, now, budget)
     if (later) row('  loaded later (the editor)', later, LATER_BUDGET)
   }
+
+  // the control icons alone: drawn with controlIcon(), they leave the item icons' catalogue out
+  const controls = join(out, 'control-icons.ts')
+  writeFileSync(
+    controls,
+    `export { X, Plus, ChevronDown, Search, controlIcon } from ${JSON.stringify(src('icons.ts'))}`,
+  )
+  row('mini-ui/icons: control icons, no catalogue', (await measure('control-icons', controls)).now, 1.5)
 
   const typical = join(out, 'typical.ts')
   writeFileSync(

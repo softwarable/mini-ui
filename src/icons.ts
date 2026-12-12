@@ -9,6 +9,33 @@ import { unsafeHTML } from 'mini'
 export { ICON_ALIASES, ICON_GROUPS, ICON_WORDS, ITEM_ICONS } from './icon-catalogue'
 export type { IconNode } from './generated/lucide'
 
+// Icons for an app's own controls, by their Lucide names, so an app needs no icon package for these: × + − ✓, the
+// chevrons, search, settings, trash, pencil, more (⋯ ⋮), menu, copy, download, upload, external link. Draw them with
+// controlIcon(), which leaves the item icons' catalogue out (icon() takes names too, so it carries it).
+export {
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Copy,
+  Download,
+  Ellipsis,
+  EllipsisVertical,
+  ExternalLink,
+  Menu,
+  Minus,
+  Pencil,
+  Plus,
+  Search,
+  Settings,
+  Trash2,
+  Upload,
+  X,
+} from './generated/lucide'
+/** A Lucide icon (a control icon above, or any other) for mini templates, without the item icons' catalogue. */
+export { nodeIcon as controlIcon, nodeSvg as controlIconSvg } from './lib/svg'
+
 /** A Lucide icon, or an item icon's name. */
 export type IconRef = IconNode | string | null | undefined
 

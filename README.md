@@ -38,7 +38,7 @@ mini-ui is pinned by tag, like mini, and needs mini v0.5.0 or later beside it:
 ```json
 "dependencies": {
   "mini": "github:softwarable/mini_ts#v0.5.0",
-  "mini-ui": "github:softwarable/mini-ui#v0.1.1"
+  "mini-ui": "github:softwarable/mini-ui#v0.2.0"
 }
 ```
 
@@ -540,24 +540,28 @@ which vary a little by browser.
 ### Icons
 
 Lucide's line icons (https://lucide.dev, ISC licence). The ones mini-ui uses are copied into
-`src/generated/lucide.ts` (with Lucide's licence), so it needs no icon package. Two kinds:
+`src/generated/lucide.ts` (with Lucide's licence), so it needs no icon package. Import them from `mini-ui/icons`.
+Two kinds:
 
-Import them from `mini-ui/icons` (`import { icon } from 'mini-ui/icons'`). That carries the item icons' catalogue
-(about 10 KB gzipped); the components draw their own icons without it.
-
-- **Icons for an app's own controls**: any Lucide icon. Import it from `lucide` in the app, then `icon(Plus, 16)`.
+- **Icons for an app's own controls**: the everyday ones are in `mini-ui/icons` under their Lucide names (`X`, `Plus`,
+  `Minus`, `Check`, `ChevronDown`, `ChevronUp`, `ChevronLeft`, `ChevronRight`, `Search`, `Settings`, `Trash2`,
+  `Pencil`, `Ellipsis`, `EllipsisVertical`, `Menu`, `Copy`, `Download`, `Upload`, `ExternalLink`), so a project needs
+  no icon package for them. Draw them with `controlIcon()`, which leaves the item icons' catalogue out (half a KB for a
+  few icons): `import { X, controlIcon } from 'mini-ui/icons'`, then `controlIcon(X, 16)`. Any other Lucide icon works
+  the same way, imported from `lucide` in the app.
 - **Item icons**, the ones people pick for an idea or an event and that get saved in their data: the catalogue in
   `icon-catalogue.ts` (132 icons in eight groups: Mark, Status, Work, Money, Tech, Places, Learn & create, Life), drawn
-  by name: `icon(item.icon, 14)`. A name never goes away: when Lucide renames an icon, the old name goes into
+  by name with `icon()` (which carries the catalogue): `icon(item.icon, 14)`. A name never goes away: when Lucide renames an icon, the old name goes into
   `ICON_ALIASES` (`circle-question-mark` draws `circle-help`).
 
-| Export                                                    | What                                                                         |
-| --------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `icon(ref, size?, label?)`                                | An icon for mini templates (`size` 18 by default; `null` leaves it to CSS)   |
-| `iconSvg(ref, size?, label?)`                             | The same as SVG markup ('' for none or an unknown name)                      |
-| `itemIconName(name)`                                      | An item icon's current name (through aliases), or null                       |
-| `ITEM_ICONS`, `ICON_GROUPS`, `ICON_WORDS`, `ICON_ALIASES` | The catalogue: icons by name, the picker's groups, search words, older names |
-| `iconLabel(name)`                                         | `map-pin` → `map pin`                                                        |
+| Export                                                    | What                                                                                                                                                 |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `icon(ref, size?, label?)`                                | An icon for mini templates (`size` 18 by default; `null` leaves it to CSS), by Lucide icon or item icon name; it carries the catalogue (about 10 KB) |
+| `controlIcon(node, size?, label?)`, `controlIconSvg(…)`   | A Lucide icon (a control icon, or any other), without the catalogue                                                                                  |
+| `iconSvg(ref, size?, label?)`                             | The same as SVG markup ('' for none or an unknown name)                                                                                              |
+| `itemIconName(name)`                                      | An item icon's current name (through aliases), or null                                                                                               |
+| `ITEM_ICONS`, `ICON_GROUPS`, `ICON_WORDS`, `ICON_ALIASES` | The catalogue: icons by name, the picker's groups, search words, older names                                                                         |
+| `iconLabel(name)`                                         | `map-pin` → `map pin`                                                                                                                                |
 
 An icon is hidden from screen readers unless it has a `label` (an icon that means something on its own, with no text
 beside it). To add an item icon: import it in `icon-catalogue.ts`, put it in a group (with its search words) and run

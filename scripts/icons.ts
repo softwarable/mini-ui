@@ -6,7 +6,8 @@ import { join } from 'node:path'
 
 const root = join(import.meta.dirname, '..')
 const OUT = join(root, 'src/generated/lucide.ts')
-const IMPORTS = /import\s*(?:type\s*)?\{([^}]*)\}\s*from\s*'(?:\.\.?\/)+generated\/lucide'/g
+// imported, or exported on (the control icons in icons.ts)
+const IMPORTS = /(?:import|export)\s*(?:type\s*)?\{([^}]*)\}\s*from\s*'(?:\.\.?\/)+generated\/lucide'/g
 
 /** Every .ts file under a folder, but not the generated ones. */
 function sources(dir: string): string[] {

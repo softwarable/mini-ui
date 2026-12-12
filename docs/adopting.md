@@ -14,7 +14,7 @@ source of truth.
 ```json
 "dependencies": {
   "mini": "github:softwarable/mini_ts#v0.5.0",
-  "mini-ui": "github:softwarable/mini-ui#v0.1.1"
+  "mini-ui": "github:softwarable/mini-ui#v0.2.0"
 }
 ```
 
@@ -59,6 +59,10 @@ Put `<mini-toast></mini-toast>` and `<mini-dialog></mini-dialog>` in the page on
   or patch it in the project: describe the gap (what's needed, and why) for the mini-ui repo.
 - **The project's own components** with a shadow root list the kit in their styles, ``static styles = [kit, css`…`]``,
   or ``[controls, css`…`]`` for buttons and fields only (`import { controls, kit } from 'mini-ui/kit'`).
+- **Icons:** the everyday control icons (× + − ✓, the chevrons, search, settings, trash, pencil, ⋯, menu, copy,
+  download, upload, external link) come from `mini-ui/icons` under their Lucide names; draw them with `controlIcon()`
+  (`import { X, controlIcon } from 'mini-ui/icons'`), which leaves the item icons' catalogue out. Add `lucide` only
+  for other icons.
 - **Motion and stacking:** use `--mini-duration*`, `--mini-ease*` and `--mini-z-*` for anything the project animates
   or layers, so reduced motion and the stacking order hold.
 - **Browsers:** evergreen, 2024 and later (`light-dark()`, popover, container queries).

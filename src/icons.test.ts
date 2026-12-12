@@ -1,6 +1,34 @@
-import { Plus } from './generated/lucide'
 import { describe, expect, it } from 'vitest'
-import { ICON_ALIASES, ICON_GROUPS, ICON_WORDS, ITEM_ICONS, iconLabel, iconSvg, itemIconName } from './icons'
+import {
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  controlIcon,
+  controlIconSvg,
+  Copy,
+  Download,
+  Ellipsis,
+  EllipsisVertical,
+  ExternalLink,
+  ICON_ALIASES,
+  ICON_GROUPS,
+  ICON_WORDS,
+  iconLabel,
+  iconSvg,
+  ITEM_ICONS,
+  itemIconName,
+  Menu,
+  Minus,
+  Pencil,
+  Plus,
+  Search,
+  Settings,
+  Trash2,
+  Upload,
+  X,
+} from './icons'
 
 describe('the catalogue', () => {
   const grouped = ICON_GROUPS.flatMap(([, names]) => names)
@@ -45,5 +73,42 @@ describe('iconSvg', () => {
     expect(iconSvg(Plus, null)).toMatch(/^<svg viewBox=/)
     expect(iconSvg(Plus, 16, 'Add "a" <b>')).toContain('role="img" aria-label="Add &quot;a&quot; &lt;b&gt;"')
     expect(iconLabel('map-pin')).toBe('map pin')
+  })
+})
+
+describe('control icons', () => {
+  const CONTROLS = {
+    Check,
+    ChevronDown,
+    ChevronLeft,
+    ChevronRight,
+    ChevronUp,
+    Copy,
+    Download,
+    Ellipsis,
+    EllipsisVertical,
+    ExternalLink,
+    Menu,
+    Minus,
+    Pencil,
+    Plus,
+    Search,
+    Settings,
+    Trash2,
+    Upload,
+    X,
+  }
+
+  it('are Lucide’s, each drawn as a line icon', () => {
+    for (const [name, node] of Object.entries(CONTROLS)) {
+      expect(controlIconSvg(node, 16), name).toMatch(/^<svg width="16" height="16" viewBox="0 0 24 24"/)
+      expect(node.length, name).toBeGreaterThan(0)
+    }
+  })
+
+  it('draw with controlIcon() as with icon(), without names (no catalogue)', () => {
+    expect(controlIconSvg(X, 16, 'Close')).toBe(iconSvg(X, 16, 'Close'))
+    expect(controlIconSvg(null)).toBe('')
+    expect(controlIcon(X)).toBeTruthy()
   })
 })
