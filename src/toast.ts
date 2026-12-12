@@ -1,5 +1,6 @@
 // <mini-toast>: a short message at the bottom of the screen, with an optional action ("Undo"). Show one with
-// toast('Saved') or toast('Deleted 3 ideas', { action: 'Undo', onAction: undo }).
+// toast('Saved') or toast('Deleted 3 ideas', { action: 'Undo', onAction: undo }). Its colours: --mini-toast-bg and
+// --mini-toast-color (default: the inverted surface, --mini-inverse and --mini-inverse-text).
 import { Component, css, define, html, signal } from 'mini'
 import { base, fadeIn } from './styles'
 
@@ -32,9 +33,9 @@ export function hideToast(): void {
 }
 
 export class Toast extends Component {
-  static override styles =
-    base +
-    fadeIn +
+  static override styles = [
+    base,
+    fadeIn,
     css`
       :host {
         display: contents;
@@ -45,12 +46,12 @@ export class Toast extends Component {
         bottom: calc(24px + env(safe-area-inset-bottom));
         transform: translateX(-50%);
         z-index: 30;
-        background: #1c1917;
-        color: #fafaf9;
+        background: var(--mini-toast-bg, var(--mini-inverse));
+        color: var(--mini-toast-color, var(--mini-inverse-text));
         padding: 9px 14px;
         border-radius: 10px;
         font-size: var(--mini-text-sm);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        box-shadow: var(--mini-shadow-pop);
         animation: mini-fade-in 0.15s ease-out;
       }
       #toast[hidden] {
@@ -69,7 +70,7 @@ export class Toast extends Component {
         font: inherit;
         font-weight: var(--mini-weight-semibold);
         color: inherit;
-        background: rgba(255, 255, 255, 0.14);
+        background: color-mix(in srgb, currentColor 14%, transparent);
         border: 0;
         border-radius: 7px;
         height: 26px;
@@ -77,7 +78,7 @@ export class Toast extends Component {
         cursor: pointer;
       }
       button:hover {
-        background: rgba(255, 255, 255, 0.24);
+        background: color-mix(in srgb, currentColor 24%, transparent);
       }
       /* a finger: the action as tall as a small control (36px) */
       @media (pointer: coarse) {
@@ -85,7 +86,8 @@ export class Toast extends Component {
           height: var(--mini-control-h-sm);
         }
       }
-    `
+    `,
+  ]
 
   override render() {
     const m = toastMessage.value

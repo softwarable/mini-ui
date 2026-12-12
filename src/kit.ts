@@ -1,11 +1,17 @@
-// The kit's CSS (css/kit.css) as text, for a component's shadow styles:
-//   static override styles = kit + css`…the component's own rules…`
-// Components draw inside a shadow root, which a page's stylesheet doesn't reach; the tokens (CSS
-// variables) do, so the kit is added to each component and themed by them.
+// The kit's CSS as text, for a component's shadow styles. Components draw inside a shadow root, which a page's
+// stylesheet doesn't reach; the tokens (CSS variables) do, so the kit is added to a component and themed by them.
+//   static override styles = [kit, css`…the component's own rules…`]       the whole kit (css/kit.css)
+//   static override styles = [controls, css`…`]                            buttons and fields only (css/controls.css)
+// With mini v0.5 or later, each distinct piece of CSS is one stylesheet, parsed once and shared by every component
+// that lists it.
 
-import { kitCss } from './generated/css'
+import { controlsCss, kitCss } from './generated/css'
 
+/** The whole kit: layout, surfaces, controls, prose, utilities. */
 export const kit: string = kitCss
+
+/** The controls' slice of the kit: .mini-btn, .mini-tool, .mini-hit, .mini-field, the focus ring. */
+export const controls: string = controlsCss
 
 /** Clear a joined native date/time field, notifying its existing state/autosave handlers. */
 export function clearDateField(event: Event): void {

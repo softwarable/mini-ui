@@ -14,14 +14,14 @@
 //   long-month         the month's name in full ("November 2026", not "Nov 2026")
 //
 // Events: pick { value } (a day, a month, or null for Clear); shortcut { key }; month { month }.
-// Colours: --mini-date-picked-bg / --mini-date-picked-color (default: the accent, white), --mini-date-range-bg.
+// Colours: --mini-date-picked-bg / --mini-date-picked-color (default: the accent and the text on it), --mini-date-range-bg.
 // Sizes: --mini-date-cell (a day's width, 38px; 1fr fills the width given), --mini-date-cell-height (34px); --mini-date-foot-basis (0%: the buttons
 // under the days share the width equally; auto: each as wide as its label, wrapping onto more lines).
 import { isMonthOnly, monthName, toDate, ym, ymd } from './lib/dates'
 import { ChevronLeft, ChevronRight } from './generated/lucide'
 import { Component, css, define, html, signal } from 'mini'
 import { nodeIcon as icon } from './lib/svg'
-import { base, buttons } from './styles'
+import { controls } from './kit'
 
 export interface DateShortcut {
   key: string
@@ -62,9 +62,8 @@ export class DatePicker extends Component {
   declare endsPicked: boolean
   declare longMonth: boolean
 
-  static override styles =
-    base +
-    buttons +
+  static override styles = [
+    controls,
     css`
       :host {
         display: block;
@@ -80,19 +79,6 @@ export class DatePicker extends Component {
       .head b {
         font-size: var(--mini-text-base);
       }
-      .head button {
-        border: 0;
-        background: transparent;
-        width: 30px;
-        min-width: 0;
-        height: 30px;
-        padding: 0;
-        display: grid;
-        place-items: center;
-      }
-      .head button:hover {
-        background: var(--mini-surface-muted);
-      }
       .days {
         display: grid;
         grid-template-columns: repeat(7, minmax(0, var(--mini-date-cell, 38px)));
@@ -106,6 +92,7 @@ export class DatePicker extends Component {
         padding: 4px 0;
       }
       .d {
+        cursor: pointer;
         border: 0;
         background: transparent;
         height: var(--mini-date-cell-height, 34px);
@@ -141,7 +128,7 @@ export class DatePicker extends Component {
       .d.sel,
       .d.sel:hover {
         background: var(--mini-date-picked-bg, var(--mini-accent));
-        color: var(--mini-date-picked-color, #fff);
+        color: var(--mini-date-picked-color, var(--mini-accent-text));
         border-radius: 17px;
       }
       /* a picked end of a range joins the band: flat on the band's side */
@@ -179,28 +166,17 @@ export class DatePicker extends Component {
         padding-top: 8px;
         border-top: 1px solid var(--mini-border);
       }
-      .foot button {
+      .foot .mini-btn {
         flex: 1 1 var(--mini-date-foot-basis, 0%);
-        background: var(--mini-surface-muted);
-        border: 0;
-        height: 32px;
-        font-size: var(--mini-text-sm);
         padding: 0 6px;
-        white-space: nowrap;
       }
-      .foot button.sel {
+      .foot .mini-btn.sel {
+        border-color: var(--mini-date-picked-bg, var(--mini-accent));
         background: var(--mini-date-picked-bg, var(--mini-accent));
-        color: var(--mini-date-picked-color, #fff);
-      }
-      .foot button.clear {
-        color: #dc2626;
+        color: var(--mini-date-picked-color, var(--mini-accent-text));
       }
       /* a finger: ‹ › and the days 40px (an app's own day height if taller), the buttons under them 44px */
       @media (pointer: coarse) {
-        .head button {
-          width: var(--mini-tool-size);
-          height: var(--mini-tool-size);
-        }
         .d {
           height: max(var(--mini-date-cell-height, 34px), var(--mini-tool-size));
         }
@@ -225,11 +201,12 @@ export class DatePicker extends Component {
         .d.sel.re:not(.rs):hover {
           border-radius: 0 calc(var(--mini-tool-size) / 2) calc(var(--mini-tool-size) / 2) 0;
         }
-        .foot button {
-          height: var(--mini-control-h);
+        .foot .mini-btn {
+          min-height: var(--mini-control-h);
         }
       }
-    `
+    `,
+  ]
 
   /** The month on show when the app doesn't set `month`. */
   #own = signal('')
@@ -281,23 +258,24 @@ export class DatePicker extends Component {
     const pickedMonth = isMonthOnly(this.value) && this.value === month
     const foot = [
       ...(this.shortcuts ?? []).map(
-        (s) => html`<button type="button" @click=${() => this.emit('shortcut', { key: s.key })}>${s.label}</button>`,
+        (s) =>
+          html`<button type="button" class="mini-btn sm" @click=${() => this.emit('shortcut', { key: s.key })}>${s.label}</button>`,
       ),
       this.monthPick
-        ? html`<button type="button" class=${pickedMonth ? 'sel' : ''} @click=${() => this.emit('pick', { value: month })}>
+        ? html`<button type="button" class=${pickedMonth ? 'mini-btn sm sel' : 'mini-btn sm'} @click=${() => this.emit('pick', { value: month })}>
             ${`All of ${monthName(m)}`}
           </button>`
         : null,
       this.clearable && this.value
-        ? html`<button type="button" class="clear" @click=${() => this.emit('pick', { value: null })}>Clear</button>`
+        ? html`<button type="button" class="mini-btn sm danger clear" @click=${() => this.emit('pick', { value: null })}>Clear</button>`
         : null,
     ].filter(Boolean)
     return html`<div class="head">
-        <button type="button" title="Previous month" aria-label="Previous month" @click=${() => this.#go(-1)}>
+        <button type="button" class="mini-tool" title="Previous month" aria-label="Previous month" @click=${() => this.#go(-1)}>
           ${icon(ChevronLeft, 16)}
         </button>
         <b>${(this.longMonth ? fLongMonthYear : fMonthYear).format(first)}</b>
-        <button type="button" title="Next month" aria-label="Next month" @click=${() => this.#go(1)}>
+        <button type="button" class="mini-tool" title="Next month" aria-label="Next month" @click=${() => this.#go(1)}>
           ${icon(ChevronRight, 16)}
         </button>
       </div>

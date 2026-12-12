@@ -32,8 +32,11 @@ export function renderCss(): string {
   return [
     "// Written by scripts/css.ts (pnpm css) from the files in css/: don't edit.",
     '',
-    '/** css/kit.css, with select.css, control-groups.css and check.css in place. */',
+    '/** css/kit.css, with controls.css, select.css, control-groups.css and check.css in place. */',
     `export const kitCss: string = ${literal(minifyCss(inlineCss('kit.css'), 'kit.css'))}`,
+    '',
+    "/** css/controls.css: the controls' slice of the kit (buttons, fields, the focus ring), for a component. */",
+    `export const controlsCss: string = ${literal(minifyCss(inlineCss('controls.css'), 'controls.css'))}`,
     '',
     '/** css/check.css: the three-state checkbox alone. */',
     `export const checkCss: string = ${literal(minifyCss(inlineCss('check.css'), 'check.css'))}`,

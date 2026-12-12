@@ -295,7 +295,7 @@ const buttons = () =>
     'Text buttons, icon buttons, groups and segmented buttons.',
     html`${demo(
       'Buttons',
-      '.mini-btn · .primary · .ghost · .danger · .danger.armed · .sm · [aria-pressed] · [aria-disabled] · :disabled',
+      '.mini-btn · .primary · .ghost · .danger · .danger.armed · .primary.danger · .sm · [aria-pressed] · [aria-disabled] · :disabled',
       html`<div class="mini-vstack">
       <div class="mini-hstack">
         <button class="mini-btn">Default</button>
@@ -303,6 +303,7 @@ const buttons = () =>
         <button class="mini-btn ghost">Ghost</button>
         <button class="mini-btn danger">Danger</button>
         <button class="mini-btn danger armed">Danger, armed</button>
+        <button class="mini-btn primary danger">Delete</button>
       </div>
       <div class="mini-hstack">
         <button class="mini-btn sm">Small</button>
@@ -314,7 +315,7 @@ const buttons = () =>
         <button class="mini-btn" disabled>Disabled</button>
       </div>
     </div>`,
-      'A danger button is "armed" for a second click that confirms.',
+      'A danger button is "armed" for a second click that confirms; a solid one (.primary.danger) confirms something destructive, as a dialog\'s Delete.',
     )}
   ${demo(
     'Icon buttons and links',

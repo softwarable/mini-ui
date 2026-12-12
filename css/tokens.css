@@ -23,6 +23,9 @@
   --mini-ok: light-dark(#2f7d4f, #4cc38a);
   --mini-warn: light-dark(#a46a12, #ffa654);
   --mini-danger: light-dark(#b2392f, #ff6f76);
+  --mini-danger-text: light-dark(#ffffff, #141824); /* text on a danger fill (.mini-btn.primary.danger) */
+  /* what dims the page behind a dialog */
+  --mini-backdrop: light-dark(rgb(15 14 13 / 0.35), rgb(0 0 0 / 0.5));
 
   /* Made from the colours above, so they follow an app's own (and light and dark): see-through, over whatever is
      under them. A fill: the text's colour, faint (a hover, a track, a chip) or stronger (pressed, a handle). The
@@ -36,6 +39,10 @@
   --mini-ok-soft: color-mix(in srgb, var(--mini-ok) 15%, transparent);
   --mini-warn-soft: color-mix(in srgb, var(--mini-warn) 15%, transparent);
   --mini-danger-soft: color-mix(in srgb, var(--mini-danger) 15%, transparent);
+  /* An inverted surface, for what floats over the page and must stand out from it (a toast, a tooltip): the text's
+     colour as the background, the page's as the text, so it follows an app's own colours. */
+  --mini-inverse: var(--mini-text);
+  --mini-inverse-text: var(--mini-bg);
 
   /* a select's arrow, in the muted text color (an image can't follow currentColor or light-dark(): the dark one
      is set below) */

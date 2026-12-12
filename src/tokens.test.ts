@@ -58,7 +58,7 @@ describe('tokens', () => {
 
 describe('touch screens', () => {
   const tokens = read('tokens.css')
-  const kit = read('kit.css')
+  const controls = read('controls.css')
   const touch = (css: string) => css.match(/@media \(pointer: coarse\) \{([\s\S]*?)\n\}/)?.[1] ?? ''
 
   it('make controls and tap areas 44px (36px for small ones, 40px for an icon button)', () => {
@@ -71,12 +71,12 @@ describe('touch screens', () => {
 
   it('give fields 16px text, so iOS doesn’t zoom in on them', () => {
     expect(tokens).toContain('--mini-text-input: 16px;')
-    expect(touch(kit)).toMatch(/\.mini-field,\s*\.mini-field\.sm \{\s*font-size: var\(--mini-text-input\);/)
+    expect(touch(controls)).toMatch(/\.mini-field,\s*\.mini-field\.sm \{\s*font-size: var\(--mini-text-input\);/)
   })
 
   it('size the kit’s controls by the tokens, so they follow', () => {
-    expect(kit).toMatch(/\.mini-tool \{[^}]*width: var\(--mini-tool-size\);\s*height: var\(--mini-tool-size\);/)
-    expect(kit).toMatch(/\.mini-hit::before \{[^}]*inset: min\(0px, \(100% - var\(--mini-hit\)\) \/ 2\);/)
+    expect(controls).toMatch(/\.mini-tool \{[^}]*width: var\(--mini-tool-size\);\s*height: var\(--mini-tool-size\);/)
+    expect(controls).toMatch(/\.mini-hit::before \{[^}]*inset: min\(0px, \(100% - var\(--mini-hit\)\) \/ 2\);/)
     expect(read('check.css')).toMatch(
       /\.mini-check3::before \{[^}]*inset: min\(0px, \(100% - var\(--mini-hit\)\) \/ 2\);/,
     )
@@ -92,5 +92,39 @@ describe('the kit', () => {
     expect(read('kit.css')).toContain('@import "./check.css";')
     expect(read('kit.css')).not.toMatch(/^\.mini-check3 \{/m)
     expect(read('check.css')).toMatch(/^\.mini-check3\.pie \{/m)
+  })
+
+  it('takes the controls from their own file first, which a component can take alone', () => {
+    const kit = read('kit.css')
+    expect(kit.indexOf('@import "./controls.css";')).toBeLessThan(kit.indexOf('@import "./select.css";'))
+    expect(kit).not.toMatch(/^\.mini-btn \{/m)
+    const controls = read('controls.css')
+    for (const rule of [
+      '.mini-btn {',
+      '.mini-btn.primary.danger,',
+      '.mini-tool {',
+      '.mini-field {',
+      ':focus-visible {',
+    ])
+      expect(controls).toContain(rule)
+    // only the controls: no layout, surfaces or prose
+    expect(controls).not.toMatch(/\.mini-(card|stack|prose|split|menu)\b/)
+  })
+})
+
+describe('tokens for what floats over the page', () => {
+  const tokens = read('tokens.css')
+
+  it('give a solid danger fill its own text colour', () => {
+    expect(tokens).toMatch(/--mini-danger-text: light-dark\(/)
+  })
+
+  it('make the inverted surface from the text and the page, so it follows an app’s colours', () => {
+    expect(tokens).toContain('--mini-inverse: var(--mini-text);')
+    expect(tokens).toContain('--mini-inverse-text: var(--mini-bg);')
+  })
+
+  it('dim the page behind a dialog in both themes', () => {
+    expect(tokens).toMatch(/--mini-backdrop: light-dark\(/)
   })
 })

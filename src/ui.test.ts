@@ -48,7 +48,7 @@ describe('confirmDialog', () => {
     expect(root.querySelector('.body')?.textContent).toBe('This cannot be undone.')
     const yes = root.querySelector<HTMLButtonElement>('#yes')
     expect(yes?.textContent?.trim()).toBe('Replace')
-    expect(yes?.className).toBe('danger')
+    expect(yes?.className).toBe('mini-btn primary danger')
     yes?.click()
     expect(await answer).toBe(true)
     await tick()

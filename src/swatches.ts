@@ -25,6 +25,7 @@ export interface Swatch {
   label: string
 }
 
+// the spectrum, on purpose: "any colour", not one of the theme's
 const RAINBOW = 'conic-gradient(#ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444)'
 
 export class Swatches extends Component {
@@ -47,8 +48,8 @@ export class Swatches extends Component {
   declare noneOn: boolean
   declare columns: number
 
-  static override styles =
-    base +
+  static override styles = [
+    base,
     css`
       :host {
         display: flex;
@@ -109,8 +110,8 @@ export class Swatches extends Component {
           linear-gradient(
             135deg,
             transparent 45%,
-            var(--mini-swatch-none-color, #dc2626) 45%,
-            var(--mini-swatch-none-color, #dc2626) 55%,
+            var(--mini-swatch-none-color, var(--mini-danger)) 45%,
+            var(--mini-swatch-none-color, var(--mini-danger)) 55%,
             transparent 55%
           ),
           var(--mini-surface);
@@ -143,7 +144,8 @@ export class Swatches extends Component {
         margin: 3px 0;
         background: var(--mini-border);
       }
-    `
+    `,
+  ]
 
   /** Arrow keys in the grid: to the colour beside, above or below. */
   #onGridKey = (e: KeyboardEvent) => {

@@ -106,8 +106,8 @@ describe('<mini-date-picker>', () => {
     const p = await picker({ value: '2026-11', monthPick: true, clearable: true })
     const foot = [...p.root.querySelectorAll<HTMLButtonElement>('.foot button')]
     expect(foot.map((b) => [b.textContent?.trim(), b.className])).toEqual([
-      ['All of Nov', 'sel'],
-      ['Clear', 'clear'],
+      ['All of Nov', 'mini-btn sm sel'],
+      ['Clear', 'mini-btn sm danger clear'],
     ])
     const empty = await picker({ clearable: true })
     expect(empty.root.querySelector('.foot')).toBeNull()

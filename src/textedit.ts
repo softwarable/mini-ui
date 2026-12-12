@@ -127,8 +127,8 @@ export class TextEdit extends Component {
   declare clickEdit: boolean
   declare parser: TextParser | null
 
-  static override styles =
-    base +
+  static override styles = [
+    base,
     css`
       :host {
         display: block;
@@ -173,7 +173,7 @@ export class TextEdit extends Component {
         background: var(--mini-mark-tag, var(--mini-accent-soft));
       }
       .mirror mark.date {
-        background: var(--mini-mark-date, color-mix(in srgb, var(--mini-warn, #d97706) 24%, transparent));
+        background: var(--mini-mark-date, var(--mini-warn-soft));
       }
       /* The field: a block (an empty inline one has no line for Safari to put a caret on), and selectable even where
          the app's row isn't (Safari won't focus or place a caret in text under user-select: none; Chrome does). */
@@ -191,7 +191,8 @@ export class TextEdit extends Component {
         content: attr(data-ph);
         color: var(--mini-text-muted);
       }
-    `
+    `,
+  ]
 
   #editing = false
   #done = false

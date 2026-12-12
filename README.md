@@ -31,11 +31,11 @@ Every class and component, live: `pnpm dev` (the demo page, `demo/`).
 
 ## Installing
 
-mini-ui is pinned by tag, like mini, and needs mini v0.4.0 or later beside it:
+mini-ui is pinned by tag, like mini, and needs mini v0.5.0 or later beside it:
 
 ```json
 "dependencies": {
-  "mini": "github:softwarable/mini_ts#v0.4.0",
+  "mini": "github:softwarable/mini_ts#v0.5.0",
   "mini-ui": "github:softwarable/mini-ui#v0.1.0"
 }
 ```
@@ -77,15 +77,22 @@ if (
 }
 ```
 
-**Your own components with a shadow root** (mini's default) add the kit to their styles, then only what's their own:
+**Your own components with a shadow root** (mini's default) list the kit in their styles, then only what's their own.
+`kit` is the whole kit; `controls` only its buttons, fields and focus ring (what mini-ui's own components use):
 
 ```ts
-import { kit } from 'mini-ui/kit'
+import { controls, kit } from 'mini-ui/kit'
 
 class MyCard extends Component {
-  static styles = kit + css`.total { font-weight: 600 }`
+  static styles = [kit, css`.total { font-weight: 600 }`]
+}
+class MyForm extends Component {
+  static styles = [controls, css`form { display: grid; gap: 8px }`]
 }
 ```
+
+Each distinct piece of CSS in those lists is one stylesheet, parsed once and shared by every component that lists it
+(mini v0.5.0 and later), so twenty components with the kit cost what one does.
 
 **In light DOM** (a page, or `static shadow = false`) load the kit as a page stylesheet instead; the same classes
 apply:
@@ -121,7 +128,8 @@ The full list, with what each is for, is at the top of `css/kit.css`. In short:
   (`--mini-col-min`), `.mini-cols-2`, `.mini-cols-3`, `.mini-split` (`.split-side`, `.split-main`, `.split-back`,
   `data-view`), `.mini-split-end`.
 - **Surfaces**: `.mini-card` (`.flush`, `.mini-card-head`, `.mini-card-body`), `.mini-list`.
-- **Controls**: `.mini-btn` (`.primary`, `.ghost`, `.danger`, `.danger.armed`, `.sm`, `[aria-pressed]`),
+- **Controls** (`css/controls.css`, the slice components take): `.mini-btn` (`.primary`, `.ghost`, `.danger`,
+  `.danger.armed`, `.primary.danger` (solid: a destructive confirm), `.sm`, `[aria-pressed]`),
   `.mini-tool`, `.mini-linkbtn`, `.mini-hit`, `.mini-field` (`.sm`), `label.mini-label`,
   `fieldset.mini-group > legend.mini-label`, `input.mini-switch`, `.mini-check3` (`.pie`), `.mini-seg`,
   `.mini-btn-group`, `.mini-input-group` (`.mini-input-group-text`, `.clear-field`), `.mini-stats > .mini-stat`
@@ -170,12 +178,15 @@ so the scale runs dark to light.
 ## Tokens
 
 - **Colours**: `bg`, `surface`, `surface-muted` (hover, wells), `text`, `text-muted`, `border`, `accent`,
-  `accent-text`, `ok`, `warn`, `danger`. Each is written once as `light-dark(light, dark)`.
+  `accent-text`, `ok`, `warn`, `danger`, `danger-text` (text on a danger fill), and `backdrop` (what dims the page
+  behind a dialog). Each is written once as `light-dark(light, dark)`.
 - **Made from them** (see-through, so they work over any background, and they follow an app's own colours):
   - `--mini-fill` (the text's colour at 7%: a hover, a track, a chip) and `--mini-fill-strong` (12%: pressed, a handle);
   - `--mini-accent-faint` (8%: a hover in the accent), `--mini-accent-soft` (15%: selected, pressed, a focus ring, a
     badge) and `--mini-accent-line` (40%: a border, a ring, a bar);
-  - `--mini-ok-soft`, `--mini-warn-soft`, `--mini-danger-soft` (15%: a badge or a note in that status).
+  - `--mini-ok-soft`, `--mini-warn-soft`, `--mini-danger-soft` (15%: a badge or a note in that status);
+  - `--mini-inverse` and `--mini-inverse-text`: an inverted surface (the text's colour behind the page's), for what
+    floats over the page and must stand out from it: a toast, a tooltip.
 
   Use these rather than a `color-mix()` of your own, so the same tint looks the same everywhere. They're worked out
   on `:root`: an app sets the colours they're made from there (its theme file), not on an element inside the page.
@@ -238,13 +249,13 @@ Those can start from the tokens.
 
 ### `<mini-toast>` and `<mini-dialog>`
 
-| Element / export                          | What                                                                                                                                                                                                                                                       |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<mini-toast>`, `toast(text, options?)`   | A short message at the bottom of the screen. Options: `action` (a button such as "Undo") and `onAction`; `ms` (2.6 s, or 5 s with an action; 0 keeps it until `hideToast()` or another toast). A number is `ms`                                            |
-| `hideToast()`                             | Hide the toast now                                                                                                                                                                                                                                         |
-| `<mini-dialog>`, `confirmDialog(options)` | "Are you sure?" in the page. Resolves `true` when confirmed. Enter confirms (the button has focus); Esc or a click outside cancels. While it's open, Tab moves between its two buttons only and Esc works wherever focus is. `danger` makes the button red |
-| `isDialogOpen()`, `closeDialog(ok)`       | For keyboard handlers that should pause while a question is open                                                                                                                                                                                           |
-| `focusedElement()`, `isTyping()`          | The element that really has focus, also inside components' shadow roots; whether someone is typing: an app's shortcuts should stand down then                                                                                                              |
+| Element / export                          | What                                                                                                                                                                                                                                                                                              |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<mini-toast>`, `toast(text, options?)`   | A short message at the bottom of the screen. Options: `action` (a button such as "Undo") and `onAction`; `ms` (2.6 s, or 5 s with an action; 0 keeps it until `hideToast()` or another toast). A number is `ms`. Colours: `--mini-toast-bg`, `--mini-toast-color` (default: the inverted surface) |
+| `hideToast()`                             | Hide the toast now                                                                                                                                                                                                                                                                                |
+| `<mini-dialog>`, `confirmDialog(options)` | "Are you sure?" in the page. Resolves `true` when confirmed. Enter confirms (the button has focus); Esc or a click outside cancels. While it's open, Tab moves between its two buttons only and Esc works wherever focus is. `danger` makes the button solid red                                  |
+| `isDialogOpen()`, `closeDialog(ok)`       | For keyboard handlers that should pause while a question is open                                                                                                                                                                                                                                  |
+| `focusedElement()`, `isTyping()`          | The element that really has focus, also inside components' shadow roots; whether someone is typing: an app's shortcuts should stand down then                                                                                                                                                     |
 
 ### `<mini-date-picker>`
 
@@ -274,7 +285,7 @@ Events: `pick` with `detail.value` (a day, a month, or `null` for Clear), `short
 `detail.month`. Days are buttons, so Tab reaches them and Enter or Space picks one; an app whose shortcuts listen on the
 whole page should leave the picker's keys alone.
 
-Colours: `--mini-date-picked-bg` and `--mini-date-picked-color` (default: the accent, white), `--mini-date-range-bg`.
+Colours: `--mini-date-picked-bg` and `--mini-date-picked-color` (default: the accent and the text on it), `--mini-date-range-bg`.
 Sizes: `--mini-date-cell` (a day's width, 38 px; `1fr` fills the width given), `--mini-date-cell-height` (34 px) and
 `--mini-date-foot-basis` (`0%`: the buttons under the days share a row equally; `auto`: each as wide as its label,
 wrapping as needed).

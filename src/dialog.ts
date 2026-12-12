@@ -2,7 +2,8 @@
 // place). Ask with confirmDialog(); Enter confirms (the confirm button has focus), Esc or a click outside cancels.
 // While it's open, focus stays on its two buttons (Tab moves between them) and Esc cancels wherever focus is.
 import { Component, css, define, html, signal } from 'mini'
-import { base, buttons, fadeIn } from './styles'
+import { controls } from './kit'
+import { fadeIn } from './styles'
 
 export interface ConfirmOptions {
   title: string
@@ -33,10 +34,9 @@ export function closeDialog(ok: boolean): void {
 }
 
 export class Dialog extends Component {
-  static override styles =
-    base +
-    buttons +
-    fadeIn +
+  static override styles = [
+    controls,
+    fadeIn,
     css`
       :host {
         display: contents;
@@ -45,7 +45,7 @@ export class Dialog extends Component {
         position: fixed;
         inset: 0;
         z-index: 20;
-        background: rgba(15, 14, 13, 0.35);
+        background: var(--mini-backdrop);
         display: grid;
         place-items: center;
         animation: mini-fade-in 0.12s ease-out;
@@ -79,11 +79,8 @@ export class Dialog extends Component {
         gap: 8px;
         margin-top: 16px;
       }
-      .buttons button {
-        height: var(--mini-control-h);
-        padding: 0 14px;
-      }
-    `
+    `,
+  ]
   #wasOpen = false
 
   override render() {
@@ -100,8 +97,8 @@ export class Dialog extends Component {
         <div class="title" id="title">${r?.title}</div>
         ${r?.body ? html`<div class="body">${r.body}</div>` : null}
         <div class="buttons">
-          <button type="button" id="no" @click=${() => closeDialog(false)}>Cancel</button
-          ><button type="button" id="yes" class=${r?.danger ? 'danger' : ''} @click=${() => closeDialog(true)}>
+          <button type="button" id="no" class="mini-btn" @click=${() => closeDialog(false)}>Cancel</button
+          ><button type="button" id="yes" class=${r?.danger ? 'mini-btn primary danger' : 'mini-btn primary'} @click=${() => closeDialog(true)}>
             ${r?.confirmLabel ?? 'OK'}
           </button>
         </div>

@@ -11,7 +11,7 @@
 // button, 40px), --mini-icon-glyph (the icon in it, 20px), --mini-icon-list-height (before it scrolls, 290px).
 import { Component, css, define, html, signal } from 'mini'
 import { ICON_GROUPS, ICON_WORDS, icon, iconLabel, itemIconName } from './icons'
-import { base, buttons } from './styles'
+import { controls } from './kit'
 
 export class IconPicker extends Component {
   static override props = {
@@ -30,29 +30,12 @@ export class IconPicker extends Component {
   declare nosearch: boolean
   declare noremove: boolean
 
-  static override styles =
-    base +
-    buttons +
+  static override styles = [
+    controls,
     css`
       :host {
         display: block;
         --cell: var(--mini-icon-cell, 40px);
-      }
-      input {
-        font: inherit;
-        font-size: var(--mini-text-sm);
-        color: var(--mini-text);
-        background: var(--mini-surface-muted);
-        border: 1px solid transparent;
-        border-radius: 8px;
-        padding: 7px 9px;
-        font-weight: var(--mini-weight-medium);
-        outline: none;
-        width: 100%;
-      }
-      input:focus {
-        border-color: var(--mini-accent);
-        background: var(--mini-surface);
       }
       .head {
         display: flex;
@@ -61,15 +44,6 @@ export class IconPicker extends Component {
       }
       .search {
         flex: 1;
-      }
-      .remove {
-        background: transparent; /* outlined: a muted fill made it look disabled */
-        border: 1px solid var(--mini-border);
-        color: var(--mini-text);
-        height: auto; /* as tall as the search box beside it */
-      }
-      .remove:hover {
-        background: var(--mini-surface-muted);
       }
       .list {
         max-height: var(--mini-icon-list-height, 290px);
@@ -92,6 +66,7 @@ export class IconPicker extends Component {
         gap: 2px;
       }
       .icons button {
+        cursor: pointer;
         border: 0;
         background: transparent;
         width: var(--cell);
@@ -117,17 +92,14 @@ export class IconPicker extends Component {
         color: var(--mini-text-muted);
         padding: 16px 4px;
       }
-      /* a finger: the search box 44px tall at 16px (iOS zooms in on smaller text), the icons 40px (an app's own if bigger) */
+      /* a finger: the icons 40px (an app's own if bigger); the search box grows with the kit's .mini-field */
       @media (pointer: coarse) {
         :host {
           --cell: max(var(--mini-icon-cell, 40px), var(--mini-tool-size));
         }
-        input {
-          min-height: var(--mini-control-h);
-          font-size: var(--mini-text-input);
-        }
       }
-    `
+    `,
+  ]
 
   query = signal('')
 
@@ -180,7 +152,7 @@ export class IconPicker extends Component {
             ${
               search
                 ? html`<input
-                    class="search"
+                    class="mini-field sm search"
                     placeholder="Search icons"
                     autocomplete="off"
                     aria-label="Search icons"
@@ -197,7 +169,7 @@ export class IconPicker extends Component {
                   />`
                 : null
             }
-            ${this.noremove ? null : html`<button type="button" class="remove" @click=${() => this.#pick(null)}>Remove</button>`}
+            ${this.noremove ? null : html`<button type="button" class="mini-btn sm remove" @click=${() => this.#pick(null)}>Remove</button>`}
           </div>`
         : null
     }

@@ -27,8 +27,8 @@ export class Menu extends Component {
   declare open: boolean
   declare anchor: string
 
-  static override styles =
-    base +
+  static override styles = [
+    base,
     css`
       :host {
         display: flex;
@@ -52,7 +52,8 @@ export class Menu extends Component {
           transform: translateY(-4px);
         }
       }
-    `
+    `,
+  ]
 
   #wasOpen = false
 

@@ -239,8 +239,8 @@ export class RichEditor extends Component {
   declare label: string
   declare anchor: string | Element | null
 
-  static override styles =
-    base +
+  static override styles = [
+    base,
     css`
       :host {
         display: block;
@@ -318,7 +318,7 @@ export class RichEditor extends Component {
         background: var(--mini-glass, color-mix(in srgb, var(--mini-surface) 84%, transparent));
         -webkit-backdrop-filter: blur(14px) saturate(1.4);
         backdrop-filter: blur(14px) saturate(1.4);
-        box-shadow: var(--mini-shadow, 0 8px 28px rgb(0 0 0 / 0.14));
+        box-shadow: var(--mini-shadow-pop);
         color: var(--mini-text);
         opacity: 0;
         pointer-events: none;
@@ -545,10 +545,10 @@ export class RichEditor extends Component {
         border-radius: 14px;
         background: var(--mini-surface);
         color: var(--mini-text);
-        box-shadow: var(--mini-shadow, 0 16px 60px rgb(0 0 0 / 0.25));
+        box-shadow: var(--mini-shadow-pop);
       }
       dialog::backdrop {
-        background: rgb(0 0 0 / 0.3);
+        background: var(--mini-backdrop);
       }
       form {
         display: grid;
@@ -593,7 +593,7 @@ export class RichEditor extends Component {
       .acts .primary {
         background: var(--mini-accent);
         border-color: var(--mini-accent);
-        color: var(--mini-accent-text, #fff);
+        color: var(--mini-accent-text);
       }
       .acts .remove {
         margin-right: auto;
@@ -611,7 +611,8 @@ export class RichEditor extends Component {
           font-size: var(--mini-text-input);
         }
       }
-    `
+    `,
+  ]
 
   #mode = signal<'visual' | 'source'>('visual')
   #pressed = signal<Partial<Record<EditorCommand, boolean>>>({})

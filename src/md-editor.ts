@@ -133,8 +133,8 @@ export class MdEditor extends Component {
   declare clickEdit: boolean
   declare engine: (() => MdEngine) | null
 
-  static override styles =
-    base +
+  static override styles = [
+    base,
     css`
       :host {
         display: block;
@@ -305,7 +305,8 @@ export class MdEditor extends Component {
       .text::placeholder {
         color: var(--mini-text-muted);
       }
-    `
+    `,
+  ]
 
   #engine: MdEngine | null = null
   #editing = false

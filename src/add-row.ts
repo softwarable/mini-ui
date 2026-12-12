@@ -34,8 +34,8 @@ export class AddRow extends Component {
   declare plus: 'start' | 'end'
   declare parser: TextParser | null
 
-  static override styles =
-    base +
+  static override styles = [
+    base,
     css`
       :host {
         display: block;
@@ -111,7 +111,7 @@ export class AddRow extends Component {
         background: var(--mini-mark-tag, var(--mini-accent-soft));
       }
       .mirror mark.date {
-        background: var(--mini-mark-date, color-mix(in srgb, var(--mini-warn, #d97706) 24%, transparent));
+        background: var(--mini-mark-date, var(--mini-warn-soft));
       }
       /* a block, selectable even where the app's page isn't (as <mini-textedit>'s field: Safari needs both for a caret) */
       .edit {
@@ -138,7 +138,8 @@ export class AddRow extends Component {
         flex: none;
         align-self: stretch;
       }
-    `
+    `,
+  ]
 
   #ready = false
 

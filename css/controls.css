@@ -1,0 +1,222 @@
+/* The controls' slice of the kit: what a component's shadow root needs to draw buttons and fields as the page does.
+   kit.css imports it (a page gets it with the kit); a component adds it to its styles on its own
+   (`import { controls } from 'mini-ui/kit'`; static styles = [controls, css`…`]), so it doesn't carry the whole kit.
+
+   .mini-btn (.primary .ghost .danger .primary.danger .sm .armed [aria-pressed]) · .mini-tool (an icon button) ·
+   .mini-hit (a small control's tap area) · .mini-field (.sm) · checkboxes and radios in the accent · the focus ring */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: the hidden attribute must win over any class's display */
+  display: none !important;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mini-accent);
+  outline-offset: 2px;
+}
+
+.mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--mini-control-h);
+  padding: 0 12px;
+  border: 1px solid var(--mini-border);
+  border-radius: var(--mini-radius-sm);
+  background: var(--mini-surface);
+  color: var(--mini-text);
+  font-size: var(--mini-text-base);
+  font-weight: var(--mini-weight-medium);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mini-btn:hover {
+  border-color: var(--mini-accent);
+  color: var(--mini-accent);
+}
+
+.mini-btn.primary {
+  border-color: var(--mini-accent);
+  background: var(--mini-accent);
+  color: var(--mini-accent-text);
+  font-weight: var(--mini-weight-semibold);
+}
+
+.mini-btn.primary:hover {
+  filter: brightness(1.08);
+  color: var(--mini-accent-text);
+}
+
+.mini-btn.ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.mini-btn.ghost:hover {
+  background: var(--mini-surface-muted);
+  color: var(--mini-text);
+}
+
+.mini-btn.danger {
+  color: var(--mini-danger);
+}
+
+.mini-btn.danger:hover,
+.mini-btn.danger.armed {
+  border-color: var(--mini-danger);
+  color: var(--mini-danger);
+}
+
+.mini-btn.danger.armed {
+  background: var(--mini-danger-soft);
+}
+
+/* solid red: the button that confirms something destructive (a dialog's Delete) */
+.mini-btn.primary.danger,
+.mini-btn.primary.danger:hover {
+  border-color: var(--mini-danger);
+  background: var(--mini-danger);
+  color: var(--mini-danger-text);
+}
+
+.mini-btn.sm {
+  min-height: var(--mini-control-h-sm);
+  padding: 0 9px;
+  font-size: var(--mini-text-sm);
+}
+
+.mini-btn[popovertarget] {
+  padding-inline-end: var(--mini-space-3);
+}
+
+.mini-btn:disabled,
+.mini-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+  filter: none;
+  border-color: var(--mini-border);
+  color: inherit;
+}
+
+.mini-btn.primary:disabled {
+  border-color: var(--mini-accent);
+  color: var(--mini-accent-text);
+}
+
+.mini-btn.primary.danger:disabled {
+  border-color: var(--mini-danger);
+  color: var(--mini-danger-text);
+}
+
+.mini-btn[aria-pressed="true"] {
+  background: var(--mini-accent-soft);
+  border-color: var(--mini-accent-line);
+  color: var(--mini-accent);
+}
+
+.mini-tool {
+  display: inline-grid;
+  place-items: center;
+  width: var(--mini-tool-size);
+  height: var(--mini-tool-size);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: none;
+  color: var(--mini-text-muted);
+  cursor: pointer;
+}
+
+.mini-tool:hover {
+  background: var(--mini-surface-muted);
+  color: var(--mini-text);
+}
+
+.mini-tool[aria-pressed="true"] {
+  background: var(--mini-accent-soft);
+  color: var(--mini-accent);
+}
+
+.mini-tool:disabled {
+  opacity: 0.35;
+  background: none;
+  cursor: default;
+}
+
+/* A small control (a checkbox, a little icon) that taps as at least --mini-hit across (24px; 44px on a touch screen)
+   but is drawn as it is: an invisible ::before reaches out around it. It takes the element's ::before, and a parent's
+   overflow: hidden cuts it short. .mini-check3 has it already (check.css). */
+:where(.mini-hit) {
+  position: relative;
+}
+
+.mini-hit::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, (100% - var(--mini-hit)) / 2);
+}
+
+.mini-field {
+  display: block;
+  width: 100%;
+  min-height: var(--mini-control-h);
+  padding: 6px 10px;
+  border: 1px solid var(--mini-border);
+  border-radius: var(--mini-radius-sm);
+  background: var(--mini-surface);
+  color: var(--mini-text);
+  font-size: var(--mini-text-md);
+}
+
+.mini-field:focus {
+  border-color: var(--mini-accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--mini-accent-soft);
+}
+
+.mini-field::placeholder {
+  color: var(--mini-text-muted);
+  opacity: 0.8;
+}
+
+textarea.mini-field {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.mini-field.sm {
+  min-height: var(--mini-control-h-sm);
+  padding: 3px 8px;
+  font-size: var(--mini-text-sm);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--mini-accent);
+}
+
+/* Touch screens: fields at 16px (iOS zooms in on a smaller one). */
+@media (pointer: coarse) {
+  .mini-field,
+  .mini-field.sm {
+    font-size: var(--mini-text-input);
+  }
+}

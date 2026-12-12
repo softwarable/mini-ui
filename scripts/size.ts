@@ -88,7 +88,7 @@ const row = (name: string, size: number, budget: number, note = '') => {
 }
 
 try {
-  const kit = ['select.css', 'control-groups.css', 'check.css', 'kit.css'].map(minCss).join('')
+  const kit = ['controls.css', 'select.css', 'control-groups.css', 'check.css', 'kit.css'].map(minCss).join('')
   const css = gz(minCss('tokens.css') + minCss('base.css') + kit)
   row('page CSS (tokens, base, kit)', css, CSS_BUDGET)
 

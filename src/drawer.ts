@@ -39,8 +39,8 @@ export class Drawer extends Component {
   declare keep: string
   declare full: boolean
 
-  static override styles =
-    base +
+  static override styles = [
+    base,
     css`
       :host {
         position: fixed;
@@ -84,7 +84,8 @@ export class Drawer extends Component {
           transition: none;
         }
       }
-    `
+    `,
+  ]
 
   #wasOpen = false
 
