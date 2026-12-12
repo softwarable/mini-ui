@@ -22,3 +22,13 @@ import './drawer'
 import './icon-picker'
 import './menu'
 import './swatches'
+export { focusedElement, isTyping } from './lib/focus'
+export {
+  formatRange,
+  formatWhen,
+  type DateRange,
+  type TitleMark,
+  type TitleParser,
+  type TitleParts,
+  type When,
+} from './lib/when'

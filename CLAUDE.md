@@ -1,0 +1,42 @@
+# mini-ui: maintainer notes
+
+A UI kit for mini (`softwarable/mini_ts`): tokens, a CSS kit and components. Several projects pin it by tag, so it
+stays generic and its public names stay stable.
+
+## Layout
+
+- `css/`: the tokens (`tokens.css`, the palette written in by `pnpm palette`), the page base and the kit (`kit.css`
+  imports `select.css`, `control-groups.css` and `check.css`). The full list of kit classes is at the top of
+  `kit.css`.
+- `src/`: one file per component (`toast.ts`, `menu.ts`, `node.ts`…), the kit and checkbox as text (`kit.ts`,
+  `check.ts`), `theme.ts`, `palette.ts`, `icons.ts` and its catalogue. `index.ts` is the main import: it defines the
+  main elements. Tests sit beside what they test (`*.test.ts`).
+- `src/lib/`: helpers the components need (dates, focus, markdown, date labels and the TitleParser shape).
+- `src/generated/`: written by scripts, never by hand: `css.ts` (`pnpm css`) and `lucide.ts` (`pnpm icons`). A test
+  fails when either is out of date.
+- `test/`: tests across files, and `title-parser.ts`: an example parser for the tests and the demo (not exported).
+- `demo/`: the demo page (`pnpm dev`): every class and component, live. Add each new class or component there.
+- `README.md`: user docs. Update it with every public change.
+
+## Commands
+
+pnpm only. Before a change is done: `pnpm check` (Biome), `pnpm typecheck`, `pnpm test`.
+
+## Rules
+
+- **Generic only.** No app's names, data, defaults or demo content. What differs per app is set by the app: tokens,
+  component variables, properties.
+- **mini is the only runtime dependency** (a peer). Everything else is a dev dependency: Lucide's icons are copied in
+  by `pnpm icons`, with its licence. No code may need Vite to run: no `?inline`, no `import.meta.glob`.
+- **Names:** everything public starts with `mini-`: elements (`<mini-menu>`), variables (`--mini-*`), and kit classes
+  that match on their own (`.mini-btn`). Modifiers and parts that only match together with or inside one of those stay
+  short (`.mini-btn.primary`, `.mini-menu .item`). A component's shadow root keeps its own private class names.
+- **Tokens first.** Use a token wherever one exists: no raw colours or sizes. Don't alias tokens. A component exposes
+  what an app may change as `--mini-<component>-*` variables or `::part()`, and documents them.
+- **Stable names.** A public name (element, attribute, event, variable, class, export) isn't renamed or removed
+  without a new major version. Item icon names are stored in people's data: they never go away (`ICON_ALIASES`).
+- **The markdown format is people's data.** Notes are stored in it, so `src/lib/markdown.ts` keeps reading what it
+  wrote before. Change it only with tests for the old shapes.
+- **Touch and keyboard:** controls are sized by `--mini-control-h`, `--mini-tool-size` and `--mini-hit`, so they grow
+  on touch screens; everything works from the keyboard and has a visible focus ring.
+- **Browsers:** evergreen, 2024 and later (`light-dark()`, popover, container queries).

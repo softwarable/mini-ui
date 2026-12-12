@@ -22,6 +22,7 @@
     "./swatches": "./src/swatches.ts",
     "./icon-picker": "./src/icon-picker.ts",
     "./icons": "./src/icons.ts",
+    "./markdown": "./src/lib/markdown.ts",
     "./kit": "./src/kit.ts",
     "./check": "./src/check.ts",
     "./theme": "./src/theme.ts",
