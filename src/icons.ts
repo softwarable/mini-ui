@@ -34,4 +34,5 @@ export const iconSvg = (icon: IconRef, size: number | null = 18, label?: string)
   nodeSvg(nodeOf(icon), size, label)
 
 /** An icon for use in mini templates. */
-export const icon = (ref: IconRef, size: number | null = 18, label?: string) => unsafeHTML(iconSvg(ref, size, label))
+export const icon = (ref: IconRef, size: number | null = 18, label?: string): ReturnType<typeof unsafeHTML> =>
+  unsafeHTML(iconSvg(ref, size, label))

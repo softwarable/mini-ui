@@ -10,22 +10,86 @@
     "node": ">=22"
   },
   "exports": {
-    ".": "./src/index.ts",
-    "./textedit": "./src/textedit.ts",
-    "./md-editor": "./src/md-editor.ts",
-    "./add-row": "./src/add-row.ts",
-    "./html-editor": "./src/html-editor.ts",
-    "./menu": "./src/menu.ts",
-    "./drawer": "./src/drawer.ts",
-    "./date-picker": "./src/date-picker.ts",
-    "./swatches": "./src/swatches.ts",
-    "./icon-picker": "./src/icon-picker.ts",
-    "./icons": "./src/icons.ts",
-    "./markdown": "./src/lib/markdown.ts",
-    "./kit": "./src/kit.ts",
-    "./check": "./src/check.ts",
-    "./theme": "./src/theme.ts",
-    "./palette": "./src/palette.ts",
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./textedit": {
+      "source": "./src/textedit.ts",
+      "types": "./dist/textedit.d.ts",
+      "import": "./dist/textedit.js"
+    },
+    "./md-editor": {
+      "source": "./src/md-editor.ts",
+      "types": "./dist/md-editor.d.ts",
+      "import": "./dist/md-editor.js"
+    },
+    "./add-row": {
+      "source": "./src/add-row.ts",
+      "types": "./dist/add-row.d.ts",
+      "import": "./dist/add-row.js"
+    },
+    "./html-editor": {
+      "source": "./src/html-editor.ts",
+      "types": "./dist/html-editor.d.ts",
+      "import": "./dist/html-editor.js"
+    },
+    "./menu": {
+      "source": "./src/menu.ts",
+      "types": "./dist/menu.d.ts",
+      "import": "./dist/menu.js"
+    },
+    "./drawer": {
+      "source": "./src/drawer.ts",
+      "types": "./dist/drawer.d.ts",
+      "import": "./dist/drawer.js"
+    },
+    "./date-picker": {
+      "source": "./src/date-picker.ts",
+      "types": "./dist/date-picker.d.ts",
+      "import": "./dist/date-picker.js"
+    },
+    "./swatches": {
+      "source": "./src/swatches.ts",
+      "types": "./dist/swatches.d.ts",
+      "import": "./dist/swatches.js"
+    },
+    "./icon-picker": {
+      "source": "./src/icon-picker.ts",
+      "types": "./dist/icon-picker.d.ts",
+      "import": "./dist/icon-picker.js"
+    },
+    "./icons": {
+      "source": "./src/icons.ts",
+      "types": "./dist/icons.d.ts",
+      "import": "./dist/icons.js"
+    },
+    "./markdown": {
+      "source": "./src/lib/markdown.ts",
+      "types": "./dist/lib/markdown.d.ts",
+      "import": "./dist/markdown.js"
+    },
+    "./kit": {
+      "source": "./src/kit.ts",
+      "types": "./dist/kit.d.ts",
+      "import": "./dist/kit.js"
+    },
+    "./check": {
+      "source": "./src/check.ts",
+      "types": "./dist/check.d.ts",
+      "import": "./dist/check.js"
+    },
+    "./theme": {
+      "source": "./src/theme.ts",
+      "types": "./dist/theme.d.ts",
+      "import": "./dist/theme.js"
+    },
+    "./palette": {
+      "source": "./src/palette.ts",
+      "types": "./dist/palette.d.ts",
+      "import": "./dist/palette.js"
+    },
     "./tokens.css": "./css/tokens.css",
     "./base.css": "./css/base.css",
     "./kit.css": "./css/kit.css",
@@ -34,15 +98,19 @@
   "files": [
     "src",
     "css",
+    "dist",
     "LICENSE",
     "README.md"
   ],
   "scripts": {
     "dev": "vite",
     "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:browser": "vitest run --project browser",
     "typecheck": "tsc --noEmit",
     "check": "biome check .",
     "format": "biome format --write .",
+    "build": "node scripts/build.ts",
     "palette": "node scripts/palette.ts",
     "css": "node scripts/css.ts",
     "icons": "node scripts/icons.ts",
@@ -54,10 +122,12 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.5",
     "@types/node": "^26.6.6",
+    "@vitest/browser-playwright": "^5.1.2",
     "happy-dom": "^21.0.1",
     "lightningcss": "^1.33.0",
     "lucide": "1.73.0",
     "mini": "github:softwarable/mini_ts#v0.5.0",
+    "playwright": "1.59.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vitest": "^5.1.1"

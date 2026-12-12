@@ -29,5 +29,8 @@ export function nodeSvg(node: IconNode | null | undefined, size: number | null =
 }
 
 /** An icon for mini templates. */
-export const nodeIcon = (node: IconNode | null | undefined, size: number | null = 18, label?: string) =>
-  unsafeHTML(nodeSvg(node, size, label))
+export const nodeIcon = (
+  node: IconNode | null | undefined,
+  size: number | null = 18,
+  label?: string,
+): ReturnType<typeof unsafeHTML> => unsafeHTML(nodeSvg(node, size, label))

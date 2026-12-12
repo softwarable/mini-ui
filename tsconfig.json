@@ -14,5 +14,5 @@
     "noEmit": true,
     "customConditions": ["source"]
   },
-  "include": ["src", "test", "scripts", "demo", "vite.config.ts", "vitest.config.ts"]
+  "include": ["src", "test", "tests-browser", "scripts", "demo", "vite.config.ts", "vitest.config.ts"]
 }

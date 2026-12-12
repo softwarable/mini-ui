@@ -15,12 +15,18 @@ stays generic and its public names stay stable.
 - `src/generated/`: written by scripts, never by hand: `css.ts` (`pnpm css`) and `lucide.ts` (`pnpm icons`). A test
   fails when either is out of date.
 - `test/`: tests across files, and `text-parser.ts`: an example parser for the tests and the demo (not exported).
+- `tests-browser/`: tests in real browsers (Vitest browser mode, Playwright: Chromium and WebKit) for what happy-dom
+  can't show: shared stylesheets, the mini layer, computed styles and colours, the native dialog and popover, focus.
+  Playwright is pinned to an exact version to match its installed browsers: bump it only on purpose, then
+  `pnpm exec playwright install chromium webkit`.
 - `demo/`: the demo page (`pnpm dev`): every class and component, live. Add each new class or component there.
 - `README.md`: user docs. Update it with every public change.
 
 ## Commands
 
-pnpm only. Before a change is done: `pnpm check` (Biome), `pnpm typecheck`, `pnpm test`, `pnpm size`.
+pnpm only. Before a change is done: `pnpm check` (Biome), `pnpm typecheck`, `pnpm test` (unit and browser),
+`pnpm size`, `pnpm build`. CI (`.github/workflows/ci.yml`) runs the same. A style or a behaviour only a browser shows
+gets a test in `tests-browser/`.
 
 `pnpm size` holds the budgets (in `scripts/size.ts`, listed in the README). Mention any import that grows by more
 than 0.5 KB gzipped; raise a budget only on purpose, with the reason beside it.

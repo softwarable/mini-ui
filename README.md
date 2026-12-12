@@ -42,6 +42,8 @@ mini-ui is pinned by tag, like mini, and needs mini v0.5.0 or later beside it:
 
 Both are TypeScript source (their `source` export). A bundler reads it with that condition: in Vite,
 `resolve: { conditions: ['source', ...defaultClientConditions] }`; in TypeScript, `"customConditions": ["source"]`.
+`pnpm build` writes `dist/` (JavaScript and `.d.ts` files, the `import` and `types` exports) for what can't read the
+source; like mini's, it isn't in git, so a project that installs from GitHub uses the source.
 
 ## Using it
 
@@ -586,14 +588,15 @@ stop them at the picker.
 ## Working on it
 
 ```sh
-pnpm dev         # the demo page
-pnpm test        # Vitest (happy-dom)
+pnpm dev        # the demo page
+pnpm test       # all the tests: test:unit (a simulated DOM, most of them) and test:browser (Chromium, WebKit)
+pnpm build      # dist/: the JavaScript and the type declarations
 pnpm typecheck
-pnpm check       # Biome
-pnpm css         # after changing a file in css/: writes src/generated/css.ts
-pnpm icons       # after importing another Lucide icon: writes src/generated/lucide.ts
-pnpm palette     # after changing the palette's numbers: writes them into css/tokens.css
-pnpm size        # what each import costs a page, against its budget
+pnpm check      # Biome
+pnpm css        # after changing a file in css/: writes src/generated/css.ts
+pnpm icons      # after importing another Lucide icon: writes src/generated/lucide.ts
+pnpm palette    # after changing the palette's numbers: writes them into css/tokens.css
+pnpm size       # what each import costs a page, against its budget
 ```
 
 ## Size
