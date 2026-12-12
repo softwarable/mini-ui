@@ -38,7 +38,7 @@ mini-ui is pinned by tag, like mini, and needs mini v0.5.0 or later beside it:
 ```json
 "dependencies": {
   "mini": "github:softwarable/mini_ts#v0.5.0",
-  "mini-ui": "github:softwarable/mini-ui#v0.2.1"
+  "mini-ui": "github:softwarable/mini-ui#v0.3.0"
 }
 ```
 
@@ -376,13 +376,19 @@ html`<button id="more" aria-haspopup="menu" @click=${() => (open.value = !open.v
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `open`               | Shows it. Closed, it's `display: none` whatever the app's CSS says, so its items can't be tabbed to                                                                          |
 | `anchor`             | The button that opens it, as a CSS selector looked up from the menu's parent outwards (`.more` finds the one in the same list). Without it: the element just before the menu |
+| `placement`          | `anchor` (default): in the top layer, at the anchor; `none`: in the page, where the app's CSS puts it                                                                        |
 
 While it's open: a press outside it (and outside the anchor) closes it; Escape closes it before the page's own Escape
 sees it, and puts focus back on the anchor; ↓ ↑ Home End move between the items (from the anchor too), wrapping;
 Tab away closes it. Opened from the keyboard (the anchor has a focus ring), focus starts on the first item. Activating
 an item with `role="menuitem"` closes it; other controls in it (a switch, a row of colours) leave it open. Each close
 sends `close` with `detail.reason` (`outside`, `escape`, `blur`, `pick`), and the anchor's `aria-expanded` follows
-`open`. It fades in. The app places it (under its button, say, or fixed in a corner).
+`open`. It fades in.
+
+It opens in the top layer (the browser's popover), so no `overflow: hidden` around it cuts it and no z-index is
+needed, placed at its anchor: under it, over it when there's no room below, always inside the window, and kept there as
+the page scrolls. With `placement="none"` it's an element in the page instead, placed by the app's own CSS (fixed in
+a corner, say); `--mini-z-menu` stacks it then.
 
 ### `<mini-drawer>`
 

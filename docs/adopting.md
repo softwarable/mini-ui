@@ -14,7 +14,7 @@ source of truth.
 ```json
 "dependencies": {
   "mini": "github:softwarable/mini_ts#v0.5.0",
-  "mini-ui": "github:softwarable/mini-ui#v0.2.1"
+  "mini-ui": "github:softwarable/mini-ui#v0.3.0"
 }
 ```
 

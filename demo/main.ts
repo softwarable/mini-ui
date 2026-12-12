@@ -928,7 +928,7 @@ const uiMenu = () =>
     "A pop-up menu around the app's own items; the menu brings the frame and the keyboard.",
     demo(
       'Menu',
-      '<mini-menu .open anchor> · role="menuitem" · close event',
+      '<mini-menu .open anchor placement> · role="menuitem" · close event',
       html`<div class="ks-menu-wrap">
         <button class="mini-btn" aria-haspopup="menu" @click=${() => (menuOpen.value = !menuOpen.value)}>${ki(Ellipsis)} Options</button>
         <mini-menu .open=${menuOpen.value} @close=${() => (menuOpen.value = false)}>
