@@ -144,6 +144,15 @@ export class DatePicker extends Component {
         color: var(--mini-date-picked-color, #fff);
         border-radius: 17px;
       }
+      /* a picked end of a range joins the band: flat on the band's side */
+      .d.sel.rs:not(.re),
+      .d.sel.rs:not(.re):hover {
+        border-radius: 17px 0 0 17px;
+      }
+      .d.sel.re:not(.rs),
+      .d.sel.re:not(.rs):hover {
+        border-radius: 0 17px 17px 0;
+      }
       /* ends-picked: rounded squares; the range's start rounded on the left, its end on the right, the band between */
       :host([ends-picked]) .d:not(.sel):not(:disabled):hover,
       :host([ends-picked]) .d.sel,
@@ -207,6 +216,14 @@ export class DatePicker extends Component {
         .d.re {
           border-top-right-radius: calc(var(--mini-tool-size) / 2);
           border-bottom-right-radius: calc(var(--mini-tool-size) / 2);
+        }
+        .d.sel.rs:not(.re),
+        .d.sel.rs:not(.re):hover {
+          border-radius: calc(var(--mini-tool-size) / 2) 0 0 calc(var(--mini-tool-size) / 2);
+        }
+        .d.sel.re:not(.rs),
+        .d.sel.re:not(.rs):hover {
+          border-radius: 0 calc(var(--mini-tool-size) / 2) calc(var(--mini-tool-size) / 2) 0;
         }
         .foot button {
           height: var(--mini-control-h);
