@@ -1,0 +1,120 @@
+// pnpm size: what each part of mini-ui costs a page, minified and gzipped, against its budget. Each entry is built on
+// its own, as an app's bundler would (mini left out: the app has it already); what loads later (the editor, which a
+// note loads the first time it's edited) is counted apart. Fails when anything is over budget.
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
+import { transform } from 'lightningcss'
+import { build } from 'vite'
+
+const root = join(import.meta.dirname, '..')
+const src = (file: string) => join(root, 'src', file)
+
+/** Budgets in KB, gzipped. */
+const JS: [name: string, entry: string, budget: number][] = [
+  ['mini-ui (toast, dialog, menu, drawer)', src('index.ts'), 8],
+  ['mini-ui/date-picker', src('date-picker.ts'), 4],
+  ['mini-ui/swatches', src('swatches.ts'), 4],
+  // the add row shares the title's editing code (marks, selection, plain-text paste)
+  ['mini-ui/add-row', src('add-row.ts'), 5],
+  ['mini-ui/icon-picker (with the catalogue)', src('icon-picker.ts'), 14],
+  ['mini-ui/icons (with the catalogue)', src('icons.ts'), 12],
+  // about 10 of it is the item icons' catalogue, which the node needs to draw an icon by name; 15 without it
+  ['mini-ui/node (title, note; item icons)', src('node.ts'), 26],
+  ['mini-ui/editor', src('editor.ts'), 20],
+  ['mini-ui/kit (the kit as text)', src('kit.ts'), 5],
+  ['mini-ui/check', src('check.ts'), 2],
+  ['mini-ui/theme', src('theme.ts'), 1.5],
+  ['mini-ui/palette', src('palette.ts'), 3],
+  ['mini-ui/markdown', src('lib/markdown.ts'), 2],
+]
+const LATER_BUDGET = 20 // what an entry loads on demand (the note's editor)
+const CSS_BUDGET = 8 // tokens.css + base.css + kit.css
+const TYPICAL_BUDGET = 20 // the page CSS + the main import + the date picker + swatches
+
+const gz = (b: Buffer | string) => gzipSync(b, { level: 9 }).length / 1024
+const minCss = (file: string) =>
+  transform({
+    filename: file,
+    code: readFileSync(join(root, 'css', file)),
+    minify: true,
+    // kit.css's @imports are bundled by the page's bundler; here, by hand
+  }).code.toString()
+
+const out = mkdtempSync(join(tmpdir(), 'mini-ui-size-'))
+
+/** What the entry loads at once (its file and the chunks it imports statically) and what it loads later (dynamic
+ *  imports), gzipped KB. Built as an app's production build is (not Vite's library mode, which leaves ES output
+ *  unminified). */
+async function measure(name: string, entry: string): Promise<{ now: number; later: number }> {
+  const dir = join(out, name.replace(/\W+/g, '-'))
+  await build({
+    logLevel: 'silent',
+    configFile: false,
+    resolve: { conditions: ['source'] },
+    build: {
+      outDir: dir,
+      minify: true,
+      modulePreload: false,
+      rollupOptions: {
+        input: entry,
+        external: ['mini'],
+        preserveEntrySignatures: 'strict',
+        output: { entryFileNames: 'entry.js', chunkFileNames: '[name].js', dir: dir },
+      },
+    },
+  })
+  const files = readdirSync(dir).filter((f) => f.endsWith('.js'))
+  const text = (f: string) => readFileSync(join(dir, f), 'utf8')
+  const statics = (f: string) => [...text(f).matchAll(/(?:from|import)\s*"\.\/([^"]+\.js)"/g)].map((m) => m[1])
+  const now = new Set<string>()
+  const walk = (f: string) => {
+    if (now.has(f)) return
+    now.add(f)
+    for (const g of statics(f)) walk(g)
+  }
+  walk('entry.js')
+  const size = (fs: string[]) => fs.reduce((sum, f) => sum + gz(text(f)), 0)
+  return { now: size([...now]), later: size(files.filter((f) => !now.has(f))) }
+}
+
+const rows: [string, number, number, string][] = []
+let over = 0
+const row = (name: string, size: number, budget: number, note = '') => {
+  if (size > budget) over++
+  rows.push([name, size, budget, note])
+}
+
+try {
+  const kit = ['select.css', 'control-groups.css', 'check.css', 'kit.css'].map(minCss).join('')
+  const css = gz(minCss('tokens.css') + minCss('base.css') + kit)
+  row('page CSS (tokens, base, kit)', css, CSS_BUDGET)
+
+  for (const [name, entry, budget] of JS) {
+    const { now, later } = await measure(name, entry)
+    row(name, now, budget)
+    if (later) row('  loaded later (the editor)', later, LATER_BUDGET)
+  }
+
+  const typical = join(out, 'typical.ts')
+  writeFileSync(
+    typical,
+    ['index.ts', 'date-picker.ts', 'swatches.ts'].map((f) => `export * from ${JSON.stringify(src(f))}`).join('\n'),
+  )
+  const t = await measure('typical', typical)
+  row('a typical page: CSS + main + date picker + swatches', css + t.now, TYPICAL_BUDGET)
+} finally {
+  rmSync(out, { recursive: true, force: true })
+}
+
+const w = Math.max(...rows.map((r) => r[0].length))
+console.log(`${'KB, gzipped'.padEnd(w)}   size  budget`)
+for (const [name, size, budget] of rows)
+  console.log(
+    `${name.padEnd(w)} ${size.toFixed(1).padStart(6)} ${budget.toFixed(1).padStart(7)}${size > budget ? '  OVER' : ''}`,
+  )
+if (over) {
+  console.error(`\n${over} over budget`)
+  process.exit(1)
+}

@@ -12,18 +12,20 @@ Every class and component, live: `pnpm dev` (the demo page, `demo/`).
 
 ## What's in it
 
-| Part                                | What                                                                                                                                  |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `mini-ui/tokens.css`                | The tokens (`--mini-*`): colours, the palette, fonts, spacing, type, radii, shadows, sizes                                            |
-| `mini-ui/base.css`                  | The page itself: reset, background, text                                                                                              |
-| `mini-ui/kit.css`, `mini-ui/kit`    | Layout, spacing utilities and controls (`.mini-btn`, `.mini-card`…), as a stylesheet or as text                                       |
-| `mini-ui` (the main import)         | `<mini-toast>`, `<mini-dialog>`, `<mini-menu>`, `<mini-drawer>`, `<mini-date-picker>`, `<mini-swatches>`, `<mini-icon-picker>`; icons |
-| `mini-ui/node`, `/title`, `/note`   | One node for every app (a card, a row, a map node), its title and its note                                                            |
-| `mini-ui/add-row`, `mini-ui/editor` | A row to add things by typing; rich text                                                                                              |
-| `mini-ui/check`                     | `check3()`: a three-state checkbox (to do, doing, done)                                                                               |
-| `mini-ui/theme`                     | `applyTheme()` (system, light or dark), custom colours, `followPageTheme()`                                                           |
-| `mini-ui/palette`                   | The palette: 18 hues × 5 tones (`--mini-blue-3`…), keys, custom colours                                                               |
-| `mini-ui/markdown`                  | The markdown that notes are stored in: `renderMarkdown()`, `parseMarkdown()`, `toggleTask()`                                          |
+| Part                                | What                                                                                                    |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `mini-ui/tokens.css`                | The tokens (`--mini-*`): colours, the palette, fonts, spacing, type, radii, shadows, sizes              |
+| `mini-ui/base.css`                  | The page itself: reset, background, text                                                                |
+| `mini-ui/kit.css`, `mini-ui/kit`    | Layout, spacing utilities and controls (`.mini-btn`, `.mini-card`…), as a stylesheet or as text         |
+| `mini-ui` (the main import)         | `<mini-toast>`, `<mini-dialog>`, `<mini-menu>`, `<mini-drawer>`; `isTyping()`; the title parser's types |
+| `mini-ui/date-picker`, `/swatches`  | `<mini-date-picker>`, `<mini-swatches>`                                                                 |
+| `mini-ui/icons`, `/icon-picker`     | `icon()` by Lucide icon or by item icon name, and the catalogue; `<mini-icon-picker>`                   |
+| `mini-ui/node`, `/title`, `/note`   | One node for every app (a card, a row, a map node), its title and its note                              |
+| `mini-ui/add-row`, `mini-ui/editor` | A row to add things by typing; rich text                                                                |
+| `mini-ui/check`                     | `check3()`: a three-state checkbox (to do, doing, done)                                                 |
+| `mini-ui/theme`                     | `applyTheme()` (system, light or dark), custom colours, `followPageTheme()`                             |
+| `mini-ui/palette`                   | The palette: 18 hues × 5 tones (`--mini-blue-3`…), keys, custom colours                                 |
+| `mini-ui/markdown`                  | The markdown that notes are stored in: `renderMarkdown()`, `parseMarkdown()`, `toggleTask()`            |
 
 ## Installing
 
@@ -48,7 +50,9 @@ import 'mini-ui/tokens.css'
 import 'mini-ui/base.css'
 ```
 
-Importing the package defines the main elements. Put the toast and the dialog in the page once:
+Each import defines its elements, so a page carries only what it uses: the main import is the toast, dialog, menu
+and drawer; the pickers, icons, node, add row and editor have their own (see What's in it). Put the toast and the
+dialog in the page once:
 
 ```html
 <mini-toast></mini-toast>
@@ -484,6 +488,9 @@ which vary a little by browser.
 Lucide's line icons (https://lucide.dev, ISC licence). The ones mini-ui uses are copied into
 `src/generated/lucide.ts` (with Lucide's licence), so it needs no icon package. Two kinds:
 
+Import them from `mini-ui/icons` (`import { icon } from 'mini-ui/icons'`). That carries the item icons' catalogue
+(about 10 KB gzipped); the components draw their own icons without it.
+
 - **Icons for an app's own controls**: any Lucide icon. Import it from `lucide` in the app, then `icon(Plus, 16)`.
 - **Item icons**, the ones people pick for an idea or an event and that get saved in their data: the catalogue in
   `icon-catalogue.ts` (132 icons in eight groups: Mark, Status, Work, Money, Tech, Places, Learn & create, Life), drawn
@@ -536,7 +543,26 @@ pnpm check       # Biome
 pnpm css         # after changing a file in css/: writes src/generated/css.ts
 pnpm icons       # after importing another Lucide icon: writes src/generated/lucide.ts
 pnpm palette     # after changing the palette's numbers: writes them into css/tokens.css
+pnpm size        # what each import costs a page, against its budget
 ```
+
+## Size
+
+`pnpm size` builds each import as an app's production build would (minified, gzipped, mini left out: the app has it
+already) and fails when one is over its budget:
+
+| Import                                                                 | Budget, KB gzipped |
+| ---------------------------------------------------------------------- | -----------------: |
+| A typical page: the CSS, the main import, the date picker and swatches |                 20 |
+| The page CSS: tokens, base and kit                                     |                  8 |
+| `mini-ui` (toast, dialog, menu, drawer)                                |                  8 |
+| `mini-ui/date-picker`, `/swatches`                                     |             4 each |
+| `mini-ui/add-row`                                                      |                  5 |
+| `mini-ui/icons` (the catalogue: about 10 of it)                        |                 12 |
+| `mini-ui/icon-picker`                                                  |                 14 |
+| `mini-ui/node` (with title, note and the catalogue)                    |                 26 |
+| `mini-ui/editor`, or the note's editor when it loads                   |                 20 |
+| `mini-ui/kit`, `/check`, `/theme`, `/palette`, `/markdown`             |    5, 2, 1.5, 3, 2 |
 
 ## Licence
 

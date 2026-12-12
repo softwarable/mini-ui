@@ -20,12 +20,18 @@ stays generic and its public names stay stable.
 
 ## Commands
 
-pnpm only. Before a change is done: `pnpm check` (Biome), `pnpm typecheck`, `pnpm test`.
+pnpm only. Before a change is done: `pnpm check` (Biome), `pnpm typecheck`, `pnpm test`, `pnpm size`.
+
+`pnpm size` holds the budgets (in `scripts/size.ts`, listed in the README). Mention any import that grows by more
+than 0.5 KB gzipped; raise a budget only on purpose, with the reason beside it.
 
 ## Rules
 
 - **Generic only.** No app's names, data, defaults or demo content. What differs per app is set by the app: tokens,
   component variables, properties.
+- **A page carries only what it uses.** Each import defines only its own elements; the main import stays small (toast,
+  dialog, menu, drawer). Components draw their own icons with `lib/svg.ts`, never `icons.ts` (which carries the
+  item icons' catalogue).
 - **mini is the only runtime dependency** (a peer). Everything else is a dev dependency: Lucide's icons are copied in
   by `pnpm icons`, with its licence. No code may need Vite to run: no `?inline`, no `import.meta.glob`.
 - **Names:** everything public starts with `mini-`: elements (`<mini-menu>`), variables (`--mini-*`), and kit classes
