@@ -22,7 +22,8 @@
 // Events (they bubble and leave the shadow root): input { value } on each change; commit { value, how: 'blur' }
 // when focus leaves it after a change. Keys it doesn't use (Esc, the app's shortcuts) reach the app.
 // Methods: focusText(at?), run(command), newline() (a new paragraph or list item, as Enter), atStart(); dialogOpen.
-// Looks: --mini-editor-min-height, --mini-editor-pad, --mini-editor-font; the toolbar's --mini-editor-tool (a button's size),
+// Looks: --mini-editor-min-height, --mini-editor-pad, --mini-editor-font, --mini-editor-code-font (the source view's);
+// the toolbar's --mini-editor-tool (a button's size),
 // --mini-editor-tool-icon (its icon's), --mini-editor-tool-radius, --mini-editor-bar-radius (a floating bar's); parts frame,
 // content, toolbar.
 import {
@@ -391,6 +392,7 @@ export class RichEditor extends Component {
       }
       /* the text */
       .visual,
+      /* the source view: the HTML (or markdown) in a monospace font, laid out by toHTML (a line a block, indented) */
       .code {
         display: block;
         width: 100%;
@@ -400,7 +402,8 @@ export class RichEditor extends Component {
         outline: 0;
         background: none;
         color: inherit;
-        font: var(--mini-editor-font, inherit);
+        font: var(--mini-editor-code-font, var(--mini-text-sm) var(--mini-font-mono));
+        tab-size: 2;
         line-height: 1.55;
         overflow-wrap: anywhere;
       }

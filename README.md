@@ -38,7 +38,7 @@ mini-ui is pinned by tag, like mini, and needs mini v0.5.0 or later beside it:
 ```json
 "dependencies": {
   "mini": "github:softwarable/mini_ts#v0.5.0",
-  "mini-ui": "github:softwarable/mini-ui#v0.2.0"
+  "mini-ui": "github:softwarable/mini-ui#v0.2.1"
 }
 ```
 
@@ -523,7 +523,7 @@ html`<mini-html-editor tools="full" source count .value=${page.html}
 | `omit`                     | Commands left out of the toolbar, space-separated (`check`: no checklist button)                                                                                                                                                                                          |
 | `anchor`                   | What a floating toolbar sits above or below: a selector for an element around it (`.mini-card`, `li`) or the element itself; default the editor                                                                                                                           |
 | `tools`                    | `notes` (in this order: bold, italic, struck, code, link, picture; lists, checklist, quote) or `full` (text, headings, quote, code block; bold, italic, underline, struck, code; alignment; lists, checklist; link, picture). Markdown leaves out underline and alignment |
-| `flush`, `source`, `count` | No frame, padding or footer, one line a block; a button to edit the HTML itself; a footer with words and characters                                                                                                                                                       |
+| `flush`, `source`, `count` | No frame, padding or footer, one line a block; a button to edit the HTML itself (in a monospace font, a line a block, the blocks inside a block indented; cleaned as it's read back); a footer with words and characters                                                  |
 | `placeholder`, `label`     | Shown while empty; what a screen reader calls it                                                                                                                                                                                                                          |
 
 Events: `input` (`{ value }`, each change), `commit` (`{ value, how: 'blur' }`, leaving it after a change). Methods:
@@ -531,7 +531,8 @@ Events: `input` (`{ value }`, each change), `commit` (`{ value, how: 'blur' }`, 
 it supports. HTML in (a value, a paste, the source view) goes through `cleanHTML` (`editor-format.ts`): links and
 pictures only with http(s) addresses (links also mailto), no scripts, styles or event attributes. Looks (shared
 with the md editor's rich mode):
-`--mini-editor-min-height`, `--mini-editor-pad`, `--mini-editor-font`, the toolbar's `--mini-editor-tool` (a button),
+`--mini-editor-min-height`, `--mini-editor-pad`, `--mini-editor-font`, `--mini-editor-code-font` (the source view's:
+the mono font by default), the toolbar's `--mini-editor-tool` (a button),
 `--mini-editor-tool-icon` (its icon), `--mini-editor-tool-radius` and `--mini-editor-bar-radius` (a floating bar),
 `--mini-glass`; parts `frame`, `content`, `toolbar`. Selection inside its shadow root is read each browser's way
 (`getSelection` on the root, `getComposedRanges`, the document's); formatting uses the browser's editing commands,

@@ -33,7 +33,8 @@ describe('cleanHTML', () => {
   })
 
   it('keeps checkboxes only in a checklist', () => {
-    expect(toHTML('<p><input type="checkbox"> loose</p>')).toBe('<p> loose</p>')
+    // the space left at the block's start isn't drawn, so it goes too
+    expect(toHTML('<p><input type="checkbox"> loose</p>')).toBe('<p>loose</p>')
     expect(toHTML('<ul data-checklist><li><input type="checkbox" checked>done</li></ul>')).toBe(
       '<ul data-checklist=""><li><input type="checkbox" checked="">done</li></ul>',
     )
@@ -77,5 +78,51 @@ describe('markdown', () => {
     )
     expect(toMarkdown(box('<ul><li>a<ul><li>b</li></ul></li></ul>'))).toBe('- a\n  - b')
     expect(toMarkdown(box('<p><br></p><p>x</p><p><br></p>'))).toBe('\nx')
+  })
+})
+
+describe('the source view (toHTML pretty)', () => {
+  const doc = [
+    '<h2>Plan</h2>',
+    '<p>Some <strong>bold</strong> text and&nbsp;a no-break space.</p>',
+    '<ul><li>One</li><li>Two<ul><li>Two a</li><li>Two b<ul><li>deep</li></ul></li></ul></li></ul>',
+    '<ul data-checklist=""><li><input type="checkbox" checked="">done</li><li><input type="checkbox">to do</li></ul>',
+    '<blockquote><p>A quote</p><p>in two paragraphs</p></blockquote>',
+    '<pre>  indented\n    code\n</pre>',
+    '<p style="text-align: center;">centred</p>',
+  ].join('')
+
+  it('puts each block on a line, and indents the blocks inside a block', () => {
+    expect(toHTML('<ul><li>One</li><li>Two<ul><li>Two a</li></ul></li></ul><p>after</p>', true)).toBe(
+      [
+        '<ul>',
+        '  <li>One</li>',
+        '  <li>',
+        '    Two',
+        '    <ul>',
+        '      <li>Two a</li>',
+        '    </ul>',
+        '  </li>',
+        '</ul>',
+        '<p>after</p>',
+      ].join('\n'),
+    )
+  })
+
+  it('leaves a <pre> as it is', () => {
+    expect(toHTML('<pre>  a\n    b</pre>', true)).toBe('<pre>  a\n    b</pre>')
+  })
+
+  it('reads back as the HTML it came from: opening the source view changes nothing', () => {
+    const kept = toHTML(doc)
+    expect(toHTML(toHTML(doc, true))).toBe(kept)
+    expect(toHTML(toHTML(kept, true), true)).toBe(toHTML(kept, true))
+    expect(kept).toContain('and&nbsp;a no-break space') // a no-break space is content
+    expect(kept).toContain('<pre>  indented\n    code\n</pre>')
+  })
+
+  it('takes out the whitespace at blocks’ edges, which a browser doesn’t draw, from what it loads', () => {
+    expect(toHTML('<ul>\n  <li>\n    a\n  </li>\n</ul>\n\n<p> b </p>')).toBe('<ul><li>a</li></ul><p>b</p>')
+    expect(toHTML('<p>a <em>b</em> c</p>')).toBe('<p>a <em>b</em> c</p>') // inside text, spaces stay
   })
 })

@@ -154,6 +154,32 @@ function blocksOnly(frag: DocumentFragment, doc: Document): DocumentFragment {
   return out
 }
 
+const isBlock = (n: Node | null | undefined): boolean =>
+  !!n && n.nodeType === Node.ELEMENT_NODE && BLOCKS.has((n as Element).localName)
+// spaces, tabs and line breaks, but not a no-break space (&nbsp;), which someone typed on purpose
+const EDGE_START = /^[ \t\n\r\f]+/
+const EDGE_END = /[ \t\n\r\f]+$/
+
+/** Whitespace at a block's edges taken out: between blocks, and at the start and end of a block's content. A browser
+ *  doesn't draw it, and the source view's layout (a line a block, indented) is made of it, so reading the source back
+ *  gives the HTML it came from. Never inside <pre>, where whitespace is the content. */
+function unindent(parent: Node): void {
+  const inBlock = parent.nodeType === Node.DOCUMENT_FRAGMENT_NODE || isBlock(parent)
+  for (const n of [...parent.childNodes]) {
+    if (n.nodeType === Node.ELEMENT_NODE) {
+      if ((n as Element).localName !== 'pre') unindent(n)
+      continue
+    }
+    if (n.nodeType !== Node.TEXT_NODE) continue
+    const t = n as Text
+    let d = t.data
+    if (t.previousSibling ? isBlock(t.previousSibling) : inBlock) d = d.replace(EDGE_START, '')
+    if (t.nextSibling ? isBlock(t.nextSibling) : inBlock) d = d.replace(EDGE_END, '')
+    if (!d) t.remove()
+    else if (d !== t.data) t.data = d
+  }
+}
+
 /** HTML as the editor keeps it: only what it supports, in blocks. */
 export function cleanHTML(html: string): DocumentFragment {
   const doc = inert()
@@ -164,15 +190,48 @@ export function cleanHTML(html: string): DocumentFragment {
     const k = clean(c, doc)
     if (k) frag.append(k)
   }
+  unindent(frag)
   return blocksOnly(frag, doc)
 }
 
-/** Cleaned HTML as text, one top-level block a line when `pretty`. */
+/** A node as HTML text. */
+const outer = (n: Node): string => {
+  const box = (n.ownerDocument ?? document).createElement('div')
+  box.append(n.cloneNode(true))
+  return box.innerHTML
+}
+
+/** A block laid out to read: on a line of its own; one that holds blocks (a list, a nested list, a quote of
+ *  paragraphs) opens and closes on lines of their own, what's in it indented a level (two spaces). A run of text and
+ *  inline marks between those blocks is a line too. A <pre> stays as it is: its whitespace is the content. */
+function layout(el: Element, depth: number): string[] {
+  const pad = '  '.repeat(depth)
+  if (el.localName === 'pre' || ![...el.childNodes].some(isBlock)) return [pad + el.outerHTML]
+  const shell = outer(el.cloneNode(false))
+  const close = `</${el.localName}>`
+  const lines = [pad + shell.slice(0, shell.length - close.length)]
+  let run = ''
+  const flush = () => {
+    if (run) lines.push(`${pad}  ${run}`)
+    run = ''
+  }
+  for (const k of el.childNodes) {
+    if (isBlock(k)) {
+      flush()
+      lines.push(...layout(k as Element, depth + 1))
+    } else run += outer(k)
+  }
+  flush()
+  lines.push(pad + close)
+  return lines
+}
+
+/** Cleaned HTML as text; `pretty` (the source view): a line a block, the blocks inside a block indented under it. */
 export function toHTML(html: string, pretty = false): string {
   const box = inert().createElement('div')
   box.append(cleanHTML(html))
   if (!pretty) return box.innerHTML
-  return [...box.children].map((c) => c.outerHTML).join('\n')
+  return [...box.children].flatMap((c) => layout(c, 0)).join('\n')
 }
 
 // ---- markdown ---------------------------------------------------------------------------------------------------
