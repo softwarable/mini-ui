@@ -20,7 +20,7 @@
 import { isMonthOnly, monthName, toDate, ym, ymd } from './lib/dates'
 import { ChevronLeft, ChevronRight } from './generated/lucide'
 import { Component, css, define, html, signal } from 'mini'
-import { icon } from './icons'
+import { nodeIcon as icon } from './lib/svg'
 import { base, buttons } from './styles'
 
 export interface DateShortcut {

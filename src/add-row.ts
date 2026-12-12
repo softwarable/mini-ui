@@ -20,7 +20,7 @@
 import type { TitleParser } from './lib/when'
 import { Plus } from './generated/lucide'
 import { Component, css, define, html } from 'mini'
-import { icon } from './icons'
+import { nodeIcon as icon } from './lib/svg'
 import { base } from './styles'
 import { oneLine, paintMarks, plainEditable, selectText, selectionIn, offsetIn } from './title'
 

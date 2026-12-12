@@ -34,7 +34,7 @@
 import { renderMarkdown, toggleTask } from './lib/markdown'
 import { Bold, Italic, Link, List, SquareCheck } from './generated/lucide'
 import { Component, css, define, html, signal, unsafeHTML } from 'mini'
-import { icon } from './icons'
+import { nodeIcon as icon } from './lib/svg'
 import type { NoteCommand, NoteEngine, NoteFormat, NoteSelect } from './note-engine'
 import { base } from './styles'
 import type { EditState } from './title'

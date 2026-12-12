@@ -44,7 +44,7 @@ import {
 } from './generated/lucide'
 import { Component, css, define, html, signal } from 'mini'
 import { CHECKLIST, cleanHTML, fromMarkdown, safeURL, serialize, toHTML } from './editor-format'
-import { type IconRef, icon } from './icons'
+import { type IconNode, nodeIcon as icon } from './lib/svg'
 import { base } from './styles'
 
 export type EditorCommand =
@@ -70,7 +70,7 @@ export type EditorCommand =
 interface Tool {
   label: string
   glyph?: string
-  icon?: IconRef
+  icon?: IconNode
 }
 const TOOLS: Record<EditorCommand, Tool> = {
   paragraph: { label: 'Text', icon: Pilcrow },
@@ -678,7 +678,7 @@ export class Editor extends Component {
             aria-pressed=${cmd === 'link' || cmd === 'image' ? null : String(!!pressed[cmd])}
             @click=${() => this.run(cmd)}
           >
-            ${t.glyph ? html`<span class="g ${t.glyph}">${t.glyph.toUpperCase()}</span>` : icon(t.icon as IconRef, 17)}
+            ${t.glyph ? html`<span class="g ${t.glyph}">${t.glyph.toUpperCase()}</span>` : icon(t.icon, 17)}
           </button>`
           })}`,
       )}
