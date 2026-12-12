@@ -16,7 +16,7 @@ it('shows the HTML indented, in a monospace font, and reads it back unchanged', 
   document.body.append(ed)
   await tick()
   const sent: string[] = []
-  ed.addEventListener('input', (e) => sent.push((e as CustomEvent<{ value: string }>).detail.value))
+  ed.addEventListener('input', (e: Event) => sent.push((e as CustomEvent<{ value: string }>).detail.value))
   const toggle = () => ed.shadowRoot?.querySelector<HTMLButtonElement>('.head button')?.click()
 
   toggle()
