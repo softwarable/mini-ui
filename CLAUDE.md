@@ -11,10 +11,10 @@ stays generic and its public names stay stable.
 - `src/`: one file per component (`toast.ts`, `menu.ts`, `md-editor.ts`…), the kit and checkbox as text (`kit.ts`,
   `check.ts`), `theme.ts`, `palette.ts`, `icons.ts` and its catalogue. `index.ts` is the main import: it defines the
   main elements. Tests sit beside what they test (`*.test.ts`).
-- `src/lib/`: helpers the components need (dates, focus, markdown, date labels and the TitleParser shape).
+- `src/lib/`: helpers the components need (dates, focus, markdown, date labels and the TextParser shape).
 - `src/generated/`: written by scripts, never by hand: `css.ts` (`pnpm css`) and `lucide.ts` (`pnpm icons`). A test
   fails when either is out of date.
-- `test/`: tests across files, and `title-parser.ts`: an example parser for the tests and the demo (not exported).
+- `test/`: tests across files, and `text-parser.ts`: an example parser for the tests and the demo (not exported).
 - `demo/`: the demo page (`pnpm dev`): every class and component, live. Add each new class or component there.
 - `README.md`: user docs. Update it with every public change.
 

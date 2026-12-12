@@ -1,6 +1,6 @@
 // The demo's <mini-textedit>, <mini-add-row> and <mini-md-editor> sections, each used the way an app would: state in
 // signals, the events applied to its own data.
-import { titleParser } from '../test/title-parser'
+import { textParser } from '../test/text-parser'
 import '../src/add-row'
 import '../src/md-editor'
 import '../src/textedit'
@@ -14,7 +14,7 @@ const detail = <T>(e: Event) => (e as CustomEvent<T>).detail
 const listName = signal('Reading list')
 const listEditing = signal(false)
 const added = signal<string[]>([])
-const addParser = titleParser()
+const addParser = textParser()
 const noteText = signal('**Agenda**\n- [x] owners\n- [ ] first dates\n\nSee [the brief](https://example.com).')
 const noteEditing = signal(false)
 const card = signal('**Levels** first, then _waves_.\n- [x] gameplay\n- [ ] level design')

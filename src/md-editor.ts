@@ -25,12 +25,12 @@
 //   .engine      makes the editor (default: the rich or text engine, preloaded)
 //
 // Events (they bubble and leave a shadow root; `part` is always "note"):
-//   edit { part }                 double-click on an editable note in preview (with click-edit, a click)
-//   input { part, value }         each change while editing
-//   commit { part, value, how }   Enter or ⌘/Ctrl+Enter (how "enter"), leaving the note ("blur")
-//   cancel { part, value, original }  Esc
-//   leave { part, dir: "up" }     Backspace in an empty note, or Up at its very start
-//   change { part, value }        a task ticked in preview (the whole new note)
+//   edit                        double-click on an editable note in preview (with click-edit, a click)
+//   input { value }             each change while editing
+//   commit { value, how }       Enter or ⌘/Ctrl+Enter (how "enter"), leaving the note ("blur")
+//   cancel { value, original }  Esc
+//   leave { dir: "up" }         Backspace in an empty note, or Up at its very start
+//   change { value }            a task ticked in preview (the whole new note)
 import { renderMarkdown, toggleTask } from './lib/markdown'
 import { Bold, Italic, Link, List, SquareCheck } from './generated/lucide'
 import { Component, css, define, html, signal, unsafeHTML } from 'mini'

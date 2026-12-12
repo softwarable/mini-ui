@@ -1,4 +1,4 @@
-import { titleParser } from '../test/title-parser'
+import { textParser } from '../test/text-parser'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { AddRow } from './add-row'
 import './add-row'
@@ -87,7 +87,7 @@ describe('<mini-add-row>', () => {
   })
 
   it('with a parser: tints what it understood and adds the parts', async () => {
-    const parser = titleParser({ now: new Date('2026-12-04T12:00:00') })
+    const parser = textParser({ now: new Date('2026-12-04T12:00:00') })
     const r = await row({ parser })
     r.type('Pick tiles #home @sat')
     const marks = [...r.root.querySelectorAll('.mirror mark')].map((m) => [m.className, m.textContent])
@@ -100,7 +100,7 @@ describe('<mini-add-row>', () => {
       'add',
       {
         value: 'Pick tiles #home @sat',
-        parsed: { title: 'Pick tiles', tags: ['home'], when: { start: '2026-12-05' } },
+        parsed: { text: 'Pick tiles', tags: ['home'], when: { start: '2026-12-05' } },
       },
     ])
     expect(r.root.querySelectorAll('.mirror mark')).toHaveLength(0)

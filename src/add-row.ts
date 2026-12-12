@@ -5,7 +5,7 @@
 //
 //   placeholder  shown when empty ("Add a task")
 //   plus         where the + is: start (default: a mark before the text) or end (after it, a button that adds)
-//   .parser      a TitleParser (lib/when.ts; the app's own): tints what it understood while typing, and `add` carries
+//   .parser      a TextParser (lib/text-parser.ts; the app's own): tints what it understood while typing, and `add` carries
 //                parsed: parser.read(value)
 //
 // Events (they bubble, and leave the shadow root):
@@ -17,7 +17,7 @@
 // Looks: --mini-add-h (its least height, default --mini-control-h), --mini-add-hover (the shade under the pointer),
 // --mini-edit-bg and --mini-edit-ring (the field while typing, as <mini-textedit>'s), --mini-mark-tag and --mini-mark-date. Parts:
 // row, plus, edit.
-import type { TitleParser } from './lib/when'
+import type { TextParser } from './lib/text-parser'
 import { Plus } from './generated/lucide'
 import { Component, css, define, html } from 'mini'
 import { nodeIcon as icon } from './lib/svg'
@@ -32,7 +32,7 @@ export class AddRow extends Component {
   }
   declare placeholder: string
   declare plus: 'start' | 'end'
-  declare parser: TitleParser | null
+  declare parser: TextParser | null
 
   static override styles =
     base +

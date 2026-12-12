@@ -6,12 +6,12 @@
 //   @fri @nov 20 @2026-2  a date: everything parseDateToken() reads (one "@" is always one date)
 //   @nov 20 @dec 2        a range: two "@"s; between them may stand "to" or a dash: @nov to @2027-2, @nov-@2027-2
 //
-// Not part of mini-ui: a parser an app might write, used by the tests and the demo page (see src/lib/when.ts for
-// the TitleParser it makes).
+// Not part of mini-ui: a parser an app might write, used by the tests and the demo page (see src/lib/text-parser.ts for
+// the TextParser it makes).
 import { dateToken, formatDate, parseDateToken, toDate } from '../src/lib/dates'
-import type { DateRange, TitleMark, TitleParser, When } from '../src/lib/when'
+import type { DateRange, TextMark, TextParser, When } from '../src/lib/text-parser'
 
-export type { DateRange, TitleMark, TitleParser, TitleParts, When } from '../src/lib/when'
+export type { DateRange, TextMark, TextParser, TextParts, When } from '../src/lib/text-parser'
 
 export interface ShortcutOptions {
   /**
@@ -140,18 +140,18 @@ export function writeShortcuts(text: string, tags?: string[], date?: DateRange |
   return s
 }
 
-/** The #tags and @dates parser (parseShortcuts and writeShortcuts) as a TitleParser. `ranges: false`: one date (the
+/** The #tags and @dates parser (parseShortcuts and writeShortcuts) as a TextParser. `ranges: false`: one date (the
  *  last), for an app without end dates. */
-export function titleParser(options: ShortcutOptions = {}): TitleParser {
+export function textParser(options: ShortcutOptions = {}): TextParser {
   const now = () => options.now ?? new Date()
   return {
     read(text) {
       const s = parseShortcuts(text, { ...options, now: now() })
-      return { title: s.text, tags: s.tags, when: s.date }
+      return { text: s.text, tags: s.tags, when: s.date }
     },
-    write: (p) => writeShortcuts(p.title, p.tags, p.when ?? null, now()),
+    write: (p) => writeShortcuts(p.text, p.tags, p.when ?? null, now()),
     marks(text) {
-      const out: TitleMark[] = []
+      const out: TextMark[] = []
       for (const m of text.matchAll(TAG_RE)) {
         const from = (m.index ?? 0) + m[1].length
         out.push({ from, to: from + 1 + m[2].length, kind: 'tag' })

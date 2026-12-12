@@ -371,14 +371,14 @@ html`<mini-textedit .value=${list.name} editable select="all" .state=${editing ?
 `value`, `edit-text` (what editing starts with), `placeholder`, `editable`, `state` (`preview` or `edit`), `select`
 (`end`, `all`, `start`, `point`), `.parser`, `line` (preview on one line, cut with …). Events: `edit` (double-click),
 `input`, `commit` (`how`: `enter`, `tab`, `shift-tab`, `blur`; `parsed` with a parser), `cancel` (`original`),
-`note-open` (Shift+Enter: the app may open a second field, such as a note), `leave` (Up on the first line, Down on the
+`next` (Shift+Enter: the app may move on to a second field, such as a note), `leave` (Up on the first line, Down on the
 last). The keys it handles stop there; Enter with Ctrl, ⌘ or Alt, and every other key, reach the app. Enter while
 composing (IME) is typing. Paste is plain text on one line.
 
 **A title parser** is the app's: what it reads out of typed text (#tags, @dates, anything else) and how it writes it
-back. It's a `TitleParser` (`read`, `write`, `marks`; the type is exported from `mini-ui`), given to `<mini-textedit>`
+back. It's a `TextParser` (`read`, `write`, `marks`; the type is exported from `mini-ui`), given to `<mini-textedit>`
 and `<mini-add-row>` as `.parser`: it tints what it understood while typing, and `commit` carries what it read.
-`test/title-parser.ts` is an example: #tags and @dates.
+`test/text-parser.ts` is an example: #tags and @dates.
 
 ### `<mini-md-editor>`
 

@@ -11,10 +11,10 @@ export { hideToast, type ToastOptions, toast } from './toast'
 export { focusedElement, isTyping } from './lib/focus'
 export type {
   DateRange,
-  TitleMark,
-  TitleParser,
-  TitleParts,
+  TextMark,
+  TextParser,
+  TextParts,
   When,
-} from './lib/when'
+} from './lib/text-parser'
 import './drawer'
 import './menu'

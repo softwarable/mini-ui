@@ -13,22 +13,22 @@
 //                double-click was)
 //   click-edit   a single click in preview asks to edit, as a double-click does (an app that switches between a title and its note: the
 //                node's note is being edited)
-//   .parser      a TitleParser (lib/when.ts; the app's own): tints what it understood while typing, and `commit` carries
+//   .parser      a TextParser (lib/text-parser.ts; the app's own): tints what it understood while typing, and `commit` carries
 //                parsed: parser.read(value)
 //
 // Events (they bubble, and leave a shadow root; `part` is always "title"):
-//   edit { part }                       double-click on an editable title in preview (with click-edit, a click)
-//   input { part, value }               each change while editing
-//   commit { part, value, how, parsed? } Enter (how "enter"), Tab ("tab" / "shift-tab"), leaving the field ("blur")
-//   cancel { part, value, original }    Esc; the app decides whether that reverts
-//   note-open { part, value, parsed? }  Shift+Enter
-//   leave { part, dir }                 Up on the first line ("up"), Down on the last ("down")
+//   edit                            double-click on an editable title in preview (with click-edit, a click)
+//   input { value }                 each change while editing
+//   commit { value, how, parsed? }  Enter (how "enter"), Tab ("tab" / "shift-tab"), leaving the field ("blur")
+//   cancel { value, original }      Esc; the app decides whether that reverts
+//   next { value, parsed? }         Shift+Enter: the app may move on to a second field (a note, say)
+//   leave { dir }                   Up on the first line ("up"), Down on the last ("down")
 // The keys it handles stop there. Enter with Ctrl, ⌘ or Alt, and every other key, reach the app.
 // While composing (IME) Enter is part of typing. Paste is plain text, on one line.
 //
 // Looks: the editing box's ring and background are --mini-edit-ring and --mini-edit-bg; the tints --mini-mark-tag and
 // --mini-mark-date. Parts: text (the preview), edit.
-import type { TitleParser } from './lib/when'
+import type { TextParser } from './lib/text-parser'
 import { Component, css, define, html } from 'mini'
 import { base } from './styles'
 
@@ -88,7 +88,7 @@ export const oneLine = (s: string) => s.replace(/\s*[\r\n]+\s*/g, ' ')
 
 /** Tints what a parser understood in `text`: the mirror (under the typed text, same size) gets the text with a <mark>
  *  (class tag or date) around each part. */
-export function paintMarks(mirror: Element, text: string, parser: TitleParser | null) {
+export function paintMarks(mirror: Element, text: string, parser: TextParser | null) {
   const marks = parser?.marks(text) ?? []
   const parts: Node[] = []
   let at = 0
@@ -125,7 +125,7 @@ export class TextEdit extends Component {
   declare select: SelectAt
   declare line: boolean
   declare clickEdit: boolean
-  declare parser: TitleParser | null
+  declare parser: TextParser | null
 
   static override styles =
     base +
@@ -303,7 +303,7 @@ export class TextEdit extends Component {
     if (e.key === 'Enter') {
       if (mod) return
       stop()
-      if (e.shiftKey) this.emit('note-open', { value: this.text, ...this.#parsed(this.text) })
+      if (e.shiftKey) this.emit('next', { value: this.text, ...this.#parsed(this.text) })
       else this.#commit('enter')
     } else if (e.key === 'Escape') {
       stop()

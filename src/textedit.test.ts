@@ -1,4 +1,4 @@
-import { titleParser } from '../test/title-parser'
+import { textParser } from '../test/text-parser'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { TextEdit } from './textedit'
 import './textedit'
@@ -11,7 +11,7 @@ async function title(props: Partial<TextEdit> = {}) {
   await tick()
   const root = el.shadowRoot as ShadowRoot
   const events: [string, Record<string, unknown>][] = []
-  for (const t of ['edit', 'input', 'commit', 'cancel', 'note-open', 'leave'])
+  for (const t of ['edit', 'input', 'commit', 'cancel', 'next', 'leave'])
     el.addEventListener(t, (e) => events.push([t, (e as CustomEvent).detail]))
   const view = () => root.querySelector('.view') as HTMLElement
   const edit = () => root.querySelector('.edit') as HTMLElement
@@ -136,7 +136,7 @@ describe('<mini-textedit>', () => {
     t.key('Enter', { shiftKey: true })
     t.key('Escape')
     expect(t.events.slice(1)).toEqual([
-      ['note-open', { value: 'New' }],
+      ['next', { value: 'New' }],
       ['cancel', { value: 'New', original: 'Old' }],
     ])
   })
@@ -162,7 +162,7 @@ describe('<mini-textedit>', () => {
   })
 
   it('with a parser: tints what it understood and commits the parts', async () => {
-    const parser = titleParser({ now: new Date('2026-11-20T12:00:00') })
+    const parser = textParser({ now: new Date('2026-11-20T12:00:00') })
     const t = await title({ value: 'Trip', editable: true, state: 'edit', parser })
     t.type('Trip #travel @dec 2')
     const marks = [...t.root.querySelectorAll('.mirror mark')].map((m) => [m.className, m.textContent])
@@ -176,7 +176,7 @@ describe('<mini-textedit>', () => {
       {
         value: 'Trip #travel @dec 2',
         how: 'enter',
-        parsed: { title: 'Trip', tags: ['travel'], when: { start: '2026-12-02' } },
+        parsed: { text: 'Trip', tags: ['travel'], when: { start: '2026-12-02' } },
       },
     ])
   })

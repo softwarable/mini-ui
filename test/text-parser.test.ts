@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatRange, formatWhen, parseShortcuts, splitTags, titleParser, writeShortcuts } from './title-parser'
+import { formatRange, formatWhen, parseShortcuts, splitTags, textParser, writeShortcuts } from './text-parser'
 
 const now = new Date('2026-11-20T15:00:00') // a Friday
 const read = (text: string) => parseShortcuts(text, { now })
@@ -142,17 +142,17 @@ describe('formatWhen (dates, ranges, months and times)', () => {
   })
 })
 
-describe('titleParser', () => {
-  const p = titleParser({ now })
-  it('reads the title, tags and a range; writes them back as the text to edit', () => {
+describe('textParser', () => {
+  const p = textParser({ now })
+  it('reads the text, tags and a range; writes them back as the text to edit', () => {
     const parts = p.read('Design review #work @mon @wed')
-    expect(parts).toEqual({ title: 'Design review', tags: ['work'], when: { start: '2026-11-23', end: '2026-11-25' } })
+    expect(parts).toEqual({ text: 'Design review', tags: ['work'], when: { start: '2026-11-23', end: '2026-11-25' } })
     expect(p.write(parts)).toBe('Design review #work @nov 23 @nov 25')
     expect(p.read(p.write(parts))).toEqual(parts)
-    expect(p.write({ title: 'Plain' })).toBe('Plain')
+    expect(p.write({ text: 'Plain' })).toBe('Plain')
   })
   it('with ranges off keeps one date, the last', () => {
-    expect(titleParser({ now, ranges: false }).read('Ship @mon @wed').when).toEqual({ start: '2026-11-25' })
+    expect(textParser({ now, ranges: false }).read('Ship @mon @wed').when).toEqual({ start: '2026-11-25' })
   })
   it('marks what it understood, in order, and only valid dates', () => {
     const text = 'Plan #trip @fri 3 days @nope #q1'
