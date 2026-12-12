@@ -3,6 +3,7 @@
 // this before). Run `pnpm css` after changing a file in css/; a test checks the file is up to date.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { transform } from 'lightningcss'
 
 const root = join(import.meta.dirname, '..')
 const CSS = join(root, 'css')
@@ -19,6 +20,11 @@ export function inlineCss(file: string): string {
     })
 }
 
+/** Minified (comments and spaces out; the CSS itself as written: no targets, so nothing is rewritten for old
+ *  browsers). The files in css/ keep their comments: they're the docs. */
+export const minifyCss = (css: string, name: string): string =>
+  transform({ filename: name, code: Buffer.from(css), minify: true }).code.toString()
+
 const literal = (css: string) => `\`${css.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${')}\``
 
 /** The file's text. */
@@ -27,10 +33,10 @@ export function renderCss(): string {
     "// Written by scripts/css.ts (pnpm css) from the files in css/: don't edit.",
     '',
     '/** css/kit.css, with select.css, control-groups.css and check.css in place. */',
-    `export const kitCss: string = ${literal(inlineCss('kit.css'))}`,
+    `export const kitCss: string = ${literal(minifyCss(inlineCss('kit.css'), 'kit.css'))}`,
     '',
     '/** css/check.css: the three-state checkbox alone. */',
-    `export const checkCss: string = ${literal(inlineCss('check.css'))}`,
+    `export const checkCss: string = ${literal(minifyCss(inlineCss('check.css'), 'check.css'))}`,
     '',
   ].join('\n')
 }

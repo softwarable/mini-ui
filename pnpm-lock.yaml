@@ -17,6 +17,9 @@ importers:
       happy-dom:
         specifier: ^21.0.1
         version: 21.0.4
+      lightningcss:
+        specifier: ^1.33.0
+        version: 1.33.0
       lucide:
         specifier: 1.73.0
         version: 1.73.0
