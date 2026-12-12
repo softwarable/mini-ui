@@ -9,14 +9,12 @@ export type { Menu, MenuCloseReason } from './menu'
 export type { Swatch, Swatches } from './swatches'
 export { hideToast, type ToastOptions, toast } from './toast'
 export { focusedElement, isTyping } from './lib/focus'
-export {
-  formatRange,
-  formatWhen,
-  type DateRange,
-  type TitleMark,
-  type TitleParser,
-  type TitleParts,
-  type When,
+export type {
+  DateRange,
+  TitleMark,
+  TitleParser,
+  TitleParts,
+  When,
 } from './lib/when'
 import './drawer'
 import './menu'

@@ -1,5 +1,5 @@
 // <mini-title>: a line of wrapping text that shows as text (`preview`) or is typed into (`edit`), the same size and
-// wrapping in both, so nothing moves when editing starts. <mini-node> uses it for its title; an app can use it alone
+// wrapping in both, so nothing moves when editing starts. an app uses it for a name, a title, a row
 // for any name edited in place (a list's, a lane's).
 //
 //   value        the text (never a line break)
@@ -11,7 +11,7 @@
 //   state        preview | edit (the app sets it: double-click only asks, with `edit`)
 //   select       where the caret goes when editing starts: end (default), all, start, point (where the
 //                double-click was)
-//   click-edit   a single click in preview asks to edit, as a double-click does (<mini-node click-switch>: the
+//   click-edit   a single click in preview asks to edit, as a double-click does (an app that switches between a title and its note: the
 //                node's note is being edited)
 //   .parser      a TitleParser (lib/when.ts; the app's own): tints what it understood while typing, and `commit` carries
 //                parsed: parser.read(value)

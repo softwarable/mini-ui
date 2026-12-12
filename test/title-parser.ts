@@ -8,10 +8,9 @@
 //
 // Not part of mini-ui: a parser an app might write, used by the tests and the demo page (see src/lib/when.ts for
 // the TitleParser it makes).
-import { dateToken, parseDateToken, toDate } from '../src/lib/dates'
-import type { DateRange, TitleMark, TitleParser } from '../src/lib/when'
+import { dateToken, formatDate, parseDateToken, toDate } from '../src/lib/dates'
+import type { DateRange, TitleMark, TitleParser, When } from '../src/lib/when'
 
-export { formatRange, formatWhen } from '../src/lib/when'
 export type { DateRange, TitleMark, TitleParser, TitleParts, When } from '../src/lib/when'
 
 export interface ShortcutOptions {
@@ -166,4 +165,27 @@ export function titleParser(options: ShortcutOptions = {}): TitleParser {
       return out.sort((a, b) => a.from - b.from)
     },
   }
+}
+
+/** A label for a date or range: "Today", "Nov 20 – Dec 2", "Jan – Feb 2027". */
+export function formatRange(date: DateRange, now = new Date()): string {
+  const a = formatDate(date.start, now)
+  if (!date.end) return a
+  const b = formatDate(date.end, now)
+  const sameYear = date.start.slice(0, 4) === date.end.slice(0, 4)
+  return `${sameYear ? a.replace(/,? \d{4}$/, '') : a} – ${b}`
+}
+
+const hm = (t: string) => t.replace(/^0(?=\d)/, '')
+
+/** A label for a When, with times when it has them: "Nov 20", "Nov 20 – Dec 2", "Today 9:00–9:45",
+ *  "Dec 1 9:00 – Dec 2 17:00". */
+export function formatWhen(when: When, now = new Date()): string {
+  const [ad, at] = when.start.split('T')
+  const [bd, bt] = when.end ? when.end.split('T') : ['', '']
+  if (!at && !bt) return formatRange(when.end ? { start: ad, end: bd } : { start: ad }, now)
+  const a = `${formatDate(ad, now)}${at ? ` ${hm(at)}` : ''}`
+  if (!when.end) return a
+  if (bd === ad) return bt ? `${a}–${hm(bt)}` : a
+  return `${a} – ${formatDate(bd, now)}${bt ? ` ${hm(bt)}` : ''}`
 }

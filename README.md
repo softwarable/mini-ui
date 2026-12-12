@@ -20,7 +20,7 @@ Every class and component, live: `pnpm dev` (the demo page, `demo/`).
 | `mini-ui` (the main import)         | `<mini-toast>`, `<mini-dialog>`, `<mini-menu>`, `<mini-drawer>`; `isTyping()`; the title parser's types |
 | `mini-ui/date-picker`, `/swatches`  | `<mini-date-picker>`, `<mini-swatches>`                                                                 |
 | `mini-ui/icons`, `/icon-picker`     | `icon()` by Lucide icon or by item icon name, and the catalogue; `<mini-icon-picker>`                   |
-| `mini-ui/node`, `/title`, `/note`   | One node for every app (a card, a row, a map node), its title and its note                              |
+| `mini-ui/title`, `mini-ui/note`     | Text edited in place: a title (a name, a row's text) and a note (markdown)                              |
 | `mini-ui/add-row`, `mini-ui/editor` | A row to add things by typing; rich text                                                                |
 | `mini-ui/check`                     | `check3()`: a three-state checkbox (to do, doing, done)                                                 |
 | `mini-ui/theme`                     | `applyTheme()` (system, light or dark), custom colours, `followPageTheme()`                             |
@@ -51,7 +51,7 @@ import 'mini-ui/base.css'
 ```
 
 Each import defines its elements, so a page carries only what it uses: the main import is the toast, dialog, menu
-and drawer; the pickers, icons, node, add row and editor have their own (see What's in it). Put the toast and the
+and drawer; the pickers, icons, title, note, add row and editor have their own (see What's in it). Put the toast and the
 dialog in the page once:
 
 ```html
@@ -99,7 +99,7 @@ A `.mini-split` or `.mini-split-end` needs a size container around it (`containe
 
 Everything public starts with `mini-`, so mini-ui can share a page with a project's own CSS:
 
-- elements: `<mini-toast>`, `<mini-node>`…; variables: `--mini-*`;
+- elements: `<mini-toast>`, `<mini-menu>`…; variables: `--mini-*`;
 - classes that work on their own: `.mini-btn`, `.mini-card-head`, `.mini-gap-2`, `label.mini-label`;
 - modifiers and parts, only together with or inside one of those, stay short: `.mini-btn.primary`, `.mini-btn.sm`,
   `.mini-badge.ok`, `.mini-menu .item`, `.mini-split > .split-side`.
@@ -354,60 +354,15 @@ Sizes: `--mini-swatch-size` (24 px) and `--mini-swatch-gap` (6 px). `--mini-swat
 `--mini-swatch-none-color` the line across "none" (red by default). The separators are part `sep`: in a toolbar,
 `mini-swatches::part(sep) { width: 100%; height: 1px }` turns them into lines across.
 
-### `<mini-node>`, `<mini-title>`, `<mini-note>`
+### `<mini-title>` and `<mini-note>`
 
-One node for every app: a map node, an outline or column row, a board card, a calendar item. Not in the main import:
-`import 'mini-ui/node'` defines all three, `mini-ui/title` and `mini-ui/note` one each. The note's editor loads the
-first time a note is edited.
-
-The app keeps the data, the selection, the position and size (on the element), and the editing state; the node draws
-what it's given and reports what the person did.
-
-```ts
-import { dateChip, linkChip, tagChips, textChip } from 'mini-ui/node'
-
-html`<mini-node
-  .title=${it.title} .note=${it.note} .icon=${it.icon} color="blue-4"
-  marker="check" .status=${it.status}
-  .overline=${tagChips(it.tags)} overline-border
-  .badges=${[dateChip(it.when, { tone: 'soon' })]}
-  .chips=${[linkChip('Docs', { id: 'n42' })]}
-  editable .state=${editing ? 'edit' : 'preview'} .editing=${'title'}
-  .editText=${parser.write(it)} .parser=${parser}
-  @edit=${…} @commit=${(e) => save(e.detail.parsed)} @cancel=${…} @status=${(e) => setStatus(e.detail.next)} @chip=${…}
->
-  <span slot="end" class="mini-badge">3</span>
-</mini-node>`
-```
-
-| `<mini-node>`                               | What                                                                                                                                                                                                                                                                                     |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`, `note`, `note-format`              | A `<mini-title>` and a `<mini-note>` (`markdown` or `plain`); an empty note is hidden unless it's being edited                                                                                                                                                                           |
-| `icon`, `color`                             | An icon (an item icon's name or a Lucide icon); a palette key or `#rrggbb`, which sets `--mini-node-color` (the border, bar, marker and icon follow it)                                                                                                                                  |
-| `marker`, `number`, `status`, `check-label` | `none`, `bullet`, `number`, or `check` (the three-state checkbox: `todo`, `doing`, `done`; `check-label`: what it says instead)                                                                                                                                                          |
-| `.overline` `.badges` `.subline` `.chips`   | The four regions (`{ label, icon?, tone?, kind?, id?, href?, look?, inert? }`): above the title; badges on the right of the title row; under the title; chips at the bottom. An `inert` chip is only a label (not a button: no click, no Tab stop), for a row that is itself the control |
-| `overline-border`                           | The overline sits on the top border (tags, say), its chips outlined                                                                                                                                                                                                                      |
-| `layout`, `size`                            | `stack` (a card), `inline` (a row with the colour as a bar), `center`; `regular` or `compact`                                                                                                                                                                                            |
-| `title-view`, `note-view`                   | The title in `full` (wraps), on one `line` (cut with …), or `flow` (wraps, running on under the badges); the note in `full`, on one `line`, cut after a few lines (`clamp`: `--mini-note-lines`, default 3), or `none`                                                                   |
-| `tint`, `clear`, `flush`, `selected`        | A background in the colour; no background or border; no card at all (a list row: its title and note fields have no ring, `--mini-edit-ring` and `--mini-edit-bg` set them back); selected (a ring, or a band when flush)                                                                 |
-| `editable`, `state`, `editing`, `note-open` | May be edited; `preview` or `edit`; `title` or `note`; the note's editor even when it's empty                                                                                                                                                                                            |
-| `click-switch`                              | In edit, a single click on the title or the note (the one not typed in) asks for the caret there (the title at the pointer, the note at its end); without it, a double-click                                                                                                             |
-| `edit-text`, `.parser`, `select`            | Passed to the title; `note-editor` (`rich`, `text`), `note-toolbar` (`top`, `bottom`, `docked`, `none`), `note-omit` and `note-enter` to the note                                                                                                                                        |
-| Slots                                       | `start` (before the marker), `end` (end of the title row), `below`, `overlay` (placed by the app: handles)                                                                                                                                                                               |
-
-Events: the title's and the note's (below), and `status` (`{ status, next }`: next is the usual next state, Shift or ⌘
-straight to done), `marker` (`{ icon }`, an icon marker clicked), `chip` (`{ chip, region }`), `edit`
-(`{ part: 'title' }`, a double-click on the node outside its text). Helpers: `tagChips(tags, look?)`,
-`dateChip(when, { tone, look })` (written with `formatWhen`), `linkChip(label, { id | href })` ("→ Docs": a node the
-app follows, or a page that opens; http, https and mailto only), `textChip(label)`. Restyle with `--mini-node-*`
-(`color`, `bg`, `border`, `pad`, `radius`, `gap`, `ring`, `title-size`, `title-weight`, `title-lh` (the title's line
-height, and the lead column's), `lead-width` and `lead-gap` (the marker and icon column: rows line up with or without
-an icon), `note-size`, `note-color`, `icon-color`), `--mini-chip-bg` and `--mini-chip-color`, and `::part()` (`card`,
-`title`, `note`, `icon`, `marker`, `chip`, and each region); link chips take `--mini-chip-link`.
+Text edited in place: a title (a name, a row's text) and a note (markdown). `import 'mini-ui/title'`,
+`import 'mini-ui/note'`. The app keeps the text and the editing state; they draw what they're given and report what
+the person did. The note's rich editor loads the first time a note is edited.
 
 **A title parser** is the app's: what it reads out of a typed title (#tags, @dates, anything else) and how it writes
-it back. It's a `TitleParser` (`read`, `write`, `marks`; the type is exported from `mini-ui`), given to `<mini-title>`,
-`<mini-node>` and `<mini-add-row>` as `.parser`. `test/title-parser.ts` is an example: #tags and @dates.
+it back. It's a `TitleParser` (`read`, `write`, `marks`; the type is exported from `mini-ui`), given to `<mini-title>` and
+`<mini-add-row>` as `.parser`. `test/title-parser.ts` is an example: #tags and @dates.
 
 **`<mini-title>`** shows a line of wrapping text, or edits it in place with the same size and wrapping. `value`,
 `edit-text` (what editing starts with), `placeholder`, `editable`, `state`, `select` (`end`, `all`, `start`, `point`),
@@ -418,8 +373,8 @@ Alt, and every other key, reach the app. Enter while composing (IME) is typing. 
 
 **`<mini-note>`** shows a note (markdown through `renderMarkdown`, tasks tick in preview: `change` with the new note;
 or `plain`), or edits it. A markdown note is edited with a flush `<mini-editor>` (`editor="rich"`, the default:
-formatted as you type, its toolbar floating above the `anchor`, `mini-node` by default; an editable note loads it in
-idle time, and a node that starts editing loads it at once, so Shift+Enter into the note loses no keys; the preview
+formatted as you type, its toolbar floating above the `anchor`, the note itself by default; an editable note loads it in
+idle time, and `preloadEditor(true, true)` loads it at once (a page that starts editing straight away), so Shift+Enter into the note loses no keys; the preview
 stays until it's ready, so nothing blinks); a plain note, or `editor="text"`, with the text box (markdown as typed,
 lists carried on, ⌘B ⌘I ⌘K). `value`, `format`, `placeholder`, `editable`, `state`, `select`, `enter` (`commit`: Enter
 finishes, Shift+Enter is a new paragraph or list item; `newline`: Enter is a new line, ⌘Enter finishes), `toolbar`
@@ -457,7 +412,7 @@ Rich text, formatted as you type (`import 'mini-ui/editor'`): a note (flush, a s
 document (framed, a fuller toolbar, kept as HTML).
 
 ```ts
-html`<mini-editor flush format="markdown" toolbar="top" anchor="mini-node" .value=${note}
+html`<mini-editor flush format="markdown" toolbar="top" anchor=".mini-card" .value=${note}
   @input=${(e) => (draft = e.detail.value)} @commit=${(e) => save(e.detail.value)}></mini-editor>`
 html`<mini-editor tools="full" source count .value=${html}></mini-editor>`
 ```
@@ -467,7 +422,7 @@ html`<mini-editor tools="full" source count .value=${html}></mini-editor>`
 | `value`, `format`          | The content: `html` (default) or `markdown` (`mini-ui/markdown`'s subset, as notes are stored). Set it to load new content; what the editor sent back isn't reloaded, and nothing typed is lost to a re-render                                                            |
 | `toolbar`                  | `docked` (in the frame; in a flush note, on one line), `top` or `bottom` (floating while it has focus, in the top layer, flipped when there's no room), `none`                                                                                                            |
 | `omit`                     | Commands left out of the toolbar, space-separated (`check`: no checklist button)                                                                                                                                                                                          |
-| `anchor`                   | What a floating toolbar sits above or below: a selector for an element around it (`mini-node`, `.mini-card`) or the element itself; default the editor                                                                                                                    |
+| `anchor`                   | What a floating toolbar sits above or below: a selector for an element around it (`.mini-card`, `li`) or the element itself; default the editor                                                                                                                           |
 | `tools`                    | `notes` (in this order: bold, italic, struck, code, link, picture; lists, checklist, quote) or `full` (text, headings, quote, code block; bold, italic, underline, struck, code; alignment; lists, checklist; link, picture). Markdown leaves out underline and alignment |
 | `flush`, `source`, `count` | No frame, padding or footer, one line a block; a button to edit the HTML or markdown itself; a footer with words and characters                                                                                                                                           |
 | `placeholder`, `label`     | Shown while empty; what a screen reader calls it                                                                                                                                                                                                                          |
@@ -560,7 +515,7 @@ already) and fails when one is over its budget:
 | `mini-ui/add-row`                                                      |                  5 |
 | `mini-ui/icons` (the catalogue: about 10 of it)                        |                 12 |
 | `mini-ui/icon-picker`                                                  |                 14 |
-| `mini-ui/node` (with title, note and the catalogue)                    |                 26 |
+| `mini-ui/title`, `mini-ui/note`                                        |               4, 8 |
 | `mini-ui/editor`, or the note's editor when it loads                   |                 20 |
 | `mini-ui/kit`, `/check`, `/theme`, `/palette`, `/markdown`             |    5, 2, 1.5, 3, 2 |
 

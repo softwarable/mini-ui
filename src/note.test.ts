@@ -246,13 +246,7 @@ describe('<mini-note> rich (the default for markdown)', () => {
     await n.mounted()
     const ed = n.ed()
     expect(ed).not.toBeNull()
-    expect([ed.flush, ed.format, ed.tools, ed.toolbar, ed.anchor]).toEqual([
-      true,
-      'markdown',
-      'notes',
-      'top',
-      'mini-node',
-    ])
+    expect([ed.flush, ed.format, ed.tools, ed.toolbar, ed.anchor]).toEqual([true, 'markdown', 'notes', 'top', ''])
     expect(n.visual().querySelector('ul[data-checklist] input')).not.toBeNull()
     expect(n.el.shadowRoot?.querySelector('.host')?.classList.contains('rich')).toBe(true)
     expect(n.el.shadowRoot?.querySelector<HTMLElement>('.bar')?.hidden).toBe(true) // the editor's toolbar, not the note's

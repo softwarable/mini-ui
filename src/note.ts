@@ -1,5 +1,5 @@
 // <mini-note>: a note shown (`preview`) or edited (`edit`). It always reads and writes a markdown string (or plain text),
-// so the editor inside can be replaced later without changing any stored data. <mini-node> uses it for its note.
+// so the editor inside can be replaced later without changing any stored data.
 //
 //   value        the note
 //   format       markdown (default): rendered by lib/markdown.ts's renderMarkdown, tasks tickable in preview;
@@ -7,7 +7,7 @@
 //   placeholder  in the editor, and in preview when empty and editable ("Add a note…")
 //   editable     may be edited at all; without it, state="edit" is ignored and double-click does nothing
 //   state        preview | edit (the app sets it)
-//   click-edit   a single click in preview asks to edit, as a double-click does (<mini-node click-switch>: the
+//   click-edit   a single click in preview asks to edit, as a double-click does (an app that switches between a title and its note: the
 //                node's title is being edited); a checkbox or a link in it still acts
 //   select       where the caret goes when editing starts: end (default), all, start
 //   enter        commit (default): Enter finishes, Shift+Enter is a new line; newline: Enter is a new line,
@@ -17,8 +17,8 @@
 //   toolbar      where the toolbar goes: top (default for rich: floating above the anchor), bottom, docked, none;
 //                for text, any but none shows its small bar (bold, italic, list, task, link)
 //   omit         rich: commands left out of its toolbar, space-separated ("check": no checklist)
-//   anchor       what a floating toolbar sits against: a selector for an element around the note ("mini-node",
-//                the default), across shadow roots
+//   anchor       what a floating toolbar sits against: a selector for an element around the note (a card, say),
+//                across shadow roots; default the note itself
 //   line         preview on one line, cut with an ellipsis: its lines joined with " · " (markdown: its marks left out)
 //   clamp        preview as it's formatted, wrapping, cut after a few lines (--mini-note-lines, default 3)
 //   --mini-note-edit-color  the rich editor's text colour (default --mini-text); the text box's is the note's own
@@ -61,7 +61,7 @@ function loadEditor(rich: boolean): Promise<unknown> {
     : import('./note-engine').then((m) => (editors.text = m))
   return loading[name]
 }
-/** Loads a note editor ahead of its first use: in idle time (an editable note), or now (`now`: a node started editing,
+/** Loads a note editor ahead of its first use: in idle time (an editable note), or now (`now`: its title started editing,
  *  so Shift+Enter into its note finds the editor there). */
 export function preloadEditor(rich: boolean, now = false): void {
   const name = rich ? 'rich' : 'text'
@@ -110,7 +110,7 @@ export class Note extends Component {
     enter: { type: String, default: 'commit' },
     editor: { type: String, default: 'rich' },
     toolbar: { type: String, default: '' },
-    anchor: { type: String, default: 'mini-node' },
+    anchor: { type: String, default: '' },
     omit: { type: String, default: '' },
     line: Boolean,
     clamp: Boolean,

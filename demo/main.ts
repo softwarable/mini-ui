@@ -36,7 +36,7 @@ import { colorCss, HUES, paletteSwatches, snapTone, TONES, textOn, toneValue } f
 import { applyTheme, type Theme } from '../src/theme'
 import { effect, html, render, signal, unsafeHTML } from 'mini'
 import { editorSection } from './editors'
-import { nodeSections } from './nodes'
+import { editingSections } from './editing'
 
 // ---- helpers ----------------------------------------------------------------------------------------------------
 
@@ -957,7 +957,6 @@ const NAV: [string, [string, string][]][] = [
       ['mini-swatches', 'Swatches'],
       ['mini-menu', 'Menu'],
       ['mini-drawer', 'Drawer'],
-      ['mini-node', 'Node'],
       ['mini-title', 'Title'],
       ['mini-note', 'Note'],
       ['mini-editor', 'Editor'],
@@ -990,7 +989,7 @@ const view = () => html`<header class="ks-top">
     <main>
       ${tokens()} ${layout()} ${surfaces()} ${buttons()} ${fields()} ${figures()} ${kitMenus()} ${messages()} ${prose()}
       ${text()} ${palette()} ${icons()} ${uiToast()} ${uiDialog()} ${uiIconPicker()} ${uiDatePicker()} ${uiSwatches()}
-      ${uiMenu()} ${uiDrawer()} ${nodeSections(section, demo)} ${editorSection(section, demo)}
+      ${uiMenu()} ${uiDrawer()} ${editingSections(section, demo)} ${editorSection(section, demo)}
     </main>
   </div>
   <mini-drawer

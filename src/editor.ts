@@ -15,7 +15,7 @@
 //   count        a footer with words and characters
 //   placeholder  shown while empty; label: what a screen reader calls it ("Text")
 //   anchor       what a floating toolbar sits above or below (default: the editor): a selector for an element around
-//                the editor, across shadow roots ("mini-node", ".card"), or the element itself as a property; so the
+//                the editor, across shadow roots (".card", "li"), or the element itself as a property; so the
 //                toolbar doesn't cover the node's title
 //
 // Events (they bubble and leave the shadow root): input { value } on each change; commit { value, how: 'blur' }
