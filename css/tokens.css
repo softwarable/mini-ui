@@ -23,7 +23,10 @@
   --mini-ok: light-dark(#2f7d4f, #4cc38a);
   --mini-warn: light-dark(#a46a12, #ffa654);
   --mini-danger: light-dark(#b2392f, #ff6f76);
-  --mini-danger-text: light-dark(#ffffff, #141824); /* text on a danger fill (.mini-btn.primary.danger) */
+  /* text on a status's fill (a solid button, a toast's tone): at least 4.5:1 in both themes (tested) */
+  --mini-ok-text: light-dark(#ffffff, #141824);
+  --mini-warn-text: light-dark(#ffffff, #141824);
+  --mini-danger-text: light-dark(#ffffff, #141824);
   /* what dims the page behind a dialog */
   --mini-backdrop: light-dark(rgb(15 14 13 / 0.35), rgb(0 0 0 / 0.5));
 

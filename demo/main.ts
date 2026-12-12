@@ -715,7 +715,7 @@ const uiToast = () =>
     '<mini-toast>',
     html`A short message at the bottom. <code>toast(text, options?)</code>; put <code>&lt;mini-toast&gt;</code> in the
     page once.`,
-    demo(
+    html`${demo(
       'Toast',
       "toast('Saved') · { action, onAction } · { ms: 0 } · hideToast()",
       html`<div class="mini-hstack">
@@ -725,7 +725,18 @@ const uiToast = () =>
       <button class="mini-btn ghost" @click=${hideToast}>Hide it</button>
     </div>`,
       '2.6 s, or 5 s with an action; a newer one replaces it.',
-    ),
+    )}
+    ${demo(
+      'Tones',
+      "{ tone: 'accent' | 'ok' | 'warn' | 'danger' }",
+      html`<div class="mini-hstack">
+      <button class="mini-btn" @click=${() => toast('A new version is ready', { tone: 'accent' })}>accent</button>
+      <button class="mini-btn" @click=${() => toast('Saved', { tone: 'ok' })}>ok</button>
+      <button class="mini-btn" @click=${() => toast('Storage is almost full', { tone: 'warn' })}>warn</button>
+      <button class="mini-btn" @click=${() => toast('Couldn’t save', { tone: 'danger', action: 'Retry', onAction: () => toast('Saved', { tone: 'ok' }) })}>danger, with Retry</button>
+    </div>`,
+      'A solid fill in the tone and its icon, so the meaning doesn’t rest on colour alone.',
+    )}`,
   )
 
 const uiDialog = () =>

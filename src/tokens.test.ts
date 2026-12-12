@@ -115,6 +115,30 @@ describe('the kit', () => {
 describe('tokens for what floats over the page', () => {
   const tokens = read('tokens.css')
 
+  it('give each status’s fill a text colour at least 4.5:1 on it, in both themes', () => {
+    const lum = (hex: string) => {
+      const [r, g, b] = [1, 3, 5]
+        .map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    }
+    const contrast = (a: string, b: string) => {
+      const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p)
+      return (x + 0.05) / (y + 0.05)
+    }
+    const pair = (name: string) => {
+      const m = tokens.match(new RegExp(`--mini-${name}: light-dark\\((#[0-9a-f]{6}), (#[0-9a-f]{6})\\);`))
+      if (!m) throw new Error(`--mini-${name} isn't a light-dark() of two colours`)
+      return [m[1], m[2]]
+    }
+    for (const status of ['accent', 'ok', 'warn', 'danger']) {
+      const [fillLight, fillDark] = pair(status)
+      const [textLight, textDark] = pair(`${status}-text`)
+      expect(contrast(fillLight, textLight), `${status}, light`).toBeGreaterThanOrEqual(4.5)
+      expect(contrast(fillDark, textDark), `${status}, dark`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
   it('give a solid danger fill its own text colour', () => {
     expect(tokens).toMatch(/--mini-danger-text: light-dark\(/)
   })

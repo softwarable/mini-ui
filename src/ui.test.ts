@@ -122,4 +122,18 @@ describe('toast options', () => {
     hideToast()
     expect(toastMessage.peek()).toBeNull()
   })
+
+  it('a tone: a solid fill in it and its icon; none, the neutral toast without one', async () => {
+    const el = shadow('mini-toast')
+    const box = () => el.shadowRoot?.querySelector('#toast')
+    toast("Couldn't save", { tone: 'danger', action: 'Retry' })
+    await tick()
+    expect(box()?.className).toBe('action tone danger')
+    expect(box()?.querySelector('svg')).not.toBeNull()
+    expect(box()?.querySelector('span')?.textContent).toBe("Couldn't save")
+    toast('Saved')
+    await tick()
+    expect(box()?.className).toBe('')
+    expect(box()?.querySelector('svg')).toBeNull()
+  })
 })
