@@ -11,14 +11,15 @@
   --mini-font-serif: Georgia, serif;
   --mini-link-underline-offset: 0.25em;
 
-  /* Light: warm paper with a green accent. Dark: navy, with a periwinkle accent. */
+  /* Light: warm paper, with an indigo accent. Dark: navy, with the same indigo lighter (periwinkle). The accent is
+     apart from ok (green), so a selected or primary thing never reads as a success. */
   --mini-bg: light-dark(#f6f5f1, #121620);
   --mini-surface: light-dark(#ffffff, #1a1f2c);
   --mini-surface-muted: light-dark(#efede7, #1d2333);
   --mini-text: light-dark(#1d1c1a, #e3e7f1);
   --mini-text-muted: light-dark(#6b6860, #9aa3b9);
   --mini-border: light-dark(#e2dfd6, #283043);
-  --mini-accent: light-dark(#2f6f5e, #93a9ff);
+  --mini-accent: light-dark(#4555c2, #93a9ff);
   --mini-accent-text: light-dark(#ffffff, #141824);
   --mini-ok: light-dark(#2f7d4f, #4cc38a);
   --mini-warn: light-dark(#a46a12, #ffa654);

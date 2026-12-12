@@ -66,7 +66,7 @@ const box = (text: string) => html`<div class="ks-box">${text}</div>`
 const ACCENTS = {
   mini: { label: 'mini', value: null },
   blue: { label: 'Blue', value: 'light-dark(#2563eb, #60a5fa)' },
-  indigo: { label: 'Indigo', value: 'light-dark(#5a54d6, #8f8af7)' },
+  rose: { label: 'Rose', value: 'light-dark(#be185d, #f472b6)' },
 } as const
 type Accent = keyof typeof ACCENTS
 
