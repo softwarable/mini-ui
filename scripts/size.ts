@@ -5,7 +5,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
-import { transform } from 'lightningcss'
+import { inlineCss, minifyCss } from './css.ts'
 import { build } from 'vite'
 
 const root = join(import.meta.dirname, '..')
@@ -24,25 +24,22 @@ const JS: [name: string, entry: string, budget: number][] = [
   // the md editor carries the markdown renderer and its plain-text editor; the rich editor loads later
   ['mini-ui/md-editor', src('md-editor.ts'), 8],
   ['mini-ui/html-editor', src('html-editor.ts'), 20],
-  // the kit's own tokens (--mini-btn-bg…) add a fallback to each property they theme
-  ['mini-ui/kit (the kit as text)', src('kit.ts'), 6],
+  // the kit's own tokens (--mini-btn-bg…) add a fallback to each property they theme; the overlays, navigation, data
+  // and feedback parts about 1.7
+  ['mini-ui/kit (the kit as text)', src('kit.ts'), 8],
   ['mini-ui/check', src('check.ts'), 2],
   ['mini-ui/theme', src('theme.ts'), 1.5],
   ['mini-ui/palette', src('palette.ts'), 3],
   ['mini-ui/markdown', src('lib/markdown.ts'), 2],
 ]
 const LATER_BUDGET = 20 // what an entry loads on demand (the md editor's rich editor, the first time it's edited)
-const CSS_BUDGET = 8 // tokens.css + base.css + kit.css
+// tokens.css + base.css + kit.css; 10 since the overlays, navigation, data and feedback parts (about 1.7 of it)
+const CSS_BUDGET = 10
 const TYPICAL_BUDGET = 20 // the page CSS + the main import + the date picker + swatches
 
 const gz = (b: Buffer | string) => gzipSync(b, { level: 9 }).length / 1024
-const minCss = (file: string) =>
-  transform({
-    filename: file,
-    code: readFileSync(join(root, 'css', file)),
-    minify: true,
-    // kit.css's @imports are bundled by the page's bundler; here, by hand
-  }).code.toString()
+/** A stylesheet in css/ with its @imports in place, minified: as a page's bundler serves it. */
+const minCss = (file: string) => minifyCss(inlineCss(file), file)
 
 const out = mkdtempSync(join(tmpdir(), 'mini-ui-size-'))
 
@@ -89,8 +86,7 @@ const row = (name: string, size: number, budget: number, note = '') => {
 }
 
 try {
-  const kit = ['controls.css', 'select.css', 'control-groups.css', 'check.css', 'kit.css'].map(minCss).join('')
-  const css = gz(minCss('tokens.css') + minCss('base.css') + kit)
+  const css = gz(minCss('tokens.css') + minCss('base.css') + minCss('kit.css'))
   row('page CSS (tokens, base, kit)', css, CSS_BUDGET)
 
   for (const [name, entry, budget] of JS) {

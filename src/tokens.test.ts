@@ -172,15 +172,7 @@ describe('the mini layer', () => {
   }
 
   it('holds every rule of every stylesheet, so a page’s own CSS wins over them', () => {
-    for (const file of [
-      'tokens.css',
-      'base.css',
-      'kit.css',
-      'controls.css',
-      'select.css',
-      'control-groups.css',
-      'check.css',
-    ])
+    for (const file of readdirSync(join(import.meta.dirname, '..', 'css')).filter((f) => f.endsWith('.css')))
       expect(outside(read(file)), file).toMatch(/^(@layer mini \{\} ?)+$/)
   })
 })

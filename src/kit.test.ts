@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { clearDateField, placePopover } from './kit'
+import { clearDateField, placePopover, tabKeys } from './kit'
 
 afterEach(() => {
   document.body.innerHTML = ''
@@ -94,4 +94,41 @@ it('fits picker content into the whole viewport instead of giving it an unnecess
   expect(top + 400).toBeLessThanOrEqual(792)
   expect(popup.style.maxHeight).toBe('none')
   expect(popup.style.overflow).toBe('visible')
+})
+
+describe('tabKeys', () => {
+  const setup = () => {
+    document.body.innerHTML = `<div role="tablist">
+      <button role="tab" id="a">A</button><button role="tab" id="b" disabled>B</button>
+      <button role="tab" id="c">C</button><button role="tab" id="d">D</button></div>`
+    const list = document.querySelector<HTMLElement>('[role="tablist"]') as HTMLElement
+    const clicked: string[] = []
+    list.addEventListener('keydown', tabKeys)
+    list.addEventListener('click', (e) => clicked.push((e.target as HTMLElement).id))
+    const press = (from: string, key: string, mods: KeyboardEventInit = {}) => {
+      const ev = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...mods })
+      document.getElementById(from)?.dispatchEvent(ev)
+      return ev
+    }
+    return { clicked, press }
+  }
+
+  it('moves with the arrows, wrapping and skipping a disabled tab, and selects by clicking', () => {
+    const { clicked, press } = setup()
+    expect(press('a', 'ArrowRight').defaultPrevented).toBe(true)
+    press('c', 'ArrowRight')
+    press('d', 'ArrowRight')
+    press('a', 'ArrowLeft')
+    expect(clicked).toEqual(['c', 'd', 'a', 'd'])
+    expect(document.activeElement?.id).toBe('d')
+  })
+
+  it('goes to the first and last with Home and End, and leaves other keys and modified arrows alone', () => {
+    const { clicked, press } = setup()
+    press('c', 'Home')
+    press('a', 'End')
+    expect(press('a', 'Enter').defaultPrevented).toBe(false)
+    expect(press('a', 'ArrowRight', { metaKey: true }).defaultPrevented).toBe(false)
+    expect(clicked).toEqual(['a', 'd'])
+  })
 })

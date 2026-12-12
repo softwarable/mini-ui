@@ -1,6 +1,6 @@
-/* The kit: layout, spacing and the common controls, on the tokens (tokens.css). Every component adds it
-   before its own styles (`import { kit } from 'mini-ui/kit'`; static styles = kit + css`…`), so a
-   component only styles what is its own. Names follow Bootstrap where it has one.
+/* The kit: layout, spacing and the common controls, on the tokens (tokens.css). A component lists it before its own
+   styles (`import { kit } from 'mini-ui/kit'`; static styles = [kit, css`…`]), or only the controls' slice
+   (controls.css: `controls`), so a component only styles what is its own. Names follow Bootstrap where it has one.
    Light DOM (components that render into the page): load tokens.css, base.css and kit.css as page
    stylesheets instead; the same classes apply. A .mini-split or .mini-split-end needs a size container around it
    (container-type: inline-size): a component's :host, or the element that holds it.
@@ -37,12 +37,21 @@
             .clear-field: a square button that empties a date or time field, with clearDateField in kit.ts)
             · .mini-btn[aria-pressed=true] for toggle buttons · .mini-btn.danger.armed (a delete waiting for a
             second press to confirm)
+            · .mini-field[aria-invalid=true] and :user-invalid: a value that won't do
             · .mini-stats > .mini-stat (.mini-stat-label, .mini-stat-value; .ok .bad): figures side by side, as tiles
             · .mini-meter > span (each a part, its width a share; .soft .bad): a bar of parts of a whole
             · .mini-badge (.ok .warn .bad .accent) · .mini-menu (a popover menu of .item; placeMenu in kit.ts
             opens it at its button) · .mini-swatches (colors to pick from: buttons, .none, label.custom; the
             colors: paletteSwatches() in palette.ts)
    Messages .mini-empty · .mini-hint · .mini-err
+   Overlays dialog.mini-dialog (.mini-dialog-head, -body, -foot; .sm .lg) · .mini-popover (a panel; placePopover in
+            kit.ts) · .mini-tip[data-tip] (a tooltip; data-tip-pos="bottom")         (overlays.css)
+   Navigation .mini-tabs > [role=tab] (tabKeys in kit.ts) · details.mini-details (an accordion) · .mini-breadcrumb
+                                                                                   (navigation.css)
+   Data     table.mini-table (.striped .compact; td.num; .mini-table-wrap) · .mini-avatar (.sm .lg) · kbd.mini-kbd
+                                                                                   (data.css)
+   Feedback .mini-alert (.accent .ok .warn .danger; .mini-alert-title) · progress.mini-progress · .mini-spinner
+            (.sm .lg) · .mini-skeleton (.text .circle)                             (feedback.css)
    Prose    .mini-prose: formatted text as a Markdown renderer writes it (headings, lists, quotes, code
             blocks, tables, links, MathML); .md-image (a picture linking to itself; .held: not loaded,
             shown as a card with its alt text and site). Right-to-left blocks use --mini-font-rtl when set
@@ -59,6 +68,10 @@
 @import "./select.css";
 @import "./control-groups.css";
 @import "./check.css";
+@import "./overlays.css";
+@import "./navigation.css";
+@import "./data.css";
+@import "./feedback.css";
 
 /* In the mini layer: a page's own CSS (outside any layer) wins over anything here, whatever its specificity. */
 @layer mini {

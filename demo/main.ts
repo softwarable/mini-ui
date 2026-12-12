@@ -32,6 +32,7 @@ import {
 } from 'lucide'
 import { type CheckState, check3, clickedTo } from '../src/check'
 import { clearDateField, placeMenu } from '../src/kit'
+import { dataSection, feedbackSection, navigationSection, overlaySection } from './kit-more'
 import { colorCss, HUES, paletteSwatches, snapTone, TONES, textOn, toneValue } from '../src/palette'
 import { applyTheme, type Theme } from '../src/theme'
 import { effect, html, render, signal, unsafeHTML } from 'mini'
@@ -978,6 +979,10 @@ const NAV: [string, [string, string][]][] = [
       ['figures', 'Figures and badges'],
       ['kit-menus', 'Menus and swatches (CSS)'],
       ['messages', 'Messages'],
+      ['overlays', 'Overlays'],
+      ['navigation', 'Navigation'],
+      ['data', 'Data'],
+      ['feedback', 'Feedback'],
       ['prose', 'Prose'],
       ['text', 'Text and utilities'],
       ['palette', 'Palette'],
@@ -1024,7 +1029,9 @@ const view = () => html`<header class="ks-top">
       ${NAV.map(([group, links]) => html`<h4>${group}</h4>${links.map(([id, label]) => html`<a href=${`#${id}`}>${label}</a>`)}`)}
     </nav>
     <main>
-      ${tokens()} ${layout()} ${surfaces()} ${buttons()} ${fields()} ${figures()} ${kitMenus()} ${messages()} ${prose()}
+      ${tokens()} ${layout()} ${surfaces()} ${buttons()} ${fields()} ${figures()} ${kitMenus()} ${messages()}
+      ${overlaySection(section, demo)} ${navigationSection(section, demo)} ${dataSection(section, demo)} ${feedbackSection(section, demo)}
+      ${prose()}
       ${text()} ${palette()} ${icons()} ${uiToast()} ${uiDialog()} ${uiIconPicker()} ${uiDatePicker()} ${uiSwatches()}
       ${uiMenu()} ${uiDrawer()} ${editingSections(section, demo)} ${htmlEditorSection(section, demo)}
     </main>

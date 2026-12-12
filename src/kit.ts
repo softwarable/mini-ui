@@ -78,3 +78,26 @@ export function placePopover(menu: HTMLElement, button: Element, gap = 6, fitCon
   const popupWidth = menu.offsetWidth || 220 // before it shows it has no size
   menu.style.left = `${Math.max(left + 8, Math.min(r.left, left + width - popupWidth - 8))}px`
 }
+
+/** Keys for a row of tabs (role="tablist", the kit's .mini-tabs): ← → move to the previous or next tab (wrapping; the
+ *  other way round in right-to-left text), Home and End to the first and last. The tab it moves to takes the focus
+ *  and is clicked, so the app's own click handler selects it: `<div class="mini-tabs" role="tablist"
+ *  @keydown=${tabKeys}>`. Disabled tabs are skipped. */
+export function tabKeys(e: KeyboardEvent): void {
+  const list = e.currentTarget as HTMLElement | null
+  const tab = (e.target as Element | null)?.closest<HTMLElement>('[role="tab"]')
+  if (!list || !tab || e.altKey || e.ctrlKey || e.metaKey) return
+  const tabs = [...list.querySelectorAll<HTMLElement>('[role="tab"]')].filter(
+    (t) => !t.hasAttribute('disabled') && t.getAttribute('aria-disabled') !== 'true',
+  )
+  const at = tabs.indexOf(tab)
+  if (at < 0) return
+  const rtl = getComputedStyle(list).direction === 'rtl'
+  const step = e.key === 'ArrowRight' ? (rtl ? -1 : 1) : e.key === 'ArrowLeft' ? (rtl ? 1 : -1) : 0
+  const to =
+    step !== 0 ? (at + step + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1
+  if (to < 0) return
+  e.preventDefault()
+  tabs[to].focus()
+  tabs[to].click()
+}

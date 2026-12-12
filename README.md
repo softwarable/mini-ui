@@ -136,7 +136,23 @@ The full list, with what each is for, is at the top of `css/kit.css`. In short:
   (`.mini-stat-label`, `.mini-stat-value`, `.ok`, `.bad`), `.mini-meter > span` (`.soft`, `.bad`), `.mini-badge`
   (`.ok`, `.warn`, `.bad`, `.accent`), `.mini-menu` (`.item`, `hr`), `.mini-swatches` (`.none`, `.custom`, `.on`).
   Native selects get an inset arrow.
-- **Messages**: `.mini-empty`, `.mini-hint`, `.mini-err`.
+- **Messages**: `.mini-empty`, `.mini-hint`, `.mini-err`; a field whose value won't do: `.mini-field[aria-invalid="true"]`
+  (the app's check) or `:user-invalid` (the browser's, once someone has been in it).
+- **Overlays** (`css/overlays.css`): `dialog.mini-dialog` (the browser's own `<dialog>`, opened with `showModal()`:
+  `.mini-dialog-head`, `-body`, `-foot`; `.sm`, `.lg`; a `<form method="dialog">` closes it; `--mini-dialog-width`,
+  `-radius`, `-pad`), `.mini-popover[popover]` (a panel of the page's own content at its button; `--mini-popover-width`,
+  `-pad`), `.mini-tip[data-tip]` (a tooltip on hover and keyboard focus; `data-tip-pos="bottom"`; CSS only, so an
+  ancestor's `overflow: hidden` cuts it, and it doesn't replace an icon button's `aria-label`).
+- **Navigation** (`css/navigation.css`): `.mini-tabs[role=tablist] > [role=tab][aria-selected]` (the app shows the
+  panel and keeps `tabindex="-1"` on the other tabs; `tabKeys()` does the arrow keys), `details.mini-details` (a
+  section that opens and closes; the same `name` on several: an accordion), `ol.mini-breadcrumb` (in a
+  `<nav aria-label="Breadcrumb">`; the last item `aria-current="page"`).
+- **Data** (`css/data.css`): `table.mini-table` (`.striped`, `.compact`, `td.num`; wide ones in `.mini-table-wrap`;
+  `--mini-table-pad`), `.mini-avatar` (a picture or initials; `.sm`, `.lg`; `--mini-avatar-size`), `kbd.mini-kbd`.
+- **Feedback** (`css/feedback.css`): `.mini-alert` (neutral, or `.accent`, `.ok`, `.warn`, `.danger`; an icon and a
+  `.mini-alert-title` in the tone's colour), `progress.mini-progress` (without a value it runs; `--mini-progress-h`),
+  `.mini-spinner` (`.sm`, `.lg`; `--mini-spinner-size`), `.mini-skeleton` (`.text`, `.circle`; `aria-hidden` on it,
+  `aria-busy` on what it stands in for). What moves stands still with reduced motion.
 - **Prose**: `.mini-prose`: formatted text as a Markdown renderer writes it (`.md-image`, `.held`).
 - **Text and the rest**: `.mini-lead`, `.mini-text-xs`, `-sm`, `-lg`, `.mini-text-muted`, `.mini-fw-normal`,
   `-semibold`, `.mini-text-center`, `-end`, `.mini-truncate`, `.mini-nowrap`, `.mini-d-none`, `-block`, `-flex`,
@@ -144,7 +160,8 @@ The full list, with what each is for, is at the top of `css/kit.css`. In short:
   `.mini-w-100`, `.mini-min-w-0`, `.mini-icon` (16px; `.mini-icon-lg` 20px).
 
 Helpers in `mini-ui/kit`: `placeMenu()` and `placePopover()` (a popover at its button, inside the screen),
-`clearDateField()` (the `.clear-field` button of a date or time field).
+`clearDateField()` (the `.clear-field` button of a date or time field), `tabKeys()` (← → Home End in a row of tabs:
+the tab it moves to takes the focus and is clicked, so the app's click handler selects it).
 
 ## Palette
 
@@ -583,7 +600,7 @@ already) and fails when one is over its budget:
 | Import                                                                 | Budget, KB gzipped |
 | ---------------------------------------------------------------------- | -----------------: |
 | A typical page: the CSS, the main import, the date picker and swatches |                 20 |
-| The page CSS: tokens, base and kit                                     |                  8 |
+| The page CSS: tokens, base and kit                                     |                 10 |
 | `mini-ui` (toast, dialog, menu, drawer)                                |                  8 |
 | `mini-ui/date-picker`, `/swatches`                                     |             4 each |
 | `mini-ui/add-row`                                                      |                  5 |
@@ -591,7 +608,7 @@ already) and fails when one is over its budget:
 | `mini-ui/icon-picker`                                                  |                 14 |
 | `mini-ui/textedit`, `mini-ui/md-editor`                                |               4, 8 |
 | `mini-ui/html-editor`, or the md editor's rich editor when it loads    |                 20 |
-| `mini-ui/kit`, `/check`, `/theme`, `/palette`, `/markdown`             |    6, 2, 1.5, 3, 2 |
+| `mini-ui/kit`, `/check`, `/theme`, `/palette`, `/markdown`             |    8, 2, 1.5, 3, 2 |
 
 ## Licence
 

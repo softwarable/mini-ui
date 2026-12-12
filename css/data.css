@@ -1,0 +1,95 @@
+/* Data: a table, a person's avatar, a key. kit.css imports this. */
+
+/* In the mini layer: a page's own CSS (outside any layer) wins over anything here, whatever its specificity. */
+@layer mini {
+  /* <table class="mini-table">: rows with a line between, the head's text muted; .striped (every other row filled),
+     .compact (less space in a cell); a cell with .num lines up at the end (figures). A table wider than its place goes
+     in a .mini-table-wrap, which scrolls sideways. Its token: --mini-table-pad. */
+  .mini-table-wrap {
+    overflow-x: auto;
+  }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--mini-text-base);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mini-table :is(th, td) {
+    padding: var(--mini-table-pad, 10px var(--mini-space-3));
+    border-bottom: 1px solid var(--mini-border);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .mini-table th {
+    color: var(--mini-text-muted);
+    font-size: var(--mini-text-sm);
+    font-weight: var(--mini-weight-semibold);
+    white-space: nowrap;
+  }
+
+  .mini-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .mini-table :is(th, td).num {
+    text-align: end;
+  }
+
+  .mini-table.striped tbody tr:nth-child(even) {
+    background: var(--mini-fill);
+  }
+
+  .mini-table.compact {
+    --mini-table-pad: 6px var(--mini-space-2);
+  }
+
+  /* .mini-avatar: a person, as their picture (an <img> in it) or their initials; .sm (24px) and .lg (48px). Its token:
+     --mini-avatar-size (32px). */
+  .mini-avatar {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--mini-avatar-size, 32px);
+    height: var(--mini-avatar-size, 32px);
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--mini-accent-soft);
+    color: var(--mini-accent);
+    font-size: calc(var(--mini-avatar-size, 32px) * 0.4);
+    font-weight: var(--mini-weight-semibold);
+    line-height: 1;
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  .mini-avatar > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .mini-avatar.sm {
+    --mini-avatar-size: 24px;
+  }
+
+  .mini-avatar.lg {
+    --mini-avatar-size: 48px;
+  }
+
+  /* <kbd class="mini-kbd">⌘</kbd>: a key to press */
+  .mini-kbd {
+    display: inline-block;
+    min-width: 1.7em;
+    padding: 0 0.4em;
+    border: 1px solid var(--mini-border);
+    border-bottom-width: 2px;
+    border-radius: calc(var(--mini-radius-sm) / 2);
+    background: var(--mini-surface);
+    color: var(--mini-text-muted);
+    font: var(--mini-weight-medium) 0.85em / 1.6 var(--mini-font-mono);
+    text-align: center;
+  }
+}

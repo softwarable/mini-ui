@@ -1,0 +1,155 @@
+/* Overlays: a native <dialog>, a popover panel and a tooltip. The browser does the behaviour (the top layer, Esc,
+   focus, a form's method="dialog"); these draw them. kit.css imports this. */
+
+/* In the mini layer: a page's own CSS (outside any layer) wins over anything here, whatever its specificity. */
+@layer mini {
+  /* <dialog class="mini-dialog">, opened with showModal(): .mini-dialog-head (a title, a close button),
+     .mini-dialog-body (it scrolls when tall), .mini-dialog-foot (buttons, at the end). A <form method="dialog"> in it
+     closes it with the button pressed as its returnValue. .sm and .lg: narrower and wider. Its tokens:
+     --mini-dialog-width (440px), --mini-dialog-radius, --mini-dialog-pad. */
+  .mini-dialog {
+    width: min(var(--mini-dialog-width, 440px), calc(100vw - 2 * var(--mini-space-3)));
+    max-height: calc(100dvh - 2 * var(--mini-space-4));
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--mini-border);
+    border-radius: var(--mini-dialog-radius, var(--mini-radius-lg));
+    background: var(--mini-surface);
+    color: var(--mini-text);
+    box-shadow: var(--mini-shadow-pop);
+  }
+
+  .mini-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    animation: mini-dialog-in var(--mini-duration-fast) var(--mini-ease);
+  }
+
+  .mini-dialog::backdrop {
+    background: var(--mini-backdrop);
+  }
+
+  .mini-dialog.sm {
+    --mini-dialog-width: 340px;
+  }
+
+  .mini-dialog.lg {
+    --mini-dialog-width: 640px;
+  }
+
+  /* a form inside takes the dialog's whole height, so the body scrolls and the foot stays */
+  .mini-dialog > form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .mini-dialog-head {
+    display: flex;
+    align-items: center;
+    gap: var(--mini-space-2);
+    padding: var(--mini-dialog-pad, var(--mini-space-3));
+    padding-bottom: 0;
+  }
+
+  .mini-dialog-head > :is(h1, h2, h3) {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--mini-text-lg);
+  }
+
+  .mini-dialog-body {
+    min-height: 0;
+    overflow: auto;
+    padding: var(--mini-dialog-pad, var(--mini-space-3));
+  }
+
+  .mini-dialog-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--mini-space-2);
+    padding: var(--mini-dialog-pad, var(--mini-space-3));
+    padding-top: 0;
+  }
+
+  @keyframes mini-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+
+  /* <div class="mini-popover" popover>: a panel of the page's own content, opened by its button (popovertarget) and
+     placed at it with placePopover() in kit.ts. Its tokens: --mini-popover-width (as wide as its content),
+     --mini-popover-pad. */
+  .mini-popover {
+    position: fixed;
+    inset: auto;
+    width: var(--mini-popover-width, max-content);
+    max-width: calc(100vw - 2 * var(--mini-space-2));
+    margin: 0;
+    padding: var(--mini-popover-pad, var(--mini-space-3));
+    border: 1px solid var(--mini-border);
+    border-radius: var(--mini-radius);
+    background: var(--mini-surface);
+    color: var(--mini-text);
+    box-shadow: var(--mini-shadow-pop);
+  }
+
+  /* A tooltip: an element with class="mini-tip" and data-tip="…", shown above it on hover (after a moment) and on
+     keyboard focus; data-tip-pos="bottom" puts it under. CSS only, so an ancestor's overflow: hidden cuts it, and it
+     takes the element's ::after. It doesn't replace a label: an icon button still needs its aria-label. */
+  .mini-tip {
+    position: relative;
+  }
+
+  .mini-tip[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    z-index: var(--mini-z-popover);
+    width: max-content;
+    max-width: 240px;
+    padding: 4px 8px;
+    border-radius: var(--mini-radius-sm);
+    background: var(--mini-inverse);
+    color: var(--mini-inverse-text);
+    font-size: var(--mini-text-xs);
+    font-weight: var(--mini-weight-medium);
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+    pointer-events: none;
+    opacity: 0;
+    translate: -50% 4px;
+    transition:
+      opacity var(--mini-duration) var(--mini-ease),
+      translate var(--mini-duration) var(--mini-ease);
+  }
+
+  .mini-tip[data-tip-pos="bottom"]::after {
+    top: calc(100% + 6px);
+    bottom: auto;
+    translate: -50% -4px;
+  }
+
+  .mini-tip[data-tip]:hover::after {
+    opacity: 1;
+    translate: -50% 0;
+    transition-delay: var(--mini-duration-slow);
+  }
+
+  .mini-tip[data-tip]:focus-visible::after {
+    opacity: 1;
+    translate: -50% 0;
+  }
+
+  /* a finger has no hover: a tap would leave it stuck open */
+  @media (hover: none) {
+    .mini-tip[data-tip]:hover:not(:focus-visible)::after {
+      opacity: 0;
+    }
+  }
+}

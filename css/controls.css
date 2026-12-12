@@ -198,6 +198,19 @@
     box-shadow: 0 0 0 3px var(--mini-accent-soft);
   }
 
+  /* a field whose value won't do: aria-invalid="true" (the app's check), or the browser's own (required, type, pattern)
+     once the person has been in it (:user-invalid). The message beside it: .mini-err. */
+  .mini-field[aria-invalid="true"],
+  .mini-field:user-invalid {
+    border-color: var(--mini-danger);
+  }
+
+  .mini-field[aria-invalid="true"]:focus,
+  .mini-field:user-invalid:focus {
+    border-color: var(--mini-danger);
+    box-shadow: 0 0 0 3px var(--mini-danger-soft);
+  }
+
   .mini-field::placeholder {
     color: var(--mini-text-muted);
     opacity: 0.8;

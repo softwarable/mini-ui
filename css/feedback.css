@@ -1,0 +1,165 @@
+/* Feedback: a note in the page (an alert), progress, a spinner, a placeholder while content loads. kit.css imports
+   this. What moves takes the motion tokens, so with reduced motion it stands still. */
+
+/* In the mini layer: a page's own CSS (outside any layer) wins over anything here, whatever its specificity. */
+@layer mini {
+  /* .mini-alert: a note in the page, neutral or in a tone (.accent .ok .warn .danger): a soft fill, and an icon first
+     (.mini-icon) and a .mini-alert-title in the tone's colour, both optional. One that appears and must be heard takes
+     role="alert" (or role="status": heard when there's a moment). */
+  .mini-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--mini-space-2);
+    padding: var(--mini-space-2) var(--mini-space-3);
+    border: 1px solid var(--mini-border);
+    border-radius: var(--mini-radius);
+    background: var(--mini-surface-muted);
+    color: var(--mini-text);
+    font-size: var(--mini-text-base);
+  }
+
+  .mini-alert > .mini-icon {
+    margin-top: 0.15em;
+    color: var(--mini-alert-tone, var(--mini-text-muted));
+  }
+
+  .mini-alert-title {
+    display: block;
+    color: var(--mini-alert-tone, inherit);
+    font-weight: var(--mini-weight-semibold);
+  }
+
+  .mini-alert.accent,
+  .mini-alert.ok,
+  .mini-alert.warn,
+  .mini-alert.danger {
+    border-color: transparent;
+  }
+
+  .mini-alert.accent {
+    --mini-alert-tone: var(--mini-accent);
+    background: var(--mini-accent-soft);
+  }
+
+  .mini-alert.ok {
+    --mini-alert-tone: var(--mini-ok);
+    background: var(--mini-ok-soft);
+  }
+
+  .mini-alert.warn {
+    --mini-alert-tone: var(--mini-warn);
+    background: var(--mini-warn-soft);
+  }
+
+  .mini-alert.danger {
+    --mini-alert-tone: var(--mini-danger);
+    background: var(--mini-danger-soft);
+  }
+
+  /* <progress class="mini-progress" value="40" max="100">: how far along, as a bar; without a value it runs
+     (indeterminate: busy, no telling how long). Its token: --mini-progress-h (6px). */
+  .mini-progress {
+    display: block;
+    width: 100%;
+    height: var(--mini-progress-h, 6px);
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--mini-radius-pill);
+    background: var(--mini-fill-strong);
+    color: var(--mini-accent);
+    appearance: none;
+  }
+
+  .mini-progress::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  .mini-progress::-webkit-progress-value {
+    border-radius: inherit;
+    background: var(--mini-accent);
+    transition: width var(--mini-duration) var(--mini-ease);
+  }
+
+  .mini-progress::-moz-progress-bar {
+    border-radius: inherit;
+    background: var(--mini-accent);
+  }
+
+  .mini-progress:indeterminate {
+    background:
+      linear-gradient(90deg, transparent 0 35%, var(--mini-accent) 35% 65%, transparent 65%) 0 0 / 200% 100%,
+      var(--mini-fill-strong);
+    animation: mini-progress-run calc(var(--mini-duration-slow) * 4) linear infinite;
+  }
+
+  .mini-progress:indeterminate::-moz-progress-bar {
+    background: transparent;
+  }
+
+  @keyframes mini-progress-run {
+    from {
+      background-position: 100% 0;
+    }
+
+    to {
+      background-position: -100% 0;
+    }
+  }
+
+  /* .mini-spinner: something is loading. Beside words that say so, or with role="status" and an aria-label. .sm
+     (14px), .lg (32px). Its token: --mini-spinner-size (20px). */
+  .mini-spinner {
+    display: inline-block;
+    flex: none;
+    width: var(--mini-spinner-size, 20px);
+    height: var(--mini-spinner-size, 20px);
+    border: 2px solid var(--mini-fill-strong);
+    border-top-color: var(--mini-accent);
+    border-radius: 50%;
+    vertical-align: middle;
+    animation: mini-spin calc(var(--mini-duration-slow) * 2) linear infinite;
+  }
+
+  .mini-spinner.sm {
+    --mini-spinner-size: 14px;
+  }
+
+  .mini-spinner.lg {
+    --mini-spinner-size: 32px;
+    border-width: 3px;
+  }
+
+  @keyframes mini-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  /* .mini-skeleton: a placeholder where content will be (a block; .text, a line of text; .circle, an avatar's place).
+     aria-hidden="true" on it, and aria-busy="true" on what it stands in for. */
+  .mini-skeleton {
+    display: block;
+    height: 1em;
+    border-radius: var(--mini-radius-sm);
+    background: var(--mini-fill-strong);
+    animation: mini-pulse calc(var(--mini-duration-slow) * 3) var(--mini-ease) infinite alternate;
+  }
+
+  .mini-skeleton.text {
+    height: 0.75em;
+    margin: 0.4em 0;
+    border-radius: var(--mini-radius-pill);
+  }
+
+  .mini-skeleton.circle {
+    width: var(--mini-avatar-size, 32px);
+    height: var(--mini-avatar-size, 32px);
+    border-radius: 50%;
+  }
+
+  @keyframes mini-pulse {
+    to {
+      opacity: 0.45;
+    }
+  }
+}
