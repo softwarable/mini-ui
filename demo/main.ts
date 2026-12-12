@@ -6,7 +6,11 @@ import '../css/base.css'
 import '../css/kit.css'
 import './lab.css'
 import { renderMarkdown } from '../src/lib/markdown'
-import { confirmDialog, hideToast, ICON_GROUPS, iconLabel, iconSvg, toast } from '../src/index'
+import { confirmDialog, hideToast, toast } from '../src/index'
+import { ICON_GROUPS, iconLabel, iconSvg } from '../src/icons'
+import '../src/date-picker'
+import '../src/icon-picker'
+import '../src/swatches'
 import {
   ArrowDown,
   ArrowUp,
