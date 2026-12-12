@@ -1,0 +1,23 @@
+/* The page itself: reset, background, text. What's inside components comes from the kit (kit.css). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--mini-bg);
+  color: var(--mini-text);
+  font: var(--mini-text-md) / 1.5 var(--mini-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: var(--mini-link-underline-offset, 0.25em);
+}

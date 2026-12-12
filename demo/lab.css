@@ -1,0 +1,495 @@
+/* The kitchen sink's own frame: a top bar, a contents column and the examples. Everything shown inside the examples
+   comes from mini-css (tokens, base, kit) and @apps/ui. */
+
+.ks-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mini-space-3);
+  padding: 12px var(--mini-gutter);
+  background: color-mix(in srgb, var(--mini-bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--mini-border);
+}
+.ks-top h1 {
+  margin: 0;
+  font-size: var(--mini-text-lg);
+}
+.ks-top .ks-sub {
+  color: var(--mini-text-muted);
+  font-size: var(--mini-text-sm);
+}
+.ks-top .ks-controls {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mini-space-3);
+  font-size: var(--mini-text-sm);
+}
+
+.ks {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--mini-space-4);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--mini-space-4) var(--mini-gutter) 120px;
+}
+@media (max-width: 860px) {
+  .ks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ks-nav {
+    display: none;
+  }
+}
+
+.ks-nav {
+  position: sticky;
+  top: 76px;
+  align-self: start;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  font-size: var(--mini-text-sm);
+}
+.ks-nav h4 {
+  margin: var(--mini-space-3) 0 var(--mini-space-1);
+  font-size: var(--mini-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mini-text-muted);
+}
+.ks-nav a {
+  display: block;
+  padding: 3px 8px;
+  border-radius: var(--mini-radius-sm);
+  color: var(--mini-text);
+  text-decoration: none;
+}
+.ks-nav a:hover {
+  background: var(--mini-surface-muted);
+}
+
+.ks-section {
+  scroll-margin-top: 80px;
+  margin-bottom: var(--mini-space-5);
+}
+.ks-section > h2 {
+  margin: 0 0 var(--mini-space-1);
+  font-size: var(--mini-text-xl);
+}
+.ks-section > .ks-intro {
+  margin: 0 0 var(--mini-space-3);
+  color: var(--mini-text-muted);
+}
+
+.ks-demo {
+  margin-bottom: var(--mini-space-3);
+  border: 1px solid var(--mini-border);
+  border-radius: var(--mini-radius);
+  background: var(--mini-surface);
+  overflow: hidden;
+}
+.ks-demo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--mini-space-2);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--mini-border);
+  background: var(--mini-surface-muted);
+}
+.ks-demo-head h3 {
+  margin: 0;
+  font-size: var(--mini-text-base);
+}
+.ks-demo-head code {
+  font-family: var(--mini-font-mono);
+  font-size: var(--mini-text-xs);
+  color: var(--mini-text-muted);
+}
+.ks-demo-body {
+  padding: var(--mini-space-3);
+  background: var(--mini-bg);
+}
+.ks-demo-note {
+  margin: 0;
+  padding: 8px 14px;
+  border-top: 1px solid var(--mini-border);
+  font-size: var(--mini-text-sm);
+  color: var(--mini-text-muted);
+}
+.ks-out {
+  font-family: var(--mini-font-mono);
+  font-size: var(--mini-text-xs);
+  color: var(--mini-text-muted);
+}
+
+/* the tokens */
+.ks-colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--mini-space-2);
+}
+.ks-color {
+  border: 1px solid var(--mini-border);
+  border-radius: var(--mini-radius-sm);
+  overflow: hidden;
+  background: var(--mini-surface);
+  font-size: var(--mini-text-xs);
+}
+.ks-color i {
+  display: block;
+  height: 44px;
+  background: var(--c);
+  border-bottom: 1px solid var(--mini-border);
+}
+.ks-color span {
+  display: block;
+  padding: 6px 8px;
+  font-family: var(--mini-font-mono);
+}
+.ks-scale {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px var(--mini-space-3);
+}
+.ks-scale code {
+  font-size: var(--mini-text-xs);
+  color: var(--mini-text-muted);
+}
+.ks-bar {
+  height: 12px;
+  border-radius: 3px;
+  background: var(--mini-accent);
+}
+.ks-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mini-space-3);
+}
+.ks-tile {
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 72px;
+  border: 1px solid var(--mini-border);
+  background: var(--mini-surface);
+  font-family: var(--mini-font-mono);
+  font-size: var(--mini-text-xs);
+  text-align: center;
+}
+
+/* boxes standing in for content in the layout examples */
+.ks-box {
+  padding: 10px 12px;
+  border: 1px dashed color-mix(in srgb, var(--mini-accent) 55%, transparent);
+  border-radius: var(--mini-radius-sm);
+  background: color-mix(in srgb, var(--mini-accent) 8%, transparent);
+  font-size: var(--mini-text-sm);
+}
+.ks-cq {
+  container-type: inline-size;
+}
+/* the demo's Back and Open an item sit in a stack: as wide as their words, not the column */
+.ks-cq .split-back,
+.ks-cq .split-side > .linkbtn {
+  align-self: start;
+}
+
+/* the item icon catalogue */
+.ks-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 6px;
+}
+.ks-icons figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 10px 4px 8px;
+  border-radius: var(--mini-radius-sm);
+  background: var(--mini-surface);
+  border: 1px solid var(--mini-border);
+}
+.ks-icons figcaption {
+  font-size: 11px;
+  color: var(--mini-text-muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.ks-group + .ks-group {
+  margin-top: var(--mini-space-3);
+}
+.ks-group h4 {
+  margin: 0 0 var(--mini-space-2);
+  font-size: var(--mini-text-sm);
+}
+
+/* the <ui-menu> and <ui-drawer> examples, placed like an app would */
+.ks-menu-wrap {
+  position: relative;
+  display: inline-block;
+}
+.ks-menu-wrap ui-menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  min-width: 220px;
+  z-index: 6;
+}
+.ks-menu-wrap ui-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mini-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ks-menu-wrap ui-menu > button:hover,
+.ks-menu-wrap ui-menu > button:focus-visible {
+  background: var(--mini-surface-muted);
+  outline: none;
+}
+.ks-menu-wrap ui-menu > button.danger {
+  color: var(--mini-danger);
+}
+.ks-menu-wrap ui-menu > hr {
+  width: 100%;
+  margin: 5px 0;
+  border: 0;
+  border-top: 1px solid var(--mini-border);
+}
+.ks-menu-wrap ui-menu > .ks-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 4px 4px 10px;
+}
+ui-drawer.ks-drawer {
+  --ui-drawer-top: 76px;
+  --ui-drawer-width: 300px;
+  z-index: 8;
+}
+.ks-drawer-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px 12px 16px;
+  border-bottom: 1px solid var(--mini-border);
+}
+.ks-drawer-head h3 {
+  margin: 0;
+  flex: 1;
+  font-size: var(--mini-text-base);
+}
+.ks-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--mini-space-2);
+}
+.ks-drawer-foot {
+  padding: var(--mini-space-3);
+  border-top: 1px solid var(--mini-border);
+}
+.ks-picker {
+  max-width: 420px;
+  border: 1px solid var(--mini-border);
+  border-radius: var(--mini-radius);
+  background: var(--mini-surface);
+  padding: 10px;
+}
+.ks-cal {
+  display: inline-block;
+  border: 1px solid var(--mini-border);
+  border-radius: var(--mini-radius);
+  background: var(--mini-surface);
+  padding: 10px;
+  vertical-align: top;
+}
+
+/* the palette */
+.ks-theme {
+  padding: 12px;
+  border: 1px solid var(--mini-border);
+  border-radius: var(--mini-radius);
+}
+.ks-theme-name {
+  margin-bottom: 8px;
+  font-size: var(--mini-text-xs);
+  color: var(--ks-muted);
+}
+.ks-palette {
+  display: grid;
+  grid-template-columns: 16px repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  font-size: 11px;
+}
+.ks-palette-hue {
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ks-muted);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  height: 48px;
+  justify-self: center;
+}
+.ks-palette-tone {
+  align-self: center;
+  color: var(--ks-muted);
+}
+.ks-palette-cell {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+.ks-swatch-picked {
+  display: grid;
+  place-items: center;
+  min-width: 96px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: var(--mini-radius-sm);
+  font-size: var(--mini-text-sm);
+  font-weight: 600;
+}
+.ks-chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: var(--mini-radius-pill);
+  font-family: var(--mini-font-mono);
+  font-size: var(--mini-text-xs);
+}
+
+/* <ui-node> demos */
+.ks-nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 26px 18px;
+  align-items: start;
+}
+.ks-node-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ks-node-cell code {
+  font-family: var(--mini-font-mono);
+  font-size: var(--mini-text-xs);
+  color: var(--mini-text-muted);
+}
+.ks-node-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.ks-node-map {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 14px;
+  border-radius: var(--mini-radius);
+  background-image: radial-gradient(var(--mini-border) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.ks-node-map ui-node {
+  max-width: 320px;
+}
+@media (max-width: 760px) {
+  .ks-node-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ks-outline {
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ks-outline ui-node {
+  padding-block: 4px;
+}
+.ks-outline-kids {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-left: 22px;
+  padding-left: 14px;
+  border-left: 1px solid var(--mini-border);
+}
+.ks-chev {
+  flex: none;
+  width: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mini-text-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* <ui-editor> demos */
+.ks-note-card {
+  max-width: 340px;
+  padding: 12px 16px;
+  border: 1px solid var(--mini-border);
+  border-radius: 12px;
+  background: var(--mini-surface);
+  font-size: 13px;
+  color: var(--mini-text-muted);
+}
+.ks-note-title {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--mini-text);
+}
+.ks-note-md {
+  max-width: 460px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--mini-surface-muted);
+  font: 12px / 1.5 var(--mini-font-mono);
+  white-space: pre-wrap;
+}
+
+/* Tap areas: a little × (16px) with .hit, and each .hit's area (its ::before) outlined */
+.ks-mini {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--mini-surface-muted);
+  color: var(--mini-text-muted);
+  cursor: pointer;
+}
+.ks-mini .icon {
+  width: 12px;
+  height: 12px;
+}
+.ks-hits :is(.hit, .check3)::before {
+  outline: 1px dashed var(--mini-accent);
+}
