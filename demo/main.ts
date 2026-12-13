@@ -788,6 +788,19 @@ const uiDialog = () =>
         Ask
       </button>
       <button
+        class="mini-btn"
+        @click=${async () => {
+          const ok = await confirmDialog({
+            title: 'Remove this person?',
+            confirmLabel: 'Remove them from the project and every one of its environments',
+            danger: true,
+          })
+          dialogOut.value = ok ? 'confirmed' : 'cancelled'
+        }}
+      >
+        A long label
+      </button>
+      <button
         class="mini-btn danger"
         @click=${async () => {
           const ok = await confirmDialog({

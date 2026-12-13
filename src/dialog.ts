@@ -75,9 +75,15 @@ export class Dialog extends Component {
       }
       .buttons {
         display: flex;
+        flex-wrap: wrap; /* a long label: the buttons go one under the other */
         justify-content: flex-end;
         gap: 8px;
         margin-top: 16px;
+      }
+      .buttons .mini-btn {
+        max-width: 100%;
+        white-space: normal; /* and a very long one wraps inside its button */
+        text-align: center;
       }
     `,
   ]

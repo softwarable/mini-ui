@@ -2,9 +2,11 @@
 
 /* In the mini layer: a page's own CSS (outside any layer) wins over anything here, whatever its specificity. */
 @layer mini {
-  /* <div class="mini-tabs" role="tablist" @keydown=${tabKeys}> of <button role="tab" aria-selected="true|false"
-     aria-controls="…">: the app shows the tab's panel (role="tabpanel") and keeps tabindex="-1" on the others;
-     tabKeys() in kit.ts moves between them with ← → Home End. A row too wide scrolls sideways. */
+  /* Tabs, two kinds that look alike. In a page, switching panels: <div class="mini-tabs" role="tablist"
+     @keydown=${tabKeys}> of <button role="tab" aria-selected="true|false" aria-controls="…">; the app shows the tab's
+     panel (role="tabpanel") and keeps tabindex="-1" on the others; tabKeys() in kit.ts moves between them with ← →
+     Home End. Between pages: <nav class="mini-tabs" aria-label="…"> of links, the page on show aria-current="page"
+     (no tab roles: they're links). A row too wide scrolls sideways. */
   .mini-tabs {
     display: flex;
     gap: var(--mini-space-1);
@@ -13,7 +15,7 @@
     scrollbar-width: none;
   }
 
-  .mini-tabs > [role="tab"] {
+  .mini-tabs > :is([role="tab"], a) {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -26,20 +28,22 @@
     color: var(--mini-text-muted);
     font-size: var(--mini-text-base);
     font-weight: var(--mini-weight-medium);
+    text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
   }
 
-  .mini-tabs > [role="tab"]:hover {
+  .mini-tabs > :is([role="tab"], a):hover {
     color: var(--mini-text);
   }
 
-  .mini-tabs > [role="tab"][aria-selected="true"] {
+  .mini-tabs > [role="tab"][aria-selected="true"],
+  .mini-tabs > a[aria-current="page"] {
     border-bottom-color: var(--mini-accent);
     color: var(--mini-text);
   }
 
-  .mini-tabs > [role="tab"]:focus-visible {
+  .mini-tabs > :is([role="tab"], a):focus-visible {
     outline-offset: -2px;
   }
 

@@ -115,6 +115,16 @@ export function navigationSection(section: Section, demo: Demo) {
       '← → move between the tabs (the disabled one is skipped), Home and End to the ends; Tab goes on to the panel.',
     )}
     ${demo(
+      'Tabs between pages',
+      'nav.mini-tabs > a[href] · aria-current="page"',
+      html`<nav class="mini-tabs" aria-label="Project">
+        <a href="#navigation" aria-current="page">Overview</a>
+        <a href="#navigation">Deploys</a>
+        <a href="#navigation">Settings</a>
+      </nav>`,
+      'Links to pages of their own look the same as tabs; the page on show is aria-current="page" (no tab roles: they’re links).',
+    )}
+    ${demo(
       'Sections',
       'details.mini-details > summary · name="…" (one open at a time)',
       html`<div style="max-width: 480px">
@@ -279,6 +289,11 @@ export function feedbackSection(section: Section, demo: Demo) {
         <label class="mini-label">Email<input class="mini-field" type="email" value="ada@" aria-invalid="true" /></label>
         <span class="mini-err mini-text-sm">That isn’t an email address yet.</span>
         <label class="mini-label">Required<input class="mini-field" required placeholder="Type, then clear it" /></label>
+        <label class="mini-label"
+          >Phone <span class="mini-fw-normal">(optional)</span><input class="mini-field" type="tel" /><span class="mini-hint"
+            >Only for the delivery.</span
+          ></label
+        >
       </div>`,
       'aria-invalid is the app’s check; :user-invalid the browser’s, once someone has been in the field.',
     )}`,

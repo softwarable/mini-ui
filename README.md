@@ -38,7 +38,7 @@ mini-ui is pinned by tag, like mini, and needs mini v0.5.0 or later beside it:
 ```json
 "dependencies": {
   "mini": "github:softwarable/mini_ts#v0.5.0",
-  "mini-ui": "github:softwarable/mini-ui#v0.3.0"
+  "mini-ui": "github:softwarable/mini-ui#v0.4.0"
 }
 ```
 
@@ -134,7 +134,8 @@ The full list, with what each is for, is at the top of `css/kit.css`. In short:
 - **Surfaces**: `.mini-card` (`.flush`, `.mini-card-head`, `.mini-card-body`), `.mini-list`.
 - **Controls** (`css/controls.css`, the slice components take): `.mini-btn` (`.primary`, `.ghost`, `.danger`,
   `.danger.armed`, `.primary.danger` (solid: a destructive confirm), `.sm`, `[aria-pressed]`),
-  `.mini-tool`, `.mini-linkbtn`, `.mini-hit`, `.mini-field` (`.sm`), `label.mini-label`,
+  `.mini-tool`, `.mini-linkbtn`, `.mini-hit`, `.mini-field` (`.sm`), `label.mini-label` (its words on a line, a note such as
+  "(optional)" in a span too, the field under them; a `.mini-hint` or `.mini-err` after the field under that),
   `fieldset.mini-group > legend.mini-label`, `input.mini-switch`, `.mini-check3` (`.pie`), `.mini-seg`,
   `.mini-btn-group`, `.mini-input-group` (`.mini-input-group-text`, `.clear-field`), `.mini-stats > .mini-stat`
   (`.mini-stat-label`, `.mini-stat-value`, `.ok`, `.bad`), `.mini-meter > span` (`.soft`, `.bad`), `.mini-badge`
@@ -148,7 +149,8 @@ The full list, with what each is for, is at the top of `css/kit.css`. In short:
   `-pad`), `.mini-tip[data-tip]` (a tooltip on hover and keyboard focus; `data-tip-pos="bottom"`; CSS only, so an
   ancestor's `overflow: hidden` cuts it, and it doesn't replace an icon button's `aria-label`).
 - **Navigation** (`css/navigation.css`): `.mini-tabs[role=tablist] > [role=tab][aria-selected]` (the app shows the
-  panel and keeps `tabindex="-1"` on the other tabs; `tabKeys()` does the arrow keys), `details.mini-details` (a
+  panel and keeps `tabindex="-1"` on the other tabs; `tabKeys()` does the arrow keys), or `nav.mini-tabs > a` for
+  tabs that are links to pages of their own (the page on show `aria-current="page"`; no tab roles), `details.mini-details` (a
   section that opens and closes; the same `name` on several: an accordion), `ol.mini-pagination` (links or buttons;
   the page on show `aria-current="page"`, ‹ on the first `aria-disabled="true"`, a gap `<span>…</span>`;
   `pageRange()` picks the numbers; `--mini-pagination-size`), `ol.mini-breadcrumb` (in a
@@ -161,7 +163,8 @@ The full list, with what each is for, is at the top of `css/kit.css`. In short:
   `aria-busy` on what it stands in for). What moves stands still with reduced motion.
 - **Prose**: `.mini-prose`: formatted text as a Markdown renderer writes it (`.md-image`, `.held`).
 - **Text and the rest**: `.mini-lead`, `.mini-text-xs`, `-sm`, `-lg`, `.mini-text-muted`, `.mini-fw-normal`,
-  `-semibold`, `.mini-text-center`, `-end`, `.mini-truncate`, `.mini-nowrap`, `.mini-d-none`, `-block`, `-flex`,
+  `-semibold`, `.mini-text-center`, `-end`, `.mini-truncate`, `.mini-nowrap`, `.mini-visually-hidden` (text only a
+  screen reader reads) and `.mini-visually-hidden-focusable` (until it takes the focus: a "Skip to content" link), `.mini-d-none`, `-block`, `-flex`,
   `-grid`, `.mini-flex-1`, `.mini-flex-wrap`, `.mini-align-items-center`, `.mini-justify-content-between`, `-end`,
   `.mini-w-100`, `.mini-min-w-0`, `.mini-icon` (16px; `.mini-icon-lg` 20px).
 
