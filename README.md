@@ -21,7 +21,7 @@ Bringing mini-ui into a project (a person or an agent): [docs/adopting.md](docs/
 | `mini-ui/kit.css`, `mini-ui/kit`   | Layout, spacing utilities and controls (`.mini-btn`, `.mini-card`…), as a stylesheet or as text         |
 | `mini-ui` (the main import)        | `<mini-toast>`, `<mini-dialog>`, `<mini-menu>`, `<mini-drawer>`; `isTyping()`; the title parser's types |
 | `mini-ui/date-picker`, `/swatches` | `<mini-date-picker>`, `<mini-swatches>`                                                                 |
-| `mini-ui/icons`, `/icon-picker`    | `icon()` by Lucide icon or by item icon name, and the catalogue; `<mini-icon-picker>`                   |
+| `mini-ui/icons`, `/icon-picker`    | The everyday control icons, `icon()`, `iconSet()` for an app's own; `<mini-icon-picker>`                |
 | `mini-ui/textedit`                 | Plain text edited in place: a name, a title, a row's text                                               |
 | `mini-ui/md-editor`                | Markdown in two modes: preview and edit                                                                 |
 | `mini-ui/html-editor`              | An HTML document, edited as formatted text                                                              |
@@ -37,8 +37,8 @@ mini-ui is pinned by tag, like mini, and needs mini v0.5.0 or later beside it:
 
 ```json
 "dependencies": {
-  "mini": "github:softwarable/mini_ts#v0.5.0",
-  "mini-ui": "github:softwarable/mini-ui#v0.4.0"
+  "mini": "github:softwarable/mini_ts#v0.6.0",
+  "mini-ui": "github:softwarable/mini-ui#v0.5.0"
 }
 ```
 
@@ -328,6 +328,26 @@ moves uses the same tokens, so it stops too.
 | `isDialogOpen()`, `closeDialog(ok)`       | For keyboard handlers that should pause while a question is open                                                                                                                                                                                                                                                                                                                                                                           |
 | `focusedElement()`, `isTyping()`          | The element that really has focus, also inside components' shadow roots; whether someone is typing: an app's shortcuts should stand down then                                                                                                                                                                                                                                                                                              |
 
+**mini's `data-confirm` with `<mini-dialog>`** (mini v0.6): set `config.confirm` once, and every `data-confirm` asks
+in the page instead of the browser's popup. The attributes for the rest (`data-confirm-label`, `data-danger`…) are your
+own to choose:
+
+```ts
+import { config } from 'mini'
+import { confirmDialog } from 'mini-ui'
+
+config.confirm = (message, source) =>
+  confirmDialog({
+    title: message,
+    confirmLabel: source.getAttribute('data-confirm-label') ?? undefined,
+    danger: source.hasAttribute('data-danger'),
+  })
+```
+
+```html
+<button data-delete="/items/7" data-confirm="Delete this item?" data-confirm-label="Delete" data-danger>Delete</button>
+```
+
 ### `<mini-date-picker>`
 
 A month of days to pick from, with ‹ › to move between months. Days are text in local time (`2026-11-21`).
@@ -549,49 +569,65 @@ which vary a little by browser.
 
 ### Icons
 
-Lucide's line icons (https://lucide.dev, ISC licence). The ones mini-ui uses are copied into
-`src/generated/lucide.ts` (with Lucide's licence), so it needs no icon package. Import them from `mini-ui/icons`.
-Two kinds:
+Lucide's line icons (https://lucide.dev, ISC licence). mini-ui needs no icon package: the ones it uses are copied into
+`src/generated/lucide.ts` (with Lucide's licence). It doesn't try to have every icon an app needs: it has the everyday
+ones for controls, and an app imports any other from `lucide` (only what it imports is bundled).
 
-- **Icons for an app's own controls**: the everyday ones are in `mini-ui/icons` under their Lucide names (`X`, `Plus`,
-  `Minus`, `Check`, `ChevronDown`, `ChevronUp`, `ChevronLeft`, `ChevronRight`, `Search`, `Settings`, `Trash2`,
-  `Pencil`, `Ellipsis`, `EllipsisVertical`, `Menu`, `Copy`, `Download`, `Upload`, `ExternalLink`), so a project needs
-  no icon package for them. Draw them with `controlIcon()`, which leaves the item icons' catalogue out (half a KB for a
-  few icons): `import { X, controlIcon } from 'mini-ui/icons'`, then `controlIcon(X, 16)`. Any other Lucide icon works
-  the same way, imported from `lucide` in the app.
-- **Item icons**, the ones people pick for an idea or an event and that get saved in their data: the catalogue in
-  `icon-catalogue.ts` (132 icons in eight groups: Mark, Status, Work, Money, Tech, Places, Learn & create, Life), drawn
-  by name with `icon()` (which carries the catalogue): `icon(item.icon, 14)`. A name never goes away: when Lucide renames an icon, the old name goes into
-  `ICON_ALIASES` (`circle-question-mark` draws `circle-help`).
+- **Control icons**, in `mini-ui/icons` under their Lucide names: `X`, `Plus`, `Minus`, `Check`, `ChevronDown`,
+  `ChevronUp`, `ChevronLeft`, `ChevronRight`, `Search`, `Settings`, `Trash2`, `Pencil`, `Ellipsis`,
+  `EllipsisVertical`, `Menu`, `Copy`, `Download`, `Upload`, `ExternalLink`.
+- **Any other icon**: `pnpm add lucide` in the app, then `import { Rocket } from 'lucide'`. `icon()` draws both kinds.
+- **Icons by name** (what people pick, saved in their data): the app names its icons with `iconSet()`, for
+  `<mini-icon-picker>` and to draw a saved name.
 
-| Export                                                    | What                                                                                                                                                 |
-| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `icon(ref, size?, label?)`                                | An icon for mini templates (`size` 18 by default; `null` leaves it to CSS), by Lucide icon or item icon name; it carries the catalogue (about 10 KB) |
-| `controlIcon(node, size?, label?)`, `controlIconSvg(…)`   | A Lucide icon (a control icon, or any other), without the catalogue                                                                                  |
-| `iconSvg(ref, size?, label?)`                             | The same as SVG markup ('' for none or an unknown name)                                                                                              |
-| `itemIconName(name)`                                      | An item icon's current name (through aliases), or null                                                                                               |
-| `ITEM_ICONS`, `ICON_GROUPS`, `ICON_WORDS`, `ICON_ALIASES` | The catalogue: icons by name, the picker's groups, search words, older names                                                                         |
-| `iconLabel(name)`                                         | `map-pin` → `map pin`                                                                                                                                |
+```ts
+import { icon, iconSet, X } from 'mini-ui/icons'
+import { Cake, CircleHelp, Dumbbell, Star } from 'lucide'
+
+html`<button class="mini-tool" aria-label="Close">${icon(X, 16)}</button>`
+
+export const itemIcons = iconSet(
+  { star: Star, cake: Cake, dumbbell: Dumbbell, 'circle-help': CircleHelp },
+  {
+    groups: [
+      ['Mark', ['star']],
+      ['Life', ['cake', 'dumbbell']],
+      ['Status', ['circle-help']],
+    ], // the picker's headings
+    words: { dumbbell: 'gym workout' }, // search words (names are always searched)
+    aliases: { 'circle-question-mark': 'circle-help' }, // older names, still drawn
+  },
+)
+html`${itemIcons.icon(item.icon, 14)}` // nothing for an unknown name
+```
+
+| Export                                       | What                                                                                                                                        |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `icon(node, size?, label?)`                  | A Lucide icon for mini templates (`size` 18 by default; `null` leaves it to CSS)                                                            |
+| `iconSvg(node, size?, label?)`               | The same as SVG markup (`''` for none)                                                                                                      |
+| `iconSet(icons, { groups, words, aliases })` | An app's icons by name: `.icon(name, size?, label?)`, `.svg(…)`, `.name(name)` (the name now, through an older one, or null), `.node(name)` |
+| `iconLabel(name)`                            | `map-pin` → `map pin`                                                                                                                       |
+| `controlIcon`, `controlIconSvg`              | Older names for `icon`, `iconSvg`                                                                                                           |
 
 An icon is hidden from screen readers unless it has a `label` (an icon that means something on its own, with no text
-beside it). To add an item icon: import it in `icon-catalogue.ts`, put it in a group (with its search words) and run
-`pnpm icons`; never rename one.
+beside it). Names saved in people's data must keep working: never rename one in a set; when Lucide renames an icon,
+keep your name for it, or put the old name in `aliases`.
 
 ### `<mini-icon-picker>`
 
 ```ts
-html`<mini-icon-picker .value=${item.icon ?? ''} @pick=${(e) => setIcon(e.detail.icon)}></mini-icon-picker>`
-html`<mini-icon-picker compact noremove .icons=${['phone', 'plane', 'book-open']} @pick=${…}></mini-icon-picker>`
+html`<mini-icon-picker .icons=${itemIcons} .value=${item.icon ?? ''} @pick=${(e) => setIcon(e.detail.icon)}></mini-icon-picker>`
+html`<mini-icon-picker compact noremove .icons=${{ phone: Phone, plane: Plane }} @pick=${…}></mini-icon-picker>`
 ```
 
-| Attribute / property   | What                                                                                                             |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `value`                | The icon now (`''` for none); an older name is found too                                                         |
-| (default: full)        | Every group under its heading, a search box (name, group or search word; Enter takes the first found) and Remove |
-| `compact`              | One grid: no headings, no search                                                                                 |
-| `groups`               | Only these groups: `groups='["Mark","Status"]'` or `.groups=${[…]}`                                              |
-| `icons`                | Exactly these icons, in this order, instead of groups                                                            |
-| `nosearch`, `noremove` | Hide the search box, the Remove button                                                                           |
+| Attribute / property   | What                                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `icons`                | The icons to pick from: an `iconSet()`, or a plain map of name → Lucide icon (one grid, no headings)                     |
+| `value`                | The icon now (`''` for none); an older name is found too (the set's `aliases`)                                           |
+| (default: full)        | The set's groups under their headings, a search box (name, group or search word; Enter takes the first found) and Remove |
+| `compact`              | One grid: no headings, no search                                                                                         |
+| `groups`               | Only these groups: `groups='["Mark","Status"]'` or `.groups=${[…]}`                                                      |
+| `nosearch`, `noremove` | Hide the search box, the Remove button                                                                                   |
 
 It sends `pick` with `detail.icon`: the name picked, or `null` for Remove. `picker.focus()` focuses the search box. The
 picked icon's colours are `--mini-picked-bg` and `--mini-picked-color` (default: the accent).
@@ -610,7 +646,7 @@ pnpm build      # dist/: the JavaScript and the type declarations
 pnpm typecheck
 pnpm check      # Biome
 pnpm css        # after changing a file in css/: writes src/generated/css.ts
-pnpm icons      # after importing another Lucide icon: writes src/generated/lucide.ts
+pnpm icons      # after a component imports another Lucide icon: writes src/generated/lucide.ts
 pnpm palette    # after changing the palette's numbers: writes them into css/tokens.css
 pnpm size       # what each import costs a page, against its budget
 ```
@@ -627,8 +663,8 @@ already) and fails when one is over its budget:
 | `mini-ui` (toast, dialog, menu, drawer)                                |                  8 |
 | `mini-ui/date-picker`, `/swatches`                                     |             4 each |
 | `mini-ui/add-row`                                                      |                  5 |
-| `mini-ui/icons` (the catalogue: about 10 of it)                        |                 12 |
-| `mini-ui/icon-picker`                                                  |                 14 |
+| `mini-ui/icons` (all of it; a few control icons and `icon()`: 1)       |                  2 |
+| `mini-ui/icon-picker`                                                  |                  4 |
 | `mini-ui/textedit`, `mini-ui/md-editor`                                |               4, 8 |
 | `mini-ui/html-editor`, or the md editor's rich editor when it loads    |                 20 |
 | `mini-ui/kit`, `/check`, `/theme`, `/palette`, `/markdown`             |    8, 2, 1.5, 3, 2 |

@@ -13,13 +13,14 @@ source of truth.
 
 ```json
 "dependencies": {
-  "mini": "github:softwarable/mini_ts#v0.5.0",
-  "mini-ui": "github:softwarable/mini-ui#v0.4.0"
+  "mini": "github:softwarable/mini_ts#v0.6.0",
+  "mini-ui": "github:softwarable/mini-ui#v0.5.0"
 }
 ```
 
-mini-ui needs mini v0.5.0 or later. If the project pins an older mini, move it to v0.5.0 first, in its own commit, and
-run the tests (v0.4 to v0.5 only adds features). The CSS alone (the tokens and the kit) works without mini; the
+mini-ui needs mini v0.5.0 or later; v0.6.0 adds `config.confirm`, for `data-confirm` in `<mini-dialog>` (see the
+README). If the project pins an older mini, move it first, in its own commit, and run the tests (v0.4 to v0.6 only adds
+features). The CSS alone (the tokens and the kit) works without mini; the
 components need it.
 
 ## 2. Configure
@@ -54,15 +55,18 @@ Put `<mini-toast></mini-toast>` and `<mini-dialog></mini-dialog>` in the page on
   (`button { … }`) that would flatten the kit; put a reset in a layer declared first: `@layer reset, mini;`.
 - **Names:** classes that work on their own have the `mini-` prefix (`.mini-btn`); modifiers don't
   (`.mini-btn.primary.sm`). Elements are `<mini-…>`.
+- **mini's `data-confirm`:** route it to `<mini-dialog>` with `config.confirm` (the README shows the setup) rather
+  than a confirm of the project's own.
 - **Use what exists before building a lookalike.** Replace the project's own toasts, confirm dialogs, menus, drawers,
   pickers, buttons, fields and cards with mini-ui's. If something is missing or wrong in mini-ui, don't copy, vendor
   or patch it in the project: describe the gap (what's needed, and why) for the mini-ui repo.
 - **The project's own components** with a shadow root list the kit in their styles, ``static styles = [kit, css`…`]``,
   or ``[controls, css`…`]`` for buttons and fields only (`import { controls, kit } from 'mini-ui/kit'`).
 - **Icons:** the everyday control icons (× + − ✓, the chevrons, search, settings, trash, pencil, ⋯, menu, copy,
-  download, upload, external link) come from `mini-ui/icons` under their Lucide names; draw them with `controlIcon()`
-  (`import { X, controlIcon } from 'mini-ui/icons'`), which leaves the item icons' catalogue out. Add `lucide` only
-  for other icons.
+  download, upload, external link) come from `mini-ui/icons` under their Lucide names; draw them with `icon()`
+  (`import { X, icon } from 'mini-ui/icons'`). mini-ui doesn't have every icon: add `lucide` to the project for any
+  other (only what's imported is bundled; `icon()` draws them too). Icons people pick by name, for
+  `<mini-icon-picker>` or saved in data, are the project's own: name them with `iconSet()`.
 - **Motion and stacking:** use `--mini-duration*`, `--mini-ease*` and `--mini-z-*` for anything the project animates
   or layers, so reduced motion and the stacking order hold.
 - **Browsers:** evergreen, 2024 and later (`light-dark()`, popover, container queries).

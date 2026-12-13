@@ -1,5 +1,5 @@
-// Drawing a line icon (a Lucide icon's data) as SVG: what the components use for their own controls. No catalogue
-// here, so a component that draws a chevron doesn't carry the 132 item icons; icons.ts adds them, by name.
+// Drawing a line icon (a Lucide icon's data) as SVG: what the components use for their own controls, and what
+// icons.ts exports as icon() and iconSet().
 import { unsafeHTML } from 'mini'
 import type { IconNode } from '../generated/lucide'
 

@@ -1,3 +1,4 @@
+import { Cake, CircleHelp, Dumbbell } from 'lucide'
 import { describe, expect, it } from 'vitest'
 import {
   Check,
@@ -12,13 +13,10 @@ import {
   Ellipsis,
   EllipsisVertical,
   ExternalLink,
-  ICON_ALIASES,
-  ICON_GROUPS,
-  ICON_WORDS,
+  icon,
   iconLabel,
+  iconSet,
   iconSvg,
-  ITEM_ICONS,
-  itemIconName,
   Menu,
   Minus,
   Pencil,
@@ -30,29 +28,30 @@ import {
   X,
 } from './icons'
 
-describe('the catalogue', () => {
-  const grouped = ICON_GROUPS.flatMap(([, names]) => names)
-  it('lists every pickable icon exactly once, in a group', () => {
-    expect(new Set(grouped).size).toBe(grouped.length)
-    expect([...grouped].sort()).toEqual(Object.keys(ITEM_ICONS).sort())
-  })
-  it('has search words and aliases only for icons it has', () => {
-    for (const n of Object.keys(ICON_WORDS)) expect(ITEM_ICONS[n], n).toBeDefined()
-    for (const [old, n] of Object.entries(ICON_ALIASES)) {
-      expect(ITEM_ICONS[n], n).toBeDefined()
-      expect(ITEM_ICONS[old], old).toBeUndefined() // an alias is only an old name
-    }
-  })
-})
-
-describe('itemIconName', () => {
+describe('iconSet', () => {
+  const set = iconSet(
+    { cake: Cake, 'circle-help': CircleHelp, dumbbell: Dumbbell },
+    { aliases: { 'circle-question-mark': 'circle-help', gone: 'no-such-icon' }, words: { dumbbell: 'gym' } },
+  )
   it('finds icons by their name or an older one', () => {
-    expect(itemIconName('cake')).toBe('cake')
-    expect(itemIconName('circle-question-mark')).toBe('circle-help')
-    expect(itemIconName('triangle-exclamation-point')).toBe('triangle-alert')
-    expect(itemIconName('no-such-icon')).toBeNull()
-    expect(itemIconName('')).toBeNull()
-    expect(itemIconName(null)).toBeNull()
+    expect(set.name('cake')).toBe('cake')
+    expect(set.name('circle-question-mark')).toBe('circle-help')
+    expect(set.name('gone')).toBeNull() // an alias to an icon the set hasn't got
+    expect(set.name('no-such-icon')).toBeNull()
+    expect(set.name('toString')).toBeNull() // only the set's own names
+    expect(set.name('')).toBeNull()
+    expect(set.name(null)).toBeNull()
+    expect(set.node('circle-question-mark')).toBe(CircleHelp)
+  })
+  it('draws by name: the same as the icon itself, nothing for an unknown name', () => {
+    expect(set.svg('circle-question-mark', 16)).toBe(iconSvg(CircleHelp, 16))
+    expect(set.svg('cake')).toContain('<svg width="18" height="18"')
+    expect(set.svg('no-such-icon')).toBe('')
+    expect(set.icon('cake')).toBeTruthy()
+  })
+  it('without groups: one group of every icon, no heading', () => {
+    expect(set.groups).toEqual([['', ['cake', 'circle-help', 'dumbbell']]])
+    expect(iconSet({}).words).toEqual({})
   })
 })
 
@@ -63,11 +62,9 @@ describe('iconSvg', () => {
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
     )
   })
-  it('draws an item icon by name (or an older name); nothing for none or an unknown name', () => {
-    expect(iconSvg('circle-question-mark')).toBe(iconSvg('circle-help'))
-    expect(iconSvg('cake')).toContain('<svg width="18" height="18"')
-    expect(iconSvg('no-such-icon')).toBe('')
+  it('draws nothing for none', () => {
     expect(iconSvg(null)).toBe('')
+    expect(iconSvg(undefined)).toBe('')
   })
   it('leaves the size to CSS, or labels an icon that means something', () => {
     expect(iconSvg(Plus, null)).toMatch(/^<svg viewBox=/)
@@ -106,9 +103,9 @@ describe('control icons', () => {
     }
   })
 
-  it('draw with controlIcon() as with icon(), without names (no catalogue)', () => {
+  it('draw with icon(); controlIcon() is the same, by its older name', () => {
     expect(controlIconSvg(X, 16, 'Close')).toBe(iconSvg(X, 16, 'Close'))
-    expect(controlIconSvg(null)).toBe('')
-    expect(controlIcon(X)).toBeTruthy()
+    expect(controlIcon).toBe(icon)
+    expect(icon(X)).toBeTruthy()
   })
 })

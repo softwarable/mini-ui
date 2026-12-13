@@ -7,7 +7,8 @@ import '../css/kit.css'
 import './lab.css'
 import { renderMarkdown } from '../src/lib/markdown'
 import { confirmDialog, hideToast, toast } from '../src/index'
-import { ICON_GROUPS, iconLabel, iconSvg } from '../src/icons'
+import { iconLabel, iconSvg } from '../src/icons'
+import { demoIcons } from './icon-set'
 import '../src/date-picker'
 import '../src/icon-picker'
 import '../src/swatches'
@@ -15,13 +16,17 @@ import {
   ArrowDown,
   ArrowUp,
   Bell,
+  BookOpen,
   Check,
   ChevronDown,
   Copy,
   Download,
   Ellipsis,
   Folder,
+  Heart,
   Pencil,
+  Phone,
+  Plane,
   Plus,
   Search,
   Settings,
@@ -705,8 +710,9 @@ const icons = () =>
   section(
     'icons',
     'Icons',
-    html`Lucide line icons. Any Lucide icon can be passed in (import it from <code>lucide</code>); the item icons (the
-    ones people pick, saved in their data) are mini-ui's own catalogue.`,
+    html`Lucide line icons. mini-ui has the everyday control icons; any other comes from <code>lucide</code> (only what
+    is imported gets bundled). An app names its own icons with <code>iconSet()</code>, for the picker and for names
+    saved in its data.`,
     html`${demo(
       'Sizes',
       '.mini-icon (16px) · .mini-icon-lg (20px) · icon(ref, size) from mini-ui',
@@ -715,17 +721,17 @@ const icons = () =>
     </div>`,
     )}
   ${demo(
-    'Item icons',
-    'ICON_GROUPS · ITEM_ICONS · icon(name)',
-    ICON_GROUPS.map(
+    'An app’s icons by name',
+    'iconSet(icons, { groups, words, aliases }) · set.icon(name)',
+    demoIcons.groups.map(
       ([group, names]) => html`<div class="ks-group">
         <h4>${group} <span class="mini-text-muted mini-fw-normal">${names.length}</span></h4>
         <div class="ks-icons">
-          ${names.map((n) => html`<figure>${unsafeHTML(iconSvg(n, 22))}<figcaption>${iconLabel(n)}</figcaption></figure>`)}
+          ${names.map((n) => html`<figure>${demoIcons.icon(n, 22)}<figcaption>${iconLabel(n)}</figcaption></figure>`)}
         </div>
       </div>`,
     ),
-    'A name never goes away: when Lucide renames an icon, the old name keeps drawing it (ICON_ALIASES).',
+    'This demo’s set (demo/icon-set.ts). Saved names never go away: when Lucide renames an icon, the old name goes in aliases and keeps drawing it.',
   )}`,
   )
 
@@ -824,20 +830,20 @@ const uiIconPicker = () =>
   section(
     'mini-icon-picker',
     '<mini-icon-picker>',
-    'Pick an item icon: every group with a search box, or a compact grid, or a few chosen groups or icons.',
+    'Pick one of the app’s icons (.icons: an iconSet() or a plain map): every group with a search box, or a compact grid, or a few chosen groups.',
     html`${demo(
       'Full',
-      '<mini-icon-picker .value>',
-      html`<div class="ks-picker"><mini-icon-picker .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></mini-icon-picker></div>`,
+      '<mini-icon-picker .icons .value>',
+      html`<div class="ks-picker"><mini-icon-picker .icons=${demoIcons} .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></mini-icon-picker></div>`,
       html`Picked: <span class="ks-out">${iconOut.value || '(none)'}</span>. Type to search (name, group or a word); Enter takes the first found.`,
     )}
   ${demo(
     'Compact, chosen groups, chosen icons',
-    'compact · groups · icons · nosearch · noremove',
+    'compact · groups · a plain map · nosearch · noremove',
     html`<div class="mini-cols-3">
-      <div class="ks-picker"><mini-icon-picker compact noremove .groups=${['Mark', 'Status']} .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></mini-icon-picker></div>
-      <div class="ks-picker"><mini-icon-picker nosearch .groups=${['Places']} .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></mini-icon-picker></div>
-      <div class="ks-picker"><mini-icon-picker compact noremove .icons=${['phone', 'plane', 'book-open', 'heart', 'star', 'flag']} .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></mini-icon-picker></div>
+      <div class="ks-picker"><mini-icon-picker compact noremove .icons=${demoIcons} .groups=${['Mark', 'Status']} .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></mini-icon-picker></div>
+      <div class="ks-picker"><mini-icon-picker nosearch .icons=${demoIcons} .groups=${['Places']} .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></mini-icon-picker></div>
+      <div class="ks-picker"><mini-icon-picker compact noremove .icons=${{ phone: Phone, plane: Plane, 'book-open': BookOpen, heart: Heart }} .value=${iconOut.value} @pick=${(e: Event) => (iconOut.value = pickedEvent<{ icon: string | null }>(e).icon ?? '')}></mini-icon-picker></div>
     </div>`,
     'Colours: --mini-picked-bg and --mini-picked-color. Sizes: --mini-icon-cell, --mini-icon-glyph, --mini-icon-list-height.',
   )}`,

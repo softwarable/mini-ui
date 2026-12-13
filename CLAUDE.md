@@ -9,7 +9,7 @@ stays generic and its public names stay stable.
   imports `select.css`, `control-groups.css` and `check.css`). The full list of kit classes is at the top of
   `kit.css`.
 - `src/`: one file per component (`toast.ts`, `menu.ts`, `md-editor.ts`…), the kit and checkbox as text (`kit.ts`,
-  `check.ts`), `theme.ts`, `palette.ts`, `icons.ts` and its catalogue. `index.ts` is the main import: it defines the
+  `check.ts`), `theme.ts`, `palette.ts`, `icons.ts` (the control icons and `iconSet()`). `index.ts` is the main import: it defines the
   main elements. Tests sit beside what they test (`*.test.ts`).
 - `src/lib/`: helpers the components need (dates, focus, markdown, date labels and the TextParser shape).
 - `src/generated/`: written by scripts, never by hand: `css.ts` (`pnpm css`) and `lucide.ts` (`pnpm icons`). A test
@@ -36,8 +36,9 @@ than 0.5 KB gzipped; raise a budget only on purpose, with the reason beside it.
 - **Generic only.** No app's names, data, defaults or demo content. What differs per app is set by the app: tokens,
   component variables, properties.
 - **A page carries only what it uses.** Each import defines only its own elements; the main import stays small (toast,
-  dialog, menu, drawer). Components draw their own icons with `lib/svg.ts`, never `icons.ts` (which carries the
-  item icons' catalogue).
+  dialog, menu, drawer). Components draw their own icons with `lib/svg.ts`, importing them from `generated/lucide`.
+- **No icon catalogue.** mini-ui carries the icons its components use and the everyday control icons only. Icons that
+  people pick (names saved in their data) are the app's, given with `iconSet()`; they don't come back into mini-ui.
 - **mini is the only runtime dependency** (a peer). Everything else is a dev dependency: Lucide's icons are copied in
   by `pnpm icons`, with its licence. No code may need Vite to run: no `?inline`, no `import.meta.glob`.
 - **Names:** everything public starts with `mini-`: elements (`<mini-menu>`), variables (`--mini-*`), and kit classes
@@ -53,7 +54,7 @@ than 0.5 KB gzipped; raise a budget only on purpose, with the reason beside it.
 - **Tokens first.** Use a token wherever one exists: no raw colours or sizes. Don't alias tokens. A component exposes
   what an app may change as `--mini-<component>-*` variables or `::part()`, and documents them.
 - **Stable names.** A public name (element, attribute, event, variable, class, export) isn't renamed or removed
-  without a new major version. Item icon names are stored in people's data: they never go away (`ICON_ALIASES`).
+  without a new major version.
 - **The markdown format is people's data.** Notes are stored in it, so `src/lib/markdown.ts` keeps reading what it
   wrote before. Change it only with tests for the old shapes.
 - **Touch and keyboard:** controls are sized by `--mini-control-h`, `--mini-tool-size` and `--mini-hit`, so they grow

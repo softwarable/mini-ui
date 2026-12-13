@@ -18,9 +18,9 @@ const JS: [name: string, entry: string, budget: number][] = [
   ['mini-ui/swatches', src('swatches.ts'), 4],
   // the add row shares the title's editing code (marks, selection, plain-text paste)
   ['mini-ui/add-row', src('add-row.ts'), 5],
-  ['mini-ui/icon-picker (with the catalogue)', src('icon-picker.ts'), 14],
-  // the catalogue (about 10) and the control icons
-  ['mini-ui/icons (with the catalogue)', src('icons.ts'), 13],
+  // the app gives the icons, so neither carries more than the control icons
+  ['mini-ui/icon-picker', src('icon-picker.ts'), 4],
+  ['mini-ui/icons (all 19 control icons, iconSet)', src('icons.ts'), 2],
   ['mini-ui/textedit', src('textedit.ts'), 4],
   // the md editor carries the markdown renderer and its plain-text editor; the rich editor loads later
   ['mini-ui/md-editor', src('md-editor.ts'), 8],
@@ -96,13 +96,10 @@ try {
     if (later) row('  loaded later (the editor)', later, LATER_BUDGET)
   }
 
-  // the control icons alone: drawn with controlIcon(), they leave the item icons' catalogue out
+  // what an app imports for a few controls: only those icons are bundled
   const controls = join(out, 'control-icons.ts')
-  writeFileSync(
-    controls,
-    `export { X, Plus, ChevronDown, Search, controlIcon } from ${JSON.stringify(src('icons.ts'))}`,
-  )
-  row('mini-ui/icons: control icons, no catalogue', (await measure('control-icons', controls)).now, 1.5)
+  writeFileSync(controls, `export { X, Plus, ChevronDown, Search, icon } from ${JSON.stringify(src('icons.ts'))}`)
+  row('mini-ui/icons: four control icons and icon()', (await measure('control-icons', controls)).now, 1)
 
   const typical = join(out, 'typical.ts')
   writeFileSync(

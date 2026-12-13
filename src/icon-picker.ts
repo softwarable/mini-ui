@@ -1,32 +1,47 @@
-// <mini-icon-picker>: picks an item icon from the shared catalogue. Says what was picked with a `pick` event:
+// <mini-icon-picker>: picks one of the app's icons. The app gives them in `icons`: an iconSet() (with headings, search
+// words and older names) or a plain map of name -> Lucide icon. Says what was picked with a `pick` event:
 // detail { icon: name } (null for Remove).
 //
-//   full (default)  the icons in groups, under headings, with a search box (Enter takes the first found) and Remove
-//   compact         one grid, no headings, no search: for a few icons (`icons`) or one group
+//   full (default)  the icons under their groups' headings, with a search box (Enter takes the first found) and Remove
+//   compact         one grid, no headings, no search: for a few icons or one group
 //   groups          only these groups, e.g. groups='["Mark","Status"]' (default: all)
-//   icons           exactly these icons, in this order (instead of groups)
 //   nosearch, noremove   hide the search box, the Remove button
 //
 // The picked icon's colours: --mini-picked-bg and --mini-picked-color (default: the accent). Sizes: --mini-icon-cell (a
 // button, 40px), --mini-icon-glyph (the icon in it, 20px), --mini-icon-list-height (before it scrolls, 290px).
 import { Component, css, define, html, signal } from 'mini'
-import { ICON_GROUPS, ICON_WORDS, icon, iconLabel, itemIconName } from './icons'
+import type { IconNode } from './generated/lucide'
+import { type IconSet, iconLabel, iconSet } from './icons'
 import { controls } from './kit'
+
+const sets = new WeakMap<object, IconSet>()
+/** The icons as a set: an iconSet() as it is, a plain map made into one (once per map). */
+function asSet(icons: IconSet | Record<string, IconNode> | null): IconSet | null {
+  if (!icons) return null
+  if (typeof (icons as IconSet).node === 'function') return icons as IconSet
+  let set = sets.get(icons)
+  if (!set) {
+    set = iconSet(icons as Record<string, IconNode>)
+    sets.set(icons, set)
+  }
+  return set
+}
 
 export class IconPicker extends Component {
   static override props = {
     value: { type: String, default: '' },
     compact: Boolean,
     groups: { type: Array, default: null },
-    icons: { type: Array, default: null },
+    icons: { type: Object, default: null },
     nosearch: Boolean,
     noremove: Boolean,
   }
-  /** The icon now ('' for none). An older name is found too. */
+  /** The icon now ('' for none). An older name is found too (the set's `aliases`). */
   declare value: string
   declare compact: boolean
   declare groups: string[] | null
-  declare icons: string[] | null
+  /** The icons to pick from: an iconSet(), or a map of name -> Lucide icon. */
+  declare icons: IconSet | Record<string, IconNode> | null
   declare nosearch: boolean
   declare noremove: boolean
 
@@ -109,18 +124,23 @@ export class IconPicker extends Component {
   }
 
   /** The groups to show, each with the icons the search finds. */
-  #shown(): [string, string[]][] {
+  #shown(set: IconSet | null): [string, string[]][] {
+    if (!set) return []
     const q = this.query.value.trim().toLowerCase()
-    const all: [string, string[]][] = this.icons
-      ? [['', this.icons.filter((n) => itemIconName(n))]]
-      : ICON_GROUPS.filter(([g]) => !this.groups || this.groups.includes(g))
-    return all
+    return set.groups
+      .filter(([g]) => !this.groups || this.groups.includes(g))
       .map(
         ([group, names]) =>
           [
             group,
             names.filter(
-              (n) => !q || n.includes(q) || group.toLowerCase().includes(q) || (ICON_WORDS[n] ?? '').includes(q),
+              (n) =>
+                set.name(n) === n &&
+                (!q ||
+                  iconLabel(n).includes(q) ||
+                  n.includes(q) ||
+                  group.toLowerCase().includes(q) ||
+                  (set.words[n] ?? '').toLowerCase().includes(q)),
             ),
           ] as [string, string[]],
       )
@@ -132,8 +152,9 @@ export class IconPicker extends Component {
   }
 
   override render() {
-    const shown = this.#shown()
-    const current = itemIconName(this.value)
+    const set = asSet(this.icons)
+    const shown = this.#shown(set)
+    const current = set?.name(this.value) ?? null
     const search = !this.compact && !this.nosearch
     const button = (n: string) =>
       html`<button
@@ -144,7 +165,7 @@ export class IconPicker extends Component {
         aria-pressed=${String(current === n)}
         @click=${() => this.#pick(n)}
       >
-        ${icon(n, 20)}
+        ${set?.icon(n, 20)}
       </button>`
     return html`${
       search || !this.noremove
@@ -176,12 +197,12 @@ export class IconPicker extends Component {
       <div class="list">
         ${
           !shown.length
-            ? html`<div class="none">No icons match.</div>`
-            : this.compact || this.icons
+            ? html`<div class="none">${this.query.value.trim() ? 'No icons match.' : 'No icons.'}</div>`
+            : this.compact
               ? html`<div class="icons">${shown.flatMap(([, names]) => names).map(button)}</div>`
               : shown.map(
                   ([group, names]) =>
-                    html`<div class="group">${group}</div>
+                    html`${group ? html`<div class="group">${group}</div>` : null}
                       <div class="icons">${names.map(button)}</div>`,
                 )
         }
